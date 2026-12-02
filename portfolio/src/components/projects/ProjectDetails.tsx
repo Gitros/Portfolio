@@ -40,10 +40,10 @@ export default function ProjectDetails({
     <div className="space-y-10 mt-5">
       {/* header */}
       <header className="space-y-3">
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
           {project.title}
         </h1>
-        <p className="text-slate-600 dark:text-slate-300">
+        <p className="text-stone-600 dark:text-stone-300">
           {project.short[locale]}
         </p>
 
@@ -51,8 +51,8 @@ export default function ProjectDetails({
           {project.stack.map((s) => (
             <span
               key={s}
-              className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700
-                         dark:bg-slate-800 dark:text-slate-200"
+              className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700
+                         dark:bg-stone-800 dark:text-stone-200"
             >
               {s}
             </span>
@@ -64,9 +64,9 @@ export default function ProjectDetails({
             <a
               className={[
                 "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                "border-slate-200 bg-white text-slate-800 hover:border-indigo-200 hover:text-indigo-700 hover:shadow-sm hover:scale-[1.03]",
-                "focus:outline-none focus:ring-2 focus:ring-indigo-200/60",
-                "dark:border-white/10 dark:bg-black/20 dark:text-slate-100 dark:hover:bg-white/10 dark:focus:ring-indigo-300/40",
+                "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+                "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
+                "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
               ].join(" ")}
               href={project.links.github}
               target="_blank"
@@ -79,9 +79,9 @@ export default function ProjectDetails({
             <a
               className={[
                 "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                "border-slate-200 bg-white text-slate-800 hover:border-indigo-200 hover:text-indigo-700 hover:shadow-sm hover:scale-[1.03]",
-                "focus:outline-none focus:ring-2 focus:ring-indigo-200/60",
-                "dark:border-white/10 dark:bg-black/20 dark:text-slate-100 dark:hover:bg-white/10 dark:focus:ring-indigo-300/40",
+                "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+                "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
+                "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
               ].join(" ")}
               href={project.resources.miro}
               target="_blank"
@@ -95,9 +95,9 @@ export default function ProjectDetails({
 
       {/* O projekcie */}
       {project.about && (
-        <section className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <section className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
           <div className="mb-6 flex items-center gap-3">
-            <BookOpen className="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
+            <BookOpen className="h-5 w-5 text-accent-600 dark:text-accent-300" />
             <h2 className="text-2xl font-bold">{t("O projekcie", "About")}</h2>
           </div>
 
@@ -110,16 +110,16 @@ export default function ProjectDetails({
           >
             {/* LEWA STRONA – opis */}
             <div>
-              <p className="text-slate-700 dark:text-slate-200">
+              <p className="text-stone-700 dark:text-stone-200">
                 {project.about.intro[locale]}
               </p>
 
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-semibold text-stone-900 dark:text-stone-100">
                     {t("Główne funkcje", "Key features")}
                   </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-stone-700 dark:text-stone-200">
                     {project.about.features[locale].map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -127,10 +127,10 @@ export default function ProjectDetails({
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-semibold text-stone-900 dark:text-stone-100">
                     {t("Architektura", "Architecture")}
                   </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-200">
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-stone-700 dark:text-stone-200">
                     {project.about.architecture[locale].map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -149,8 +149,8 @@ export default function ProjectDetails({
                 </div>
 
                 <div className="lg:hidden">
-                  <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
-                    <p className="text-slate-700 dark:text-slate-200">
+                  <div className="rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+                    <p className="text-stone-700 dark:text-stone-200">
                       {t(
                         "Wideo nie jest osadzone na mniejszych ekranach. Otwórz na YouTube.",
                         "Video is not embedded on smaller screens. Open on YouTube.",
@@ -162,7 +162,7 @@ export default function ProjectDetails({
                           href={videoHref}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
+                          className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
                         >
                           {t("Otwórz w YouTube", "Open on YouTube")} →
                         </a>
@@ -185,9 +185,9 @@ export default function ProjectDetails({
 
       {/* Proces powstawania */}
       {project.process?.length ? (
-        <section className="rounded-3xl border border-indigo-100 bg-indigo-50/50 p-8 dark:border-indigo-400/20 dark:bg-indigo-500/5">
+        <section className="rounded-3xl border border-accent-100 bg-accent-50/50 p-8 dark:border-accent-400/20 dark:bg-accent-500/5">
           <div className="mb-6 flex items-center gap-3">
-            <Workflow className="h-5 w-5 text-indigo-600 dark:text-indigo-300" />
+            <Workflow className="h-5 w-5 text-accent-600 dark:text-accent-300" />
             <h2 className="text-2xl font-bold">
               {t("Proces powstawania", "How I built it")}
             </h2>
@@ -197,20 +197,20 @@ export default function ProjectDetails({
             {project.process.map((step, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                  <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
                     {step.title[locale]}
                   </h3>
                   {step.date && (
-                    <span className="text-sm text-slate-500 dark:text-slate-400">
+                    <span className="text-sm text-stone-500 dark:text-stone-400">
                       {step.date}
                     </span>
                   )}
                 </div>
 
-                <p className="mt-2 text-slate-700 dark:text-slate-200">
+                <p className="mt-2 text-stone-700 dark:text-stone-200">
                   {step.text[locale]}
                 </p>
 
@@ -219,7 +219,7 @@ export default function ProjectDetails({
                     {step.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="rounded-full bg-stone-100 px-3 py-1 text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-200"
                       >
                         {tag}
                       </span>
@@ -232,7 +232,7 @@ export default function ProjectDetails({
                     <a
                       href={step.link.href}
                       target="_blank"
-                      className="text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
+                      className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
                     >
                       {step.link.label} →
                     </a>
@@ -254,21 +254,21 @@ export default function ProjectDetails({
           </div>
 
           <div className="lg:hidden">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
               <div className="mb-2 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
                   Miro – plan / diagramy
                 </h3>
                 <a
                   href={project.resources?.miro ?? project.resources?.miroEmbed}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-sm font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
+                  className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
                 >
                   {t("Otwórz w Miro", "Open in Miro")} →
                 </a>
               </div>
-              <p className="text-slate-700 dark:text-slate-200">
+              <p className="text-stone-700 dark:text-stone-200">
                 {t(
                   "Interaktywny board nie jest osadzony na małych ekranach. Kliknij, aby otworzyć w nowej karcie.",
                   "Interactive board is not embedded on small screens. Click to open in a new tab.",

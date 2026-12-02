@@ -23,7 +23,7 @@ export default function LanguageSwitch({
   return (
     <Link
       href={replaceLocale(pathname, nextLocale as (typeof locales)[number])}
-      className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-[11px] font-extrabold tracking-widest text-slate-800 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400"
+      className="grid h-9 w-9 place-items-center rounded-xl border border-stone-200 bg-white text-[11px] font-extrabold tracking-widest text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400"
       aria-label={title}
       title={title}
     >

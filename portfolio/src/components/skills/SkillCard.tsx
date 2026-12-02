@@ -24,13 +24,13 @@ export default function SkillCard({
   const progress = levelProgress[skill.level];
 
   return (
-    <div className="group rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-400/60">
+    <div className="group rounded-2xl border border-stone-200 bg-white p-6 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-300 hover:shadow-lg dark:border-stone-800 dark:bg-stone-900 dark:hover:border-accent-400/60">
       <div className="flex items-start justify-between gap-6">
         <div>
-          <h3 className="text-lg font-bold text-slate-900 transition group-hover:text-indigo-700 dark:text-slate-100 dark:group-hover:text-indigo-300">
+          <h3 className="text-lg font-bold text-stone-900 transition group-hover:text-accent-700 dark:text-stone-100 dark:group-hover:text-accent-300">
             {skill.name}
           </h3>
-          <p className="mt-1 text-sm text-indigo-700 dark:text-indigo-300">
+          <p className="mt-1 text-sm text-accent-700 dark:text-accent-300">
             {levelLabel[skill.level][locale]}
           </p>
         </div>
@@ -42,17 +42,17 @@ export default function SkillCard({
               className={[
                 "h-2.5 w-2.5 rounded-full",
                 i < dots
-                  ? "bg-indigo-600 dark:bg-indigo-400"
-                  : "bg-slate-200 dark:bg-slate-700",
+                  ? "bg-accent-600 dark:bg-accent-400"
+                  : "bg-stone-200 dark:bg-stone-700",
               ].join(" ")}
             />
           ))}
         </div>
       </div>
 
-      <div className="mt-4 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800">
+      <div className="mt-4 h-2 w-full rounded-full bg-stone-100 dark:bg-stone-800">
         <div
-          className="h-2 rounded-full bg-indigo-600 transition-[width] duration-500 dark:bg-indigo-400"
+          className="h-2 rounded-full bg-accent-600 transition-[width] duration-500 dark:bg-accent-400"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -65,7 +65,7 @@ export default function SkillCard({
               {skill.facts.slice(0, 2).map((f, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-indigo-700 shadow-sm dark:border-slate-700 dark:bg-slate-950/90 dark:text-indigo-300"
+                  className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-accent-700 shadow-sm dark:border-stone-700 dark:bg-stone-950/90 dark:text-accent-300"
                 >
                   <FactIcon kind={f.icon} />
                   <span>{f.text[locale]}</span>

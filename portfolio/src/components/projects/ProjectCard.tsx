@@ -14,9 +14,9 @@ export default function ProjectCard({
   return (
     <button
       onClick={onOpen}
-      className="group relative rounded-2xl border border-slate-200 bg-white p-6 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-100/60 hover:border-indigo-300 focus:outline-none focus:ring-4 focus:ring-indigo-200/60 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-500/40 dark:hover:shadow-indigo-500/10 dark:focus:ring-indigo-500/20"
+      className="group relative rounded-2xl border border-stone-200 bg-white p-6 text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-accent-100/60 hover:border-accent-300 focus:outline-none focus:ring-4 focus:ring-accent-200/60 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-accent-500/40 dark:hover:shadow-accent-500/10 dark:focus:ring-accent-500/20"
     >
-      <h3 className="text-lg font-semibold text-slate-900 transition-colors group-hover:text-indigo-700 dark:text-slate-100 dark:group-hover:text-indigo-300">
+      <h3 className="text-lg font-semibold text-stone-900 transition-colors group-hover:text-accent-700 dark:text-stone-100 dark:group-hover:text-accent-300">
         {project.title}
       </h3>
       <p className="mt-2 text-sm muted">{project.short[locale]}</p>
@@ -25,7 +25,7 @@ export default function ProjectCard({
         {project.stack.slice(0, 4).map((t) => (
           <span
             key={t}
-            className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-800 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-full bg-stone-100 px-2 py-0.5 text-xs text-stone-800 dark:bg-stone-800 dark:text-stone-200"
           >
             {t}
           </span>

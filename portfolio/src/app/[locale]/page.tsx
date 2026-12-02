@@ -27,7 +27,7 @@ export default async function Home({
       <section className="relative overflow-hidden pt-10 pb-14 md:pt-12 md:pb-20">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-24 left-1/2 -translate-x-1/2">
-            <div className="h-130 w-225 rounded-full blur-3xl bg-linear-to-r from-indigo-200/60 via-fuchsia-200/40 to-sky-200/40 dark:from-indigo-500/20 dark:via-fuchsia-500/10 dark:to-sky-500/10 gradient-float" />
+            <div className="h-130 w-225 rounded-full blur-3xl bg-linear-to-r from-accent-200/60 via-orange-200/40 to-amber-100/40 dark:from-accent-500/20 dark:via-orange-500/10 dark:to-amber-500/10 gradient-float" />
           </div>
         </div>
 
@@ -36,13 +36,13 @@ export default async function Home({
             {/* LEFT */}
             <div className="flex flex-col justify-center">
               <div>
-                <span className="inline-flex items-center rounded-full border border-indigo-100 bg-indigo-50 px-3 py-1 text-sm font-semibold text-indigo-700 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+                <span className="inline-flex items-center rounded-full border border-accent-100 bg-accent-50 px-3 py-1 text-sm font-semibold text-accent-700 dark:border-accent-400/30 dark:bg-accent-500/10 dark:text-accent-300">
                   👋 {m.hero.badge}
                 </span>
 
-                <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 lg:text-6xl">
+                <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 lg:text-6xl">
                   {m.hero.title1}{" "}
-                  <span className="text-indigo-600 dark:text-indigo-400">
+                  <span className="text-accent-600 dark:text-accent-400">
                     {m.hero.title2}
                   </span>
                 </h1>
@@ -63,7 +63,7 @@ export default async function Home({
                     href="https://github.com/Gitros"
                     target="_blank"
                     aria-label="GitHub"
-                    className="h-10 w-10 rounded-full border border-slate-200 bg-white/70 grid place-items-center hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
+                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <GithubIcon className="h-5 w-5" />
                   </a>
@@ -72,7 +72,7 @@ export default async function Home({
                     href="https://www.linkedin.com/in/jakub-owczarek47/"
                     target="_blank"
                     aria-label="LinkedIn"
-                    className="h-10 w-10 rounded-full border border-slate-200 bg-white/70 grid place-items-center hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
+                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <Linkedin className="h-5 w-5" />
                   </a>
@@ -80,7 +80,7 @@ export default async function Home({
                   <a
                     href="mailto:jakubowczarek882@gmail.com"
                     aria-label="Email"
-                    className="h-10 w-10 rounded-full border border-slate-200 bg-white/70 grid place-items-center hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
+                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <MailIcon className="h-5 w-5" />
                   </a>
@@ -90,9 +90,9 @@ export default async function Home({
 
             {/* RIGHT */}
             <div className="relative">
-              <div className="absolute -inset-10 -z-10 rounded-[2rem] bg-indigo-200/50 blur-2xl dark:bg-indigo-500/10" />
+              <div className="absolute -inset-10 -z-10 rounded-[2rem] bg-accent-200/50 blur-2xl dark:bg-accent-500/10" />
 
-              <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
                 <Image
                   src="/images/hero.webp"
                   alt="Jakub Owczarek"

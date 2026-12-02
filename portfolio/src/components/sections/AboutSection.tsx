@@ -39,9 +39,9 @@ const processIcon = {
 function toneClasses(tone: "indigo" | "purple" | "green" | "amber") {
   switch (tone) {
     case "indigo":
-      return "bg-indigo-50 text-indigo-700 border-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:border-indigo-400/30";
+      return "bg-accent-50 text-accent-700 border-accent-100 dark:bg-accent-500/10 dark:text-accent-300 dark:border-accent-400/30";
     case "purple":
-      return "bg-purple-50 text-purple-700 border-purple-100 dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-400/30";
+      return "bg-rose-50 text-rose-700 border-rose-100 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-400/30";
     case "green":
       return "bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-400/30";
     case "amber":
@@ -60,10 +60,10 @@ export default function AboutSection({ locale }: { locale: Locale }) {
       <Container>
         {/* header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
             {c.title[locale]}
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-stone-600 dark:text-stone-300">
             {c.subtitle[locale]}
           </p>
         </div>
@@ -71,17 +71,17 @@ export default function AboutSection({ locale }: { locale: Locale }) {
         {/* top grid: text card + image */}
         <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:items-start">
           {/* left card */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
                 <Heart className="h-5 w-5" />
               </span>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+              <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
                 {c.cardTitle[locale]}
               </h3>
             </div>
 
-            <div className="mt-5 space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <div className="mt-5 space-y-4 text-stone-600 dark:text-stone-300 leading-relaxed">
               {c.paragraphs[locale].map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -94,15 +94,15 @@ export default function AboutSection({ locale }: { locale: Locale }) {
                 return (
                   <div
                     key={s.value + s.label[locale]}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                    className="rounded-2xl border border-stone-200 bg-white p-5 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900"
                   >
-                    <div className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+                    <div className="mx-auto grid h-11 w-11 place-items-center rounded-2xl bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-slate-100">
+                    <div className="mt-3 text-2xl font-extrabold text-stone-900 dark:text-stone-100">
                       {s.value}
                     </div>
-                    <div className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    <div className="mt-1 text-sm text-stone-600 dark:text-stone-300">
                       {s.label[locale]}
                     </div>
                   </div>
@@ -111,12 +111,12 @@ export default function AboutSection({ locale }: { locale: Locale }) {
             </div>
 
             {/* interests */}
-            <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div className="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+                <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
                   <Zap className="h-5 w-5" />
                 </span>
-                <h4 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                <h4 className="text-lg font-bold text-stone-900 dark:text-stone-100">
                   {c.interestsTitle[locale]}
                 </h4>
               </div>
@@ -143,7 +143,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
 
           {/* right image */}
           {/* right image */}
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
             <div className="flex justify-center">
               <div className="w-full max-w-[640px]">
                 <div className="overflow-hidden rounded-[1.35rem]">
@@ -162,9 +162,9 @@ export default function AboutSection({ locale }: { locale: Locale }) {
         </div>
 
         {/* process */}
-        <div className="mt-10 rounded-3xl border border-indigo-100 bg-indigo-50/40 p-7 dark:border-indigo-400/20 dark:bg-indigo-500/10">
+        <div className="mt-10 rounded-3xl border border-accent-100 bg-accent-50/40 p-7 dark:border-accent-400/20 dark:bg-accent-500/10">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+            <div className="inline-flex items-center gap-2 text-sm font-semibold text-accent-700 dark:text-accent-300">
               <Code2 className="h-4 w-4" />
               {c.processTitle[locale]}
             </div>
@@ -175,16 +175,16 @@ export default function AboutSection({ locale }: { locale: Locale }) {
               const Icon = processIcon[step.icon];
               return (
                 <div key={step.title} className="flex items-center gap-4">
-                  <div className="rounded-2xl border border-slate-200 bg-white px-6 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 w-72 h-24 flex items-center lg:w-auto lg:h-auto">
+                  <div className="rounded-2xl border border-stone-200 bg-white px-6 py-4 shadow-sm dark:border-stone-800 dark:bg-stone-900 w-72 h-24 flex items-center lg:w-auto lg:h-auto">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300">
+                      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
                         <Icon className="h-5 w-5" />
                       </span>
                       <div className="leading-tight">
-                        <div className="font-bold text-slate-900 dark:text-slate-100">
+                        <div className="font-bold text-stone-900 dark:text-stone-100">
                           {step.title}
                         </div>
-                        <div className="text-sm text-slate-600 dark:text-indigo-300 dark:text-slate-300">
+                        <div className="text-sm text-stone-600 dark:text-accent-300 dark:text-stone-300">
                           {step.subtitle[locale]}
                         </div>
                       </div>
@@ -192,7 +192,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
                   </div>
 
                   {idx < c.process.length - 1 && (
-                    <ArrowRight className="hidden h-5 w-5 text-indigo-500 lg:block" />
+                    <ArrowRight className="hidden h-5 w-5 text-accent-500 lg:block" />
                   )}
                 </div>
               );
@@ -201,7 +201,7 @@ export default function AboutSection({ locale }: { locale: Locale }) {
         </div>
 
         {/* roles */}
-        <h3 className="mt-12 text-center text-xl font-bold text-slate-900 dark:text-slate-100">
+        <h3 className="mt-12 text-center text-xl font-bold text-stone-900 dark:text-stone-100">
           {c.rolesTitle[locale]}
         </h3>
 
@@ -249,16 +249,16 @@ function RoleCard({
 
   const toneBg =
     tone === "indigo"
-      ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
-      : "bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300";
+      ? "bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300"
+      : "bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300";
 
   const metaColor =
     tone === "indigo"
-      ? "text-indigo-700 dark:text-indigo-300"
-      : "text-purple-700 dark:text-purple-300";
+      ? "text-accent-700 dark:text-accent-300"
+      : "text-rose-700 dark:text-rose-300";
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-3xl border border-stone-200 bg-white p-7 shadow-sm dark:border-stone-800 dark:bg-stone-900">
       <div className="flex items-start gap-4">
         <div
           className={`grid h-12 w-12 place-items-center rounded-2xl ${toneBg}`}
@@ -267,13 +267,13 @@ function RoleCard({
         </div>
 
         <div className="min-w-0">
-          <div className="text-xl font-extrabold text-slate-900 dark:text-slate-100">
+          <div className="text-xl font-extrabold text-stone-900 dark:text-stone-100">
             {title}
           </div>
           <div className={`mt-1 text-sm font-semibold ${metaColor}`}>
             {meta}
           </div>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-stone-600 dark:text-stone-300">
             {description}
           </p>
         </div>

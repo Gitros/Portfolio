@@ -18,10 +18,10 @@ export default function ProjectsSection({ locale }: { locale: "pl" | "en" }) {
     <section id="projects" className="py-20 scroll-mt-[84px]">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
             {locale === "pl" ? "Projekty" : "Projects"}
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">
+          <p className="mt-3 text-stone-600 dark:text-stone-300">
             {locale === "pl"
               ? "Najważniejsze rzeczy, które zbudowałem i jak do tego podszedłem."
               : "My key projects and how I approached building them."}

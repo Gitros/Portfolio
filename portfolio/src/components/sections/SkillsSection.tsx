@@ -17,15 +17,15 @@ const tabIcons: Record<SkillCategoryId, React.ElementType> = {
 
 const tabBase =
   "inline-flex items-center justify-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition " +
-  "focus:outline-none focus:ring-2 focus:ring-indigo-300/60";
+  "focus:outline-none focus:ring-2 focus:ring-accent-300/60";
 
 const tabActive =
-  "bg-indigo-600 text-white border-indigo-600 shadow-sm " +
-  "dark:bg-indigo-500 dark:border-indigo-500 dark:text-white";
+  "bg-accent-600 text-white border-accent-600 shadow-sm " +
+  "dark:bg-accent-500 dark:border-accent-500 dark:text-white";
 
 const tabInactive =
-  "bg-white text-slate-900 border-slate-200 cursor-pointer hover:border-indigo-200 hover:text-indigo-700 " +
-  "dark:bg-slate-900 dark:text-slate-100 dark:border-slate-800 dark:hover:border-indigo-400 dark:hover:text-indigo-300";
+  "bg-white text-stone-900 border-stone-200 cursor-pointer hover:border-accent-200 hover:text-accent-700 " +
+  "dark:bg-stone-900 dark:text-stone-100 dark:border-stone-800 dark:hover:border-accent-400 dark:hover:text-accent-300";
 
 export default function SkillsSection({
   locale,
@@ -48,10 +48,10 @@ export default function SkillsSection({
       <Container>
         {/* header */}
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
             {title}
           </h2>
-          <p className="mt-3 text-slate-600 dark:text-slate-300">{subtitle}</p>
+          <p className="mt-3 text-stone-600 dark:text-stone-300">{subtitle}</p>
         </div>
 
         {/* tabs */}
@@ -82,9 +82,9 @@ export default function SkillsSection({
         </div>
 
         {/* all tags (opcjonalnie) */}
-        <div className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="mt-12 rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
+            <span className="text-sm font-semibold text-stone-700 dark:text-stone-200">
               {locale === "pl" ? "Wszystkie technologie:" : "All technologies:"}
             </span>
 
@@ -95,7 +95,7 @@ export default function SkillsSection({
                 .map((t) => (
                   <span
                     key={t}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
+                    className="rounded-lg border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-200"
                   >
                     {t}
                   </span>
@@ -121,8 +121,8 @@ function LegendItem({
             className={[
               "h-2.5 w-2.5 rounded-full",
               i < dots
-                ? "bg-indigo-600 dark:bg-indigo-400"
-                : "bg-slate-200 dark:bg-slate-700",
+                ? "bg-accent-600 dark:bg-accent-400"
+                : "bg-stone-200 dark:bg-stone-700",
             ].join(" ")}
           />
         ))}

@@ -16,7 +16,7 @@ export default function ThemeToggle() {
     return (
       <button
         type="button"
-        className="h-9 w-9 rounded-xl border cursor-pointer border-slate-200 bg-white"
+        className="h-9 w-9 rounded-xl border cursor-pointer border-stone-200 bg-white"
         aria-label="Toggle theme"
       />
     );
@@ -29,7 +29,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-xl cursor-pointer border border-slate-200 bg-white text-slate-800 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400"
+      className="grid h-9 w-9 place-items-center rounded-xl cursor-pointer border border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400"
       aria-label="Toggle theme"
       title={isDark ? "Light mode" : "Dark mode"}
     >

@@ -2,6 +2,21 @@
 
 @import "tailwindcss";
 
+/* Kolor akcentu strony (miedź). Używaj klas accent-*, np. bg-accent-600. */
+@theme {
+  --color-accent-50: #fdf5ee;
+  --color-accent-100: #fae6d6;
+  --color-accent-200: #f3cbaa;
+  --color-accent-300: #eaa676;
+  --color-accent-400: #e08549;
+  --color-accent-500: #d46c2c;
+  --color-accent-600: #b85621;
+  --color-accent-700: #95441e;
+  --color-accent-800: #79381e;
+  --color-accent-900: #63301c;
+  --color-accent-950: #36160b;
+}
+
 :root {
   color-scheme: light;
 }
@@ -21,27 +36,27 @@ body {
 
 @layer components {
   .page-bg {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+    @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100;
   }
 
   .card {
-    @apply rounded-3xl border border-slate-200 bg-white shadow-sm
-    dark:border-slate-800 dark:bg-slate-900;
+    @apply rounded-3xl border border-stone-200 bg-white shadow-sm
+    dark:border-stone-800 dark:bg-stone-900;
   }
 
   .muted {
-    @apply text-slate-600 dark:text-slate-300;
+    @apply text-stone-600 dark:text-stone-300;
   }
 
   .btn-primary {
-    @apply rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white
-    hover:bg-indigo-700;
+    @apply rounded-2xl bg-accent-600 px-5 py-3 text-sm font-semibold text-white
+    hover:bg-accent-700;
   }
 
   .btn-ghost {
-    @apply rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800
-    hover:border-indigo-200 hover:text-indigo-700
-    dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-400;
+    @apply rounded-2xl border border-stone-200 bg-white px-5 py-3 text-sm font-semibold text-stone-800
+    hover:border-accent-200 hover:text-accent-700
+    dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400;
   }
 }
 
