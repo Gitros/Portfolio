@@ -1,8 +1,11 @@
 import Container from "@/components/layout/Container";
+import type { Locale } from "@/i18n/locales";
 import { Github, Linkedin, Mail } from "lucide-react";
 
-export default function Footer() {
+export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
   const year = new Date().getFullYear();
+  const rights =
+    locale === "en" ? "All rights reserved." : "Wszystkie prawa zastrzeżone.";
 
   return (
     <footer className="mt-16 border-t border-slate-200/70 bg-white/60 py-10 backdrop-blur dark:border-slate-800/70 dark:bg-slate-950/30">
@@ -44,7 +47,7 @@ export default function Footer() {
 
         {/* bottom row */}
         <div className="text-center text-sm text-slate-500 dark:text-slate-400">
-          © {year} Portfolio. Wszystkie prawa zastrzeżone.
+          © {year} Jakub Owczarek. {rights}
         </div>
       </Container>
     </footer>

@@ -76,8 +76,8 @@ export const education: EducationItem[] = [
     dateLabel: { pl: "2023 - Obecnie", en: "2023 - Present" },
     title: { pl: "Informatyka", en: "Computer Science" },
     subtitle: {
-      pl: "Wyższa Szkoła Bisnesu - National Louis University",
-      en: "Wyższa Szkoła Bisnesu - National Louis University",
+      pl: "Wyższa Szkoła Biznesu - National Louis University",
+      en: "Wyższa Szkoła Biznesu - National Louis University",
     },
     description: {
       pl: "Inżynieria oprogramowania i nowoczesne technologie.",

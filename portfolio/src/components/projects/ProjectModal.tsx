@@ -170,23 +170,16 @@ export default function ProjectModal({
                 </a>
               )}
 
-              {project.links.demo && project.links.demo.trim() !== "" ? (
+              {project.links.demo && project.links.demo.trim() !== "" && (
                 <a
                   href={project.links.demo}
                   target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-indigo-400 dark:hover:text-indigo-300"
                 >
                   <ArrowRight className="h-4 w-4" />
                   Live Demo
                 </a>
-              ) : (
-                <button
-                  disabled
-                  className="inline-flex cursor-not-allowed items-center gap-2 rounded-2xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-400 dark:border-slate-800"
-                  title="Demo wkrótce"
-                >
-                  Demo (wkrótce)
-                </button>
               )}
             </div>
 

@@ -148,8 +148,8 @@ export const projects: Project[] = [
     },
     about: {
       intro: {
-        pl: "System obsługi kelnerskiej (Waiter Assistance System) stworzony w C# .NET oraz Next.js...",
-        en: "Waiter assistance system built with C# .NET and Next.js...",
+        pl: "System obsługi kelnerskiej (Waiter Assistance System) stworzony w C# .NET oraz Next.js. Kelner prowadzi zamówienia przypisane do stolików i na wynos, wysyła je do kuchni i rozlicza gości — także osobno przy jednym stole.",
+        en: "Waiter assistance system built with C# .NET and Next.js. Waiters handle dine-in table orders and takeaway, send them to the kitchen and settle bills — including splitting the bill per guest.",
       },
       features: {
         pl: [
@@ -174,7 +174,12 @@ export const projects: Project[] = [
           "Application – logika, DTO, mapowanie",
           "API – REST API dla frontendu",
         ],
-        en: ["Domain ...", "Infrastructure ...", "Application ...", "API ..."],
+        en: [
+          "Domain – entities and business logic",
+          "Infrastructure – EF Core and seed data",
+          "Application – logic, DTOs, mapping",
+          "API – REST API for the frontend",
+        ],
       },
     },
     process: [
@@ -182,7 +187,7 @@ export const projects: Project[] = [
         title: { pl: "Start w Miro", en: "Kickoff in Miro" },
         text: {
           pl: "Rozpisałem bazę, endpointy i przepływy zamówień. Zrobiłem mapę funkcji i zależności.",
-          en: "I mapped database, endpoints and flows.",
+          en: "I mapped out the database, endpoints and order flows, plus a map of features and their dependencies.",
         },
         tags: ["Miro", "Flow", "DB"],
         link: {
@@ -194,7 +199,7 @@ export const projects: Project[] = [
         title: { pl: "Dokumentacja w Obsidian", en: "Docs in Obsidian" },
         text: {
           pl: "Opisałem założenia, decyzje i TODO, żeby nie gubić kontekstu.",
-          en: "I documented decisions and TODOs.",
+          en: "I documented assumptions, decisions and TODOs so no context got lost.",
         },
         tags: ["Docs"],
       },
@@ -202,7 +207,7 @@ export const projects: Project[] = [
         title: { pl: "POC i pierwsza wersja", en: "POC and first version" },
         text: {
           pl: "Zrobiłem szybki prototyp, żeby sprawdzić kierunek i ryzyka.",
-          en: "Quick prototype to validate direction.",
+          en: "I built a quick prototype to validate the direction and the risks.",
         },
         tags: ["POC"],
       },
@@ -210,7 +215,7 @@ export const projects: Project[] = [
         title: { pl: "Rebuild po 5 miesiącach", en: "Rebuild after 5 months" },
         text: {
           pl: "Wróciłem do projektu i zbudowałem go ponownie z lepszą strukturą i podejściem.",
-          en: "Rebuilt with better structure.",
+          en: "I came back to the project and rebuilt it with a better structure and approach.",
         },
         tags: ["Refactor", "Architecture"],
       },
@@ -218,7 +223,7 @@ export const projects: Project[] = [
         title: { pl: "Zespół i Code Review", en: "Team & Code Review" },
         text: {
           pl: "Dobrałem 2 frontendowców, pracowałem pod okiem seniora (review + feedback). Grafik przeszedł z Adobe XD do Figmy.",
-          en: "Team setup + senior reviews + design iteration.",
+          en: "I brought in 2 frontend developers and worked under a senior's guidance (reviews + feedback). Our designer moved from Adobe XD to Figma.",
         },
         tags: ["Team", "Review", "Figma", "Adobe XD"],
       },
@@ -226,7 +231,7 @@ export const projects: Project[] = [
         title: { pl: "Komunikacja i taski", en: "Comms & tasks" },
         text: {
           pl: "Postawiliśmy Discorda + bota do tasków. Spotkania 2x w tygodniu i stałe iteracje.",
-          en: "Discord + task bot. 2x weekly syncs and iterations.",
+          en: "We set up Discord with a task bot. Syncs twice a week and continuous iterations.",
         },
         tags: ["Discord", "Process"],
       },
@@ -254,11 +259,11 @@ export const projects: Project[] = [
       "JWT",
     ],
     links: {
-      github: "https://github.com/Gitros/activity-guard", // <- wstaw właściwy link
-      video: "epTyWyW6y2s", // <- tu wrzucisz
-      demo: "", // jak zrobisz deploy, tu dasz url
+      github: "https://github.com/Gitros/activity-guard",
+      // video: "YOUTUBE_ID", // dodaj, gdy nagrasz wideo do tego projektu
+      // demo: "", // jak zrobisz deploy, tu dasz url
     },
-    image: "/images/projects/activityguard.png",
+    // image: "/images/projects/activityguard.png", // plik jeszcze nie istnieje
 
     about: {
       intro: {
@@ -372,7 +377,7 @@ export const projects: Project[] = [
     },
     stack: [".NET 8", "C#", "Firebird 5.0", "SQL", "CLI", "Testing"],
     links: {
-      github: "PASTE_GITHUB_REPO_URL_HERE",
+      github: "https://github.com/Gitros/DbMetaTool-x1",
       // video: "YOUTUBE_ID_TU_JESLI_BEDZIE"
       // demo: "" // raczej nie
     },
