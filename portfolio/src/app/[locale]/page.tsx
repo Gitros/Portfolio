@@ -96,9 +96,10 @@ export default async function Home({
                 <Image
                   src="/images/hero.webp"
                   alt="Jakub Owczarek"
-                  width={600}
-                  height={690}
+                  width={1300}
+                  height={1494}
                   sizes="(min-width: 768px) 50vw, 100vw"
+                  quality={90}
                   className="h-[420px] w-full object-cover sm:h-[520px] md:h-[600px] lg:h-[640px]"
                   priority
                 />
