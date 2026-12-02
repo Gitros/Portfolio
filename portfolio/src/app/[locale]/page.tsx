@@ -94,10 +94,11 @@ export default async function Home({
 
               <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <Image
-                  src="/images/hero.jpg"
+                  src="/images/hero.webp"
                   alt="Jakub Owczarek"
-                  width={1200}
-                  height={1400}
+                  width={600}
+                  height={690}
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="h-[420px] w-full object-cover sm:h-[520px] md:h-[600px] lg:h-[640px]"
                   priority
                 />
