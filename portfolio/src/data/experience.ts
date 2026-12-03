@@ -42,14 +42,14 @@ export const experience: TimelineEntry[] = [
     bullets: {
       pl: [
         "Backend w .NET: API, modele danych, migracje baz danych",
-        "Panel administracyjny i widoki we frontendzie (Nuxt, Vue)",
+        "Panel administracyjny w Nuxt/Vue",
         "Migracje projektów i treści ze starszych systemów na nową platformę",
         "Bezpośredni kontakt z klientem, udział w analizie zadań i wycenach",
         "Proponuję klientom własne rozwiązania i usprawnienia",
       ],
       en: [
         ".NET backend: APIs, data models, database migrations",
-        "Admin panel and frontend views (Nuxt, Vue)",
+        "Admin panel in Nuxt/Vue",
         "Migrating projects and content from legacy systems to a new platform",
         "Direct client contact, taking part in task analysis and estimates",
         "Proposing my own solutions and improvements to clients",

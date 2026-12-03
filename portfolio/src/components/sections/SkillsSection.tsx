@@ -11,13 +11,13 @@ import { cn } from "@/lib/cn";
 const t = {
   title: { pl: "Umiejętności", en: "Skills" },
   subtitle: {
-    pl: "Technologie, z którymi pracuję. Najedź na którąś, żeby zobaczyć, gdzie jej używam.",
-    en: "The technologies I work with. Hover over one to see where I use it.",
+    pl: "Technologie, z którymi pracuję. Kliknij którąś, żeby zobaczyć, gdzie jej używam.",
+    en: "The technologies I work with. Click one to see where I use it.",
   },
   legendDaily: { pl: "używam na co dzień w pracy", en: "I use it daily at work" },
   hint: {
-    pl: "Najedź na technologię (na telefonie: dotknij), żeby zobaczyć szczegóły.",
-    en: "Hover over a technology (tap on mobile) to see the details.",
+    pl: "Najedź na technologię, żeby podejrzeć, albo kliknij, żeby przypiąć szczegóły.",
+    en: "Hover over a technology to preview it, or click to pin the details.",
   },
   daily: { pl: "Na co dzień w pracy w Ideo", en: "Daily at work at Ideo" },
   inProjects: { pl: "W projektach:", en: "In projects:" },
@@ -26,7 +26,11 @@ const t = {
 export default function SkillsSection({
   locale,
 }: Readonly<{ locale: Locale }>) {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  // najechanie = podgląd, kliknięcie = przypięcie (zostaje po zjechaniu myszką,
+  // więc można przejść do panelu i kliknąć link do projektu)
+  const [hoverId, setHoverId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const activeId = hoverId ?? pinnedId;
 
   const active = useMemo(
     () =>
@@ -49,7 +53,7 @@ export default function SkillsSection({
 
         <div
           className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
-          onMouseLeave={() => setActiveId(null)}
+          onMouseLeave={() => setHoverId(null)}
         >
           {skillGroups.map((group) => (
             <div
@@ -65,8 +69,13 @@ export default function SkillsSection({
                     key={skill.id}
                     skill={skill}
                     isActive={activeId === skill.id}
+                    isPinned={pinnedId === skill.id}
                     isDimmed={activeId !== null && activeId !== skill.id}
-                    onActivate={() => setActiveId(skill.id)}
+                    onHover={() => setHoverId(skill.id)}
+                    onPin={() => {
+                      setPinnedId(skill.id);
+                      setHoverId(null);
+                    }}
                   />
                 ))}
               </div>
@@ -102,21 +111,24 @@ export default function SkillsSection({
 function SkillChip({
   skill,
   isActive,
+  isPinned,
   isDimmed,
-  onActivate,
+  onHover,
+  onPin,
 }: Readonly<{
   skill: Skill;
   isActive: boolean;
+  isPinned: boolean;
   isDimmed: boolean;
-  onActivate: () => void;
+  onHover: () => void;
+  onPin: () => void;
 }>) {
   return (
     <button
       type="button"
-      onMouseEnter={onActivate}
-      onFocus={onActivate}
-      onClick={onActivate}
-      aria-pressed={isActive}
+      onMouseEnter={onHover}
+      onClick={onPin}
+      aria-pressed={isPinned}
       className={cn(
         "inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-semibold transition",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60",
