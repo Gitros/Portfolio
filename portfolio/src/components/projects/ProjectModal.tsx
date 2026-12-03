@@ -116,6 +116,11 @@ export default function ProjectModal({
           <p className="mt-2 text-stone-700 dark:text-stone-200">
             {project.description[locale]}
           </p>
+          {project.status && (
+            <p className="mt-3 rounded-2xl border border-stone-200 bg-stone-50 px-4 py-2 text-sm text-stone-600 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-300">
+              {project.status[locale]}
+            </p>
+          )}
 
           {/* kluczowe funkcje (jeśli masz about.features) */}
           {project.about?.features?.[locale]?.length ? (

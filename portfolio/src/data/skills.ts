@@ -1,117 +1,90 @@
-// src/data/skills.ts
-export type SkillLevel = "expert" | "advanced" | "intermediate";
-export type SkillCategoryId = "languages" | "frameworks" | "design" | "tools";
+import type { Locale } from "@/i18n/locales";
+import { projects } from "./projects";
 
-export type SkillFact = {
-  icon?: "time" | "projects" | "cert";
-  text: { pl: string; en: string };
-};
+type Text = Record<Locale, string>;
 
 export type Skill = {
   id: string;
   name: string;
-  level: SkillLevel;
-  facts?: SkillFact[]; // pokazywane w dymku na hover
+  /** używam na co dzień w pracy (Ideo) */
+  daily?: boolean;
+  /** nazwy ze `stack` projektów, które oznaczają tę technologię (domyślnie: name) */
+  aliases?: string[];
+  /** dodatkowe projekty (id), gdy technologii nie ma w `stack`, np. CQRS opisany w highlights */
+  extraProjects?: string[];
+  /** krótki dopisek zamiast / obok listy projektów */
+  note?: Text;
 };
 
-export type SkillCategory = {
-  id: SkillCategoryId;
-  label: { pl: string; en: string };
+export type SkillGroup = {
+  id: string;
+  label: Text;
   items: Skill[];
 };
 
-export const levelLabel: Record<SkillLevel, { pl: string; en: string }> = {
-  expert: { pl: "Ekspert", en: "Expert" },
-  advanced: { pl: "Zaawansowany", en: "Advanced" },
-  intermediate: { pl: "Średniozaawansowany", en: "Intermediate" },
-};
-
-export const levelDots: Record<SkillLevel, number> = {
-  expert: 5,
-  advanced: 4,
-  intermediate: 3,
-};
-
-export const levelProgress: Record<SkillLevel, number> = {
-  expert: 100,
-  advanced: 78,
-  intermediate: 58,
-};
-
-export const skills: SkillCategory[] = [
+export const skillGroups: SkillGroup[] = [
   {
-    id: "languages",
-    label: { pl: "Języki", en: "Languages" },
+    id: "backend",
+    label: { pl: "Backend", en: "Backend" },
     items: [
-      {
-        id: "cs",
-        name: "C#",
-        level: "advanced",
-        facts: [
-          { icon: "time", text: { pl: "2+ lata", en: "2+ years" } },
-          {
-            icon: "projects",
-            text: { pl: "3+ projektów", en: "3+ projects" },
-          },
-        ],
-      },
-      {
-        id: "ts",
-        name: "TypeScript",
-        level: "advanced",
-        facts: [
-          { icon: "time", text: { pl: "2+ lata", en: "2+ years" } },
-          { icon: "projects", text: { pl: "5+ projektów", en: "5+ projects" } },
-        ],
-      },
-      {
-        id: "js",
-        name: "JavaScript",
-        level: "advanced",
-        facts: [
-          { icon: "time", text: { pl: "3+ lata", en: "3+ years" } },
-          {
-            icon: "projects",
-            text: { pl: "10+ projektów", en: "10+ projects" },
-          },
-        ],
-      },
-      { id: "sql", name: "SQL", level: "advanced" },
-      { id: "htmlcss", name: "HTML/CSS", level: "expert" },
+      { id: "cs", name: "C#", daily: true },
+      { id: "dotnet", name: ".NET / ASP.NET Core", daily: true, aliases: [".NET", ".NET 8"] },
+      { id: "ef", name: "EF Core", daily: true },
+      { id: "rest", name: "REST API", daily: true, extraProjects: ["restaurant-ordering-app", "activityguard"] },
+      { id: "cqrs", name: "CQRS / MediatR", extraProjects: ["restaurant-ordering-app"] },
+      { id: "fluentvalidation", name: "FluentValidation", daily: true },
+      { id: "tests", name: "xUnit / Moq", aliases: ["xUnit", "Moq"] },
+      { id: "auth", name: "Keycloak / JWT", aliases: ["Keycloak", "JWT"] },
     ],
   },
   {
-    id: "frameworks",
-    label: { pl: "Frameworks & Libraries", en: "Frameworks & Libraries" },
+    id: "databases",
+    label: { pl: "Bazy danych", en: "Databases" },
     items: [
-      { id: "dotnet", name: ".NET", level: "advanced" },
-      { id: "ef", name: "EF Core", level: "advanced" },
-      { id: "react", name: "React", level: "advanced" },
-      { id: "next", name: "Next.js", level: "advanced" },
-      { id: "tailwind", name: "Tailwind CSS", level: "expert" },
-      { id: "xunit", name: "xUnit", level: "intermediate" },
-      { id: "mediatR", name: "MediatR", level: "advanced" },
+      { id: "postgres", name: "PostgreSQL", daily: true },
+      { id: "sqlserver", name: "SQL Server" },
+      { id: "firebird", name: "Firebird", aliases: ["Firebird 5.0"] },
     ],
   },
   {
-    id: "design",
-    label: { pl: "Design & UX", en: "Design & UX" },
+    id: "frontend",
+    label: { pl: "Frontend", en: "Frontend" },
     items: [
-      { id: "figma", name: "Figma", level: "advanced" },
-      { id: "miro", name: "Miro", level: "advanced" },
-      { id: "ux", name: "UI/UX Design", level: "intermediate" },
-      { id: "responsive", name: "Responsive Design", level: "advanced" },
+      { id: "ts", name: "TypeScript", daily: true },
+      { id: "vue", name: "Vue / Nuxt", daily: true },
+      { id: "react", name: "React" },
+      { id: "next", name: "Next.js" },
+      { id: "tailwind", name: "Tailwind CSS", aliases: ["Tailwind"] },
     ],
   },
   {
-    id: "tools",
-    label: { pl: "Tools & DevOps", en: "Tools & DevOps" },
+    id: "devops",
+    label: { pl: "DevOps i chmura", en: "DevOps & cloud" },
     items: [
-      { id: "git", name: "Git & GitHub", level: "expert" },
-      { id: "jenkins", name: "Jenkins", level: "expert" },
-      { id: "vscode", name: "VS Code / VS", level: "expert" },
-      { id: "docker", name: "Docker", level: "intermediate" },
-      { id: "azure", name: "Azure", level: "intermediate" },
+      { id: "docker", name: "Docker", daily: true },
+      { id: "k8s", name: "Kubernetes", daily: true },
+      { id: "gitlab", name: "GitLab CI", daily: true },
+      { id: "git", name: "Git", daily: true },
+      { id: "grafana", name: "Grafana", daily: true },
+      { id: "postman", name: "Postman", daily: true },
+      {
+        id: "azure",
+        name: "Azure",
+        note: {
+          pl: "Certyfikat AZ-104, w trakcie nauki do AZ-305",
+          en: "AZ-104 certified, studying for AZ-305",
+        },
+      },
     ],
   },
 ];
+
+/** Projekty z portfolio, w których użyto danej technologii. */
+export function projectsForSkill(skill: Skill) {
+  const names = skill.aliases ?? [skill.name];
+  return projects.filter(
+    (p) =>
+      p.stack.some((s) => names.includes(s)) ||
+      skill.extraProjects?.includes(p.id),
+  );
+}

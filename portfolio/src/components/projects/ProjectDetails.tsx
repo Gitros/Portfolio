@@ -1,5 +1,11 @@
 import type { Project } from "@/data/projects";
-import { BookOpen, Workflow, ExternalLink, GithubIcon } from "lucide-react";
+import {
+  BookOpen,
+  Workflow,
+  ExternalLink,
+  GithubIcon,
+  Info,
+} from "lucide-react";
 import MiroEmbed from "./MiroEmbed";
 import ProjectHighlights from "./ProjectHighlights";
 import ProjectLearnings from "./ProjectLearnings";
@@ -46,6 +52,12 @@ export default function ProjectDetails({
         <p className="text-stone-600 dark:text-stone-300">
           {project.short[locale]}
         </p>
+        {project.status && (
+          <p className="inline-flex items-start gap-2 rounded-2xl border border-stone-200 bg-stone-100/70 px-4 py-2 text-sm text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-600 dark:text-accent-400" />
+            {project.status[locale]}
+          </p>
+        )}
 
         <div className="flex flex-wrap gap-2">
           {project.stack.map((s) => (

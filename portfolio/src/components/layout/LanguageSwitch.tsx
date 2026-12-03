@@ -18,7 +18,7 @@ export default function LanguageSwitch({
   const pathname = usePathname() || `/${locale}`;
   const nextLocale = locale === "pl" ? "en" : "pl";
   const label = nextLocale.toUpperCase();
-  const title = nextLocale === "pl" ? "Zmien na PL" : "Switch to EN";
+  const title = nextLocale === "pl" ? "Zmień na PL" : "Switch to EN";
 
   return (
     <Link
