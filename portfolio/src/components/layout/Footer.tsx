@@ -18,7 +18,7 @@ export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
               Portfolio
             </div>
             <div className="mt-1 text-sm text-stone-600 dark:text-stone-300">
-              IT Specialist &amp; Developer
+              Full-stack Developer (.NET)
             </div>
           </div>
 

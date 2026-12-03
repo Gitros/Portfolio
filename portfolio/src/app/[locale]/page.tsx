@@ -1,13 +1,13 @@
 import Container from "@/components/layout/Container";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
-import EducationSection from "@/components/sections/EducationSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import type { Locale } from "@/i18n/locales";
 import { isLocale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
-import { GithubIcon, Linkedin, Mail, MailIcon } from "lucide-react";
+import { GithubIcon, Linkedin, MailIcon } from "lucide-react";
 import Image from "next/image";
 
 export default async function Home({
@@ -109,14 +109,13 @@ export default async function Home({
         </Container>
       </section>
 
-      {/* PLACEHOLDERS pod sekcje jak w Figmie */}
       <ProjectsSection locale={locale} />
+
+      <ExperienceSection locale={locale} />
 
       <SkillsSection locale={locale} />
 
-      <EducationSection locale={locale} />
-
-      <AboutSection locale={locale === "pl" ? "pl" : "en"} />
+      <AboutSection locale={locale} />
 
       <ContactSection locale={locale} />
     </main>

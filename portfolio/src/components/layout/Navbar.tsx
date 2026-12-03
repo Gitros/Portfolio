@@ -24,8 +24,8 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
 
   const items = [
     { id: "projects", label: m.nav.projects },
+    { id: "experience", label: m.nav.experience },
     { id: "skills", label: m.nav.skills },
-    { id: "education", label: m.nav.education },
     { id: "about", label: m.nav.about },
     { id: "contact", label: m.nav.contact },
   ];

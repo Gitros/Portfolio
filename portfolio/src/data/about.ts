@@ -1,133 +1,50 @@
-export type Locale = "pl" | "en";
-
-export type AboutStat = {
-  icon: "code" | "zap" | "trophy";
-  value: string;
-  label: Record<Locale, string>;
-};
+import type { Locale } from "@/i18n/locales";
 
 export type AboutTag = {
   icon: "code" | "game" | "mountain" | "coffee";
   text: Record<Locale, string>;
-  tone: "indigo" | "purple" | "green" | "amber";
-};
-
-export type AboutProcessStep = {
-  title: string;
-  subtitle: Record<Locale, string>;
-  icon: "spark" | "figma" | "discord" | "code";
-};
-
-export type AboutRole = {
-  title: string;
-  meta: Record<Locale, string>;
-  description: Record<Locale, string>;
-  icon: "briefcase" | "trophy";
-  tone: "indigo" | "purple";
+  tone: "accent" | "rose" | "green" | "amber";
 };
 
 export const aboutContent = {
   title: { pl: "O mnie", en: "About" },
   subtitle: {
-    pl: "Pasjonat technologii, esportu i główkowania nad rozwiązywaniem problemów :)",
-    en: "Tech enthusiast, esports organizer and web solutions builder",
+    pl: "Kilka słów o mnie poza CV.",
+    en: "A few words about me beyond the CV.",
   },
 
   cardTitle: { pl: "Kim jestem?", en: "Who am I?" },
   paragraphs: {
     pl: [
-      "Jestem informatykiem z tytułem technika informatyka, obecnie studiuję informatykę i pracuję jako IT Specialist w firmie Piccolo. Moją pasją jest tworzenie aplikacji webowych i rozwiązywanie problemów technicznych.",
-      "Oprócz programowania, zajmowałem się organizacją turniejów esportowych jako Ezsat, gdzie łączę moje umiejętności techniczne z pasją do gamingu. Posiadam również certyfikat grafika zdobyty podczas konkursu w technikum.",
+      "Jestem full-stack developerem z naciskiem na .NET. Na co dzień tworzę aplikacje webowe w software housie Ideo, a zaocznie kończę studia inżynierskie z informatyki.",
+      "Najbardziej lubię backend i szukanie dobrych rozwiązań dla klienta. Coraz mocniej wciąga mnie chmura: mam certyfikat Azure AZ-104 i uczę się do AZ-305.",
+      "Po godzinach jeżdżę na rowerze i śledzę nowości w technologiach. Przez kilka lat organizowałem też turnieje esportowe, co nauczyło mnie planowania i pracy z ludźmi.",
     ],
     en: [
-      "I’m an IT specialist with a technician diploma. I currently study computer science and work as an IT Specialist at Piccolo. I enjoy building web applications and solving technical problems.",
-      "Besides coding, I was organizing esports tournaments (Ezsat), combining my technical skills with gaming. I also have a design certificate earned during a high-school competition.",
+      "I'm a full-stack developer with a focus on .NET. Day to day I build web applications at the Ideo software house, and I'm finishing a part-time engineering degree in computer science.",
+      "I enjoy backend work the most, along with finding good solutions for clients. The cloud is pulling me in more and more: I'm Azure AZ-104 certified and studying for AZ-305.",
+      "After hours I ride my bike and follow what's new in tech. For a few years I also organized esports tournaments, which taught me planning and working with people.",
     ],
   },
 
   image: {
     src: "/images/about-bike.jpg",
-    alt: "Rower / outdoor",
+    alt: { pl: "Jakub na rowerze w lesie", en: "Jakub riding a bike in the forest" },
   },
-
-  stats: [
-    {
-      icon: "code",
-      value: "10+",
-      label: { pl: "Zrealizowanych projektów", en: "Delivered projects" },
-    },
-    {
-      icon: "zap",
-      value: "4+",
-      label: { pl: "Lata doświadczenia", en: "Years of experience" },
-    },
-    {
-      icon: "trophy",
-      value: "5+",
-      label: { pl: "Zorganizowanych turniejów", en: "Organized tournaments" },
-    },
-  ] satisfies AboutStat[],
 
   interestsTitle: { pl: "Zainteresowania", en: "Interests" },
   interests: [
     {
       icon: "code",
       text: { pl: "Programowanie", en: "Programming" },
-      tone: "indigo",
+      tone: "accent",
     },
-    { icon: "game", text: { pl: "E-sport", en: "Esports" }, tone: "purple" },
-    { icon: "mountain", text: { pl: "Outdoor", en: "Outdoor" }, tone: "green" },
+    { icon: "game", text: { pl: "E-sport", en: "Esports" }, tone: "rose" },
+    { icon: "mountain", text: { pl: "Rower i outdoor", en: "Cycling & outdoor" }, tone: "green" },
     {
       icon: "coffee",
-      text: { pl: "Tech News", en: "Tech News" },
+      text: { pl: "Nowości w IT", en: "Tech news" },
       tone: "amber",
     },
   ] satisfies AboutTag[],
-
-  processTitle: { pl: "Mój proces pracy", en: "My workflow" },
-  process: [
-    {
-      title: "Miro",
-      subtitle: { pl: "Planowanie", en: "Planning" },
-      icon: "spark",
-    },
-    { title: "Figma", subtitle: { pl: "Design", en: "Design" }, icon: "figma" },
-    {
-      title: "Discord",
-      subtitle: { pl: "Komunikacja", en: "Communication" },
-      icon: "discord",
-    },
-    {
-      title: "Development",
-      subtitle: { pl: "Implementacja", en: "Implementation" },
-      icon: "code",
-    },
-  ] satisfies AboutProcessStep[],
-
-  rolesTitle: { pl: "Role", en: "Roles" },
-  roles: [
-    {
-      title: "IT Specialist",
-      meta: { pl: "Piccolo • Obecnie", en: "Piccolo • Current" },
-      description: {
-        pl: "Zarządzanie infrastrukturą IT, wsparcie techniczne, rozwój rozwiązań webowych.",
-        en: "Managing IT infrastructure, technical support, and building web solutions.",
-      },
-      icon: "briefcase",
-      tone: "indigo",
-    },
-    {
-      title: {
-        pl: "Organizator Turniejów",
-        en: "Tournament Organizer",
-      } as unknown,
-      meta: { pl: "Ezsat • 2020-2023", en: "Ezsat • 2020-2023" },
-      description: {
-        pl: "Organizacja turniejów esportowych, zarządzanie społecznością graczy.",
-        en: "Organizing esports tournaments and managing the gaming community.",
-      },
-      icon: "trophy",
-      tone: "purple",
-    },
-  ] as unknown as AboutRole[],
 };

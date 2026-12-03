@@ -3,8 +3,8 @@ import type { Locale } from "./locales";
 export type Messages = {
   nav: {
     projects: string;
+    experience: string;
     skills: string;
-    education: string;
     about: string;
     contact: string;
   };
@@ -20,17 +20,17 @@ export type Messages = {
 const pl: Messages = {
   nav: {
     projects: "Projekty",
+    experience: "Doświadczenie",
     skills: "Umiejętności",
-    education: "Edukacja",
     about: "O mnie",
     contact: "Kontakt",
   },
   hero: {
-    badge: "Cześć!",
-    title1: "IT Specialist &",
+    badge: "Cześć, jestem Jakub",
+    title1: "Full-stack",
     title2: "Developer",
     subtitle:
-      "Student informatyki, tworzę aplikacje webowe i rozwiązuję problemy techniczne.",
+      "Z naciskiem na .NET. Tworzę aplikacje webowe w software housie Ideo. Mam certyfikat Azure AZ-104 i rozwijam się w stronę Cloud/DevOps.",
     ctaProjects: "Zobacz projekty",
   },
 };
@@ -38,17 +38,17 @@ const pl: Messages = {
 const en: Messages = {
   nav: {
     projects: "Projects",
+    experience: "Experience",
     skills: "Skills",
-    education: "Education",
     about: "About",
     contact: "Contact",
   },
   hero: {
-    badge: "Hi!",
-    title1: "IT Specialist &",
+    badge: "Hi, I'm Jakub",
+    title1: "Full-stack",
     title2: "Developer",
     subtitle:
-      "Computer Science student building web apps and solving technical problems.",
+      "With a focus on .NET. I build web applications at the Ideo software house. Azure AZ-104 certified and growing towards Cloud/DevOps.",
     ctaProjects: "See projects",
   },
 };
