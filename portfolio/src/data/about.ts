@@ -1,9 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 
 export type AboutTag = {
-  icon: "code" | "game" | "mountain" | "coffee";
   text: Record<Locale, string>;
-  tone: "accent" | "rose" | "green" | "amber";
 };
 
 export const aboutContent = {
@@ -34,17 +32,9 @@ export const aboutContent = {
 
   interestsTitle: { pl: "Zainteresowania", en: "Interests" },
   interests: [
-    {
-      icon: "code",
-      text: { pl: "Programowanie", en: "Programming" },
-      tone: "accent",
-    },
-    { icon: "game", text: { pl: "E-sport", en: "Esports" }, tone: "rose" },
-    { icon: "mountain", text: { pl: "Rower i outdoor", en: "Cycling & outdoor" }, tone: "green" },
-    {
-      icon: "coffee",
-      text: { pl: "Nowości w IT", en: "Tech news" },
-      tone: "amber",
-    },
+    { text: { pl: "Programowanie", en: "Programming" } },
+    { text: { pl: "E-sport", en: "Esports" } },
+    { text: { pl: "Rower i outdoor", en: "Cycling & outdoor" } },
+    { text: { pl: "Nowości w IT", en: "Tech news" } },
   ] satisfies AboutTag[],
 };

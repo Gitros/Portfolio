@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Container from "./Container";
 import LanguageSwitch from "./LanguageSwitch";
+import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import type { Locale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
@@ -33,12 +34,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top))] border-b border-stone-200 bg-stone-50/80 pt-[env(safe-area-inset-top)] backdrop-blur md:sticky md:h-16 md:pt-0 dark:border-stone-800 dark:bg-stone-950/70">
       <Container className="grid h-full grid-cols-[1fr_auto_1fr] items-center">
-        <Link
-          href={`/${locale}`}
-          className="justify-self-start text-base font-semibold tracking-tight text-accent-700 dark:text-accent-300"
-        >
-          Portfolio
-        </Link>
+        <Logo href={`/${locale}`} className="justify-self-start" />
 
         <div className="flex items-center justify-center gap-2 justify-self-center">
           <nav className="hidden items-center justify-center gap-6 md:flex">

@@ -1,4 +1,5 @@
 import Container from "@/components/layout/Container";
+import Logo from "@/components/layout/Logo";
 import type { Locale } from "@/i18n/locales";
 import { Github, Linkedin, Mail } from "lucide-react";
 
@@ -14,10 +15,8 @@ export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           {/* left */}
           <div className="min-w-0">
-            <div className="text-lg font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
-              Portfolio
-            </div>
-            <div className="mt-1 text-sm text-stone-600 dark:text-stone-300">
+            <Logo href={`/${locale}`} />
+            <div className="mt-2 text-sm text-stone-600 dark:text-stone-300">
               Full-stack Developer (.NET)
             </div>
           </div>

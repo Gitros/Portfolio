@@ -1,4 +1,3 @@
-import { GraduationCap } from "lucide-react";
 import type { ProjectLearningGroup } from "@/data/projects";
 
 type Locale = "pl" | "en";
@@ -15,7 +14,6 @@ export default function ProjectLearnings({
   return (
     <section className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
       <div className="mb-4 flex items-center gap-2">
-        <GraduationCap className="h-5 w-5 text-accent-600 dark:text-accent-300" />
         <h3 className="text-xl font-extrabold text-stone-900 dark:text-stone-100">
           {t("Czego się nauczyłem", "What I learned")}
         </h3>

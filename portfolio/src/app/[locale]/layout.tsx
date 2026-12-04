@@ -5,6 +5,13 @@ import Navbar from "@/components/layout/Navbar";
 import ThemeProvider from "@/components/providers/ThemeProvider";
 import type { Locale } from "@/i18n/locales";
 import { isLocale, locales } from "@/i18n/locales";
+import {
+  localeAlternates,
+  ogImage,
+  siteDescription,
+  siteName,
+  siteUrl,
+} from "@/lib/site";
 import { ReactNode } from "react";
 
 export function generateStaticParams() {
@@ -16,13 +23,30 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  const { locale: rawLocale } = await params;
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : "pl";
+  const title = `${siteName} | Full-stack Developer (.NET)`;
+
   return {
-    title: "Jakub Owczarek | Portfolio",
-    description:
-      locale === "en"
-        ? "Portfolio - projects, experience and contact."
-        : "Portfolio - projekty, doświadczenie i kontakt.",
+    metadataBase: new URL(siteUrl),
+    title: { default: title, template: `%s | ${siteName}` },
+    description: siteDescription[locale],
+    alternates: localeAlternates("", locale),
+    openGraph: {
+      type: "website",
+      siteName,
+      title,
+      description: siteDescription[locale],
+      url: `/${locale}`,
+      locale: locale === "pl" ? "pl_PL" : "en_US",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: siteDescription[locale],
+      images: [ogImage.url],
+    },
   };
 }
 

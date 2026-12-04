@@ -18,10 +18,9 @@ export type Project = {
   title: string;
   short: { pl: string; en: string };
   description: { pl: string; en: string };
-  /** uczciwy status projektu, np. czy został wdrożony */
-  status?: { pl: string; en: string };
   stack: string[];
   links: { github?: string; demo?: string; video?: string };
+  /** miniatura projektu, np. "/images/projects/activityguard.png" (16:10) */
   image?: string;
   learnings?: ProjectLearningGroup[];
 
@@ -62,10 +61,6 @@ export const projects: Project[] = [
     description: {
       pl: "Aplikacja do obsługi zamówień przypisanych do stolików, rozliczeń oraz pracy zespołowej (backend .NET + frontend Next.js). Projekt rozwijany w zespole 5-osobowym — pełniłem rolę Project Lead / Backend Developera (koordynacja prac, planowanie, decyzje architektoniczne, code review z seniorem).",
       en: "System for table orders, billing, and team workflow (backend .NET + frontend Next.js). Built by a 5-person team — I worked as Project Lead / Backend Developer (coordination, planning, architecture decisions, senior code reviews).",
-    },
-    status: {
-      pl: "Projekt dla prawdziwej restauracji. Rozwój zatrzymał się przed wdrożeniem, a kod i nagranie demo są dostępne.",
-      en: "Built for a real restaurant. Development stopped before deployment; the code and a demo video are available.",
     },
     stack: [
       ".NET 8",

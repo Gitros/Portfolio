@@ -1,5 +1,3 @@
-import { Sparkles } from "lucide-react";
-
 export default function ProjectHighlights({
   title,
   items,
@@ -10,7 +8,6 @@ export default function ProjectHighlights({
   return (
     <section className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
       <div className="mb-4 flex items-center gap-2">
-        <Sparkles className="h-5 w-5 text-accent-600 dark:text-accent-300" />
         <h3 className="text-xl font-extrabold text-stone-900 dark:text-stone-100">
           {title}
         </h3>

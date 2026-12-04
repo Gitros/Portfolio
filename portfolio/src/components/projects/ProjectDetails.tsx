@@ -1,11 +1,9 @@
 import type { Project } from "@/data/projects";
 import {
-  BookOpen,
-  Workflow,
   ExternalLink,
   GithubIcon,
-  Info,
 } from "lucide-react";
+import Image from "next/image";
 import MiroEmbed from "./MiroEmbed";
 import ProjectHighlights from "./ProjectHighlights";
 import ProjectLearnings from "./ProjectLearnings";
@@ -52,12 +50,6 @@ export default function ProjectDetails({
         <p className="text-stone-600 dark:text-stone-300">
           {project.short[locale]}
         </p>
-        {project.status && (
-          <p className="inline-flex items-start gap-2 rounded-2xl border border-stone-200 bg-stone-100/70 px-4 py-2 text-sm text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent-600 dark:text-accent-400" />
-            {project.status[locale]}
-          </p>
-        )}
 
         <div className="flex flex-wrap gap-2">
           {project.stack.map((s) => (
@@ -105,11 +97,24 @@ export default function ProjectDetails({
         </div>
       </header>
 
+      {/* miniatura: tylko gdy nie ma wideo, żeby nie dublować */}
+      {project.image && !hasVideo && (
+        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-200 shadow-sm dark:border-stone-800">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(min-width: 1440px) 1376px, 100vw"
+            className="object-cover object-top"
+            priority
+          />
+        </div>
+      )}
+
       {/* O projekcie */}
       {project.about && (
         <section className="rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
           <div className="mb-6 flex items-center gap-3">
-            <BookOpen className="h-5 w-5 text-accent-600 dark:text-accent-300" />
             <h2 className="text-2xl font-bold">{t("O projekcie", "About")}</h2>
           </div>
 
@@ -199,7 +204,6 @@ export default function ProjectDetails({
       {project.process?.length ? (
         <section className="rounded-3xl border border-accent-100 bg-accent-50/50 p-8 dark:border-accent-400/20 dark:bg-accent-500/5">
           <div className="mb-6 flex items-center gap-3">
-            <Workflow className="h-5 w-5 text-accent-600 dark:text-accent-300" />
             <h2 className="text-2xl font-bold">
               {t("Proces powstawania", "How I built it")}
             </h2>

@@ -1,7 +1,8 @@
 "use client";
 
 import type { Project } from "@/data/projects";
-import { ArrowRight, Star, GithubIcon, Video } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, GithubIcon, Video } from "lucide-react";
 
 export default function FeaturedProject({
   project,
@@ -20,6 +21,46 @@ export default function FeaturedProject({
         ? project.links.video
         : `https://www.youtube.com/watch?v=${project.links.video}`
       : null;
+
+  const links = (
+    <>
+      {project.links.github && (
+        <a
+          href={project.links.github}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className={[
+            "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
+            "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+            "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
+            "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
+          ].join(" ")}
+        >
+          <GithubIcon className="h-4 w-4" />
+          GitHub
+        </a>
+      )}
+
+      {videoHref && (
+        <a
+          href={videoHref}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className={[
+            "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
+            "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+            "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
+            "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
+          ].join(" ")}
+        >
+          <Video className="h-4 w-4" />
+          Video
+        </a>
+      )}
+    </>
+  );
 
   return (
     <div
@@ -69,7 +110,6 @@ export default function FeaturedProject({
               "dark:bg-accent-500/15 dark:text-accent-200",
             ].join(" ")}
           >
-            <Star className="h-4 w-4" />
             {t("Wyróżniony", "Featured")}
           </div>
 
@@ -96,7 +136,7 @@ export default function FeaturedProject({
             ))}
           </div>
 
-          <div className="pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <span
               className={[
                 "inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-bold transition",
@@ -107,66 +147,44 @@ export default function FeaturedProject({
               {t("Otwórz szczegóły", "Open details")}
               <ArrowRight className="h-4 w-4" />
             </span>
+            {/* z miniaturą linki idą tutaj, bo prawa kolumna jest zajęta */}
+            {project.image && links}
           </div>
         </div>
 
-        {/* right */}
-        <div
-          className={[
-            "rounded-3xl border p-6",
-            "border-stone-200 bg-white/70",
-            "dark:border-white/10 dark:bg-white/5",
-          ].join(" ")}
-        >
-          <p className="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-200/70">
-            {t("Szybkie linki", "Quick links")}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-3">
-            {project.links.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className={[
-                  "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                  "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
-                  "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-                  "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
-                ].join(" ")}
-              >
-                <GithubIcon className="h-4 w-4" />
-                GitHub
-              </a>
-            )}
-
-            {videoHref && (
-              <a
-                href={videoHref}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className={[
-                  "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                  "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
-                  "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-                  "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
-                ].join(" ")}
-              >
-                <Video className="h-4 w-4" />
-                Video
-              </a>
-            )}
+        {/* right: miniatura, a bez niej szybkie linki */}
+        {project.image ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-white/10">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+            />
           </div>
+        ) : (
+          <div
+            className={[
+              "rounded-3xl border p-6",
+              "border-stone-200 bg-white/70",
+              "dark:border-white/10 dark:bg-white/5",
+            ].join(" ")}
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-200/70">
+              {t("Szybkie linki", "Quick links")}
+            </p>
 
-          <div className="mt-5 text-sm text-stone-500 dark:text-stone-200/80">
-            {t(
-              "Kliknij kafelek, żeby zobaczyć opis, proces i materiały.",
-              "Click the tile to see description, process and resources.",
-            )}
+            <div className="mt-4 flex flex-wrap gap-3">{links}</div>
+
+            <div className="mt-5 text-sm text-stone-500 dark:text-stone-200/80">
+              {t(
+                "Kliknij kafelek, żeby zobaczyć opis, proces i materiały.",
+                "Click the tile to see description, process and resources.",
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

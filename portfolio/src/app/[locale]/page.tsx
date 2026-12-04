@@ -7,7 +7,8 @@ import SkillsSection from "@/components/sections/SkillsSection";
 import type { Locale } from "@/i18n/locales";
 import { isLocale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
-import { GithubIcon, Linkedin, MailIcon } from "lucide-react";
+import { getCvHref } from "@/lib/site";
+import { Download, GithubIcon, Linkedin, MailIcon } from "lucide-react";
 import Image from "next/image";
 
 export default async function Home({
@@ -20,11 +21,13 @@ export default async function Home({
   const locale: Locale = isLocale(localeParam) ? (localeParam as Locale) : "pl";
 
   const m = getMessages(locale);
+  const cvHref = getCvHref(locale);
 
   return (
     <main>
       {/* HERO */}
-      <section className="relative overflow-hidden pt-10 pb-14 md:pt-12 md:pb-20">
+      {/* na desktopie hero wypełnia ekran (minus navbar) */}
+      <section className="relative flex overflow-hidden pt-10 pb-14 md:min-h-[calc(100svh-4rem)] md:items-center md:py-10">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-24 left-1/2 -translate-x-1/2">
             <div className="h-130 w-225 rounded-full blur-3xl bg-linear-to-r from-accent-200/60 via-orange-200/40 to-amber-100/40 dark:from-accent-500/20 dark:via-orange-500/10 dark:to-amber-500/10 gradient-float" />
@@ -37,7 +40,7 @@ export default async function Home({
             <div className="flex flex-col justify-center">
               <div>
                 <span className="inline-flex items-center rounded-full border border-accent-100 bg-accent-50 px-3 py-1 text-sm font-semibold text-accent-700 dark:border-accent-400/30 dark:bg-accent-500/10 dark:text-accent-300">
-                  👋 {m.hero.badge}
+                  {m.hero.badge}
                 </span>
 
                 <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 lg:text-6xl">
@@ -55,6 +58,16 @@ export default async function Home({
                   <a href="#projects" className="btn-primary">
                     {m.hero.ctaProjects} →
                   </a>
+                  {cvHref && (
+                    <a
+                      href={cvHref}
+                      download
+                      className="btn-ghost inline-flex items-center gap-2"
+                    >
+                      <Download className="h-4 w-4" />
+                      {m.hero.ctaCv}
+                    </a>
+                  )}
                 </div>
 
                 {/* social icons UNDER CTA */}
@@ -100,7 +113,7 @@ export default async function Home({
                   height={1494}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   quality={90}
-                  className="h-[420px] w-full object-cover sm:h-[520px] md:h-[600px] lg:h-[640px]"
+                  className="h-[420px] w-full object-cover sm:h-[520px] md:h-[min(640px,calc(100svh-9rem))] md:min-h-[440px]"
                   priority
                 />
               </div>

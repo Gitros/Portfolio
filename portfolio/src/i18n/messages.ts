@@ -14,6 +14,7 @@ export type Messages = {
     title2: string;
     subtitle: string;
     ctaProjects: string;
+    ctaCv: string;
   };
 };
 
@@ -32,6 +33,7 @@ const pl: Messages = {
     subtitle:
       "Z naciskiem na .NET. Tworzę aplikacje webowe w software housie Ideo. Mam certyfikat Azure AZ-104 i rozwijam się w stronę Cloud/DevOps.",
     ctaProjects: "Zobacz projekty",
+    ctaCv: "Pobierz CV",
   },
 };
 
@@ -50,6 +52,7 @@ const en: Messages = {
     subtitle:
       "With a focus on .NET. I build web applications at the Ideo software house. Azure AZ-104 certified and growing towards Cloud/DevOps.",
     ctaProjects: "See projects",
+    ctaCv: "Download CV",
   },
 };
 

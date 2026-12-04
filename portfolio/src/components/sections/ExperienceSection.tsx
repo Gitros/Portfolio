@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Award, BriefcaseBusiness, GraduationCap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Container from "@/components/layout/Container";
 import type { Locale } from "@/i18n/locales";
 import {
@@ -70,7 +70,6 @@ export default function ExperienceSection({
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-2 lg:gap-16">
           <div className={cn(tab !== "experience" && "hidden lg:block")}>
             <ColumnHeader
-              icon={<BriefcaseBusiness className="h-5 w-5" />}
               label={t.experience[locale]}
             />
             <Timeline entries={experience} locale={locale} />
@@ -78,14 +77,12 @@ export default function ExperienceSection({
 
           <div className={cn(tab !== "education" && "hidden lg:block")}>
             <ColumnHeader
-              icon={<GraduationCap className="h-5 w-5" />}
               label={t.education[locale]}
             />
             <Timeline entries={education} locale={locale} />
 
             <div className="mt-10">
               <ColumnHeader
-                icon={<Award className="h-5 w-5" />}
                 label={t.certificates[locale]}
               />
               <ul className="space-y-3">
@@ -123,18 +120,13 @@ export default function ExperienceSection({
   );
 }
 
-function ColumnHeader({
-  icon,
-  label,
-}: Readonly<{ icon: React.ReactNode; label: string }>) {
+function ColumnHeader({ label }: Readonly<{ label: string }>) {
   return (
-    <div className="mb-6 flex items-center gap-3">
-      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent-50 text-accent-700 dark:bg-accent-500/10 dark:text-accent-300">
-        {icon}
-      </span>
+    <div className="mb-6 flex items-center gap-4">
       <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
         {label}
       </h3>
+      <span className="h-px flex-1 bg-stone-200 dark:bg-stone-800" />
     </div>
   );
 }
