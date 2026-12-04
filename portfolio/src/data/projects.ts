@@ -80,7 +80,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "https://github.com/OrderingApp/RestaurantOrderingAppSolution",
-      video: "epTyWyW6y2s", // uzupełnisz
+      // video: "YOUTUBE_ID", // dodaj, gdy nagrasz wideo do tego projektu
     },
 
     learnings: [
@@ -261,7 +261,7 @@ export const projects: Project[] = [
     ],
     links: {
       github: "https://github.com/Gitros/activity-guard",
-      // video: "YOUTUBE_ID", // dodaj, gdy nagrasz wideo do tego projektu
+      video: "epTyWyW6y2s",
       // demo: "", // jak zrobisz deploy, tu dasz url
     },
     // image: "/images/projects/activityguard.png", // plik jeszcze nie istnieje
