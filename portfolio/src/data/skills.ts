@@ -6,6 +6,8 @@ type Text = Record<Locale, string>;
 export type Skill = {
   id: string;
   name: string;
+  /** nazwa zależna od języka, gdy nie jest nazwą własną (np. „Sieci komputerowe”) */
+  localName?: Text;
   /** używam na co dzień w pracy (Ideo) */
   daily?: boolean;
   /** nazwy ze `stack` projektów, które oznaczają tę technologię (domyślnie: name) */
@@ -77,7 +79,42 @@ export const skillGroups: SkillGroup[] = [
       },
     ],
   },
+  {
+    id: "basics",
+    label: { pl: "Podstawy", en: "Basics" },
+    items: [
+      {
+        id: "php",
+        name: "PHP / Laravel",
+        note: {
+          pl: "Projekty na studiach, m.in. aplikacja w Laravelu.",
+          en: "University projects, including a Laravel app.",
+        },
+      },
+      {
+        id: "linux",
+        name: "Linux",
+        note: {
+          pl: "Podstawy z technikum informatycznego (INF.02).",
+          en: "Basics from IT technical school (INF.02).",
+        },
+      },
+      {
+        id: "networks",
+        name: "Sieci komputerowe",
+        localName: { pl: "Sieci komputerowe", en: "Computer networks" },
+        note: {
+          pl: "Podstawy z technikum informatycznego (INF.02).",
+          en: "Basics from IT technical school (INF.02).",
+        },
+      },
+    ],
+  },
 ];
+
+export function skillName(skill: Skill, locale: Locale) {
+  return skill.localName?.[locale] ?? skill.name;
+}
 
 /** Projekty z portfolio, w których użyto danej technologii. */
 export function projectsForSkill(skill: Skill) {

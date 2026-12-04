@@ -1,10 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import type { Locale } from "@/i18n/locales";
-import { projectsForSkill, skillGroups, type Skill } from "@/data/skills";
+import { X } from "lucide-react";
+import {
+  projectsForSkill,
+  skillGroups,
+  skillName,
+  type Skill,
+} from "@/data/skills";
 import { cn } from "@/lib/cn";
 
 const t = {
@@ -13,15 +19,13 @@ const t = {
     pl: "Technologie, z którymi pracuję. Kliknij którąś, żeby zobaczyć, gdzie jej używam.",
     en: "The technologies I work with. Click one to see where I use it.",
   },
-  legendDaily: { pl: "na co dzień w pracy", en: "daily at work" },
-  legendOther: { pl: "w projektach i nauce", en: "in projects and learning" },
   pickTitle: { pl: "Wybierz technologię", en: "Pick a technology" },
   hint: {
-    pl: "Najedź, żeby podejrzeć, albo kliknij, żeby przypiąć. Zobaczysz, czy używam jej w pracy i w których projektach.",
-    en: "Hover to preview or click to pin. You'll see whether I use it at work and in which projects.",
+    pl: "Najedź, żeby podejrzeć, albo kliknij, żeby przypiąć (ponowne kliknięcie odpina). Zobaczysz, czy używam jej w pracy i w których projektach.",
+    en: "Hover to preview or click to pin (click again to unpin). You'll see whether I use it at work and in which projects.",
   },
   daily: { pl: "Na co dzień w pracy w Ideo", en: "Daily at work at Ideo" },
-  notDaily: { pl: "Poza codzienną pracą", en: "Outside my daily work" },
+  unpin: { pl: "Odepnij", en: "Unpin" },
   inProjects: { pl: "W projektach", en: "In projects" },
   noProjects: {
     pl: "Nie ma jej jeszcze w projektach na tej stronie.",
@@ -37,6 +41,16 @@ export default function SkillsSection({
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
   const activeId = hoverId ?? pinnedId;
+
+  // Esc odpina
+  useEffect(() => {
+    if (!pinnedId) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPinnedId(null);
+    };
+    globalThis.addEventListener("keydown", onKey);
+    return () => globalThis.removeEventListener("keydown", onKey);
+  }, [pinnedId]);
 
   const active = useMemo(
     () =>
@@ -75,13 +89,16 @@ export default function SkillsSection({
                   {group.items.map((skill) => (
                     <SkillChip
                       key={skill.id}
-                      skill={skill}
+                      name={skillName(skill, locale)}
                       isActive={activeId === skill.id}
                       isPinned={pinnedId === skill.id}
                       isDimmed={activeId !== null && activeId !== skill.id}
                       onHover={() => setHoverId(skill.id)}
                       onPin={() => {
-                        setPinnedId(skill.id);
+                        // drugie kliknięcie w przypiętą odpina
+                        setPinnedId((prev) =>
+                          prev === skill.id ? null : skill.id,
+                        );
                         setHoverId(null);
                       }}
                     />
@@ -89,28 +106,24 @@ export default function SkillsSection({
                 </div>
               </div>
             ))}
-
-            {/* legenda */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-b-3xl bg-stone-50 px-6 py-3 text-xs text-stone-500 dark:bg-stone-950/40 dark:text-stone-400">
-              <span className="inline-flex items-center gap-2">
-                <span className="h-3 w-5 rounded border border-accent-300 bg-accent-100 dark:border-accent-400/40 dark:bg-accent-500/20" />
-                {t.legendDaily[locale]}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="h-3 w-5 rounded border border-stone-300 dark:border-stone-700" />
-                {t.legendOther[locale]}
-              </span>
-            </div>
           </div>
 
           {/* szczegóły: obok na desktopie, pod spodem na telefonie */}
           <aside
             aria-live="polite"
-            className="rounded-3xl border border-stone-200 bg-stone-100/60 p-6 lg:sticky lg:top-24 lg:self-start dark:border-stone-800 dark:bg-stone-900/50"
+            className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900"
           >
             <div className="min-h-[150px]">
               {active ? (
-                <SkillDetails skill={active} locale={locale} />
+                <SkillDetails
+                  skill={active}
+                  locale={locale}
+                  onUnpin={
+                    pinnedId === active.id && !hoverId
+                      ? () => setPinnedId(null)
+                      : undefined
+                  }
+                />
               ) : (
                 <>
                   <p className="text-lg font-bold text-stone-900 dark:text-stone-100">
@@ -130,14 +143,14 @@ export default function SkillsSection({
 }
 
 function SkillChip({
-  skill,
+  name,
   isActive,
   isPinned,
   isDimmed,
   onHover,
   onPin,
 }: Readonly<{
-  skill: Skill;
+  name: string;
   isActive: boolean;
   isPinned: boolean;
   isDimmed: boolean;
@@ -153,16 +166,13 @@ function SkillChip({
       className={cn(
         "rounded-lg border px-3 py-1.5 text-sm font-semibold transition",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60",
-        skill.daily
-          ? "border-accent-200 bg-accent-50 text-accent-800 dark:border-accent-400/30 dark:bg-accent-500/10 dark:text-accent-200"
-          : "border-stone-200 bg-transparent text-stone-700 dark:border-stone-700 dark:text-stone-200",
-        isActive &&
-          "border-accent-500 ring-1 ring-accent-500 dark:border-accent-400 dark:ring-accent-400",
-        !isActive && "hover:border-accent-400",
+        isActive
+          ? "border-accent-500 bg-accent-50 text-accent-800 ring-1 ring-accent-500 dark:border-accent-400 dark:bg-accent-500/10 dark:text-accent-200 dark:ring-accent-400"
+          : "border-stone-200 bg-stone-50 text-stone-800 hover:border-accent-400 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100",
         isDimmed && "opacity-45",
       )}
     >
-      {skill.name}
+      {name}
     </button>
   );
 }
@@ -170,25 +180,34 @@ function SkillChip({
 function SkillDetails({
   skill,
   locale,
-}: Readonly<{ skill: Skill; locale: Locale }>) {
+  onUnpin,
+}: Readonly<{ skill: Skill; locale: Locale; onUnpin?: () => void }>) {
   const used = projectsForSkill(skill);
 
   return (
     <div className="space-y-4 text-sm">
-      <div>
-        <p className="text-lg font-bold text-stone-900 dark:text-stone-100">
-          {skill.name}
-        </p>
-        <p
-          className={cn(
-            "mt-1 font-semibold",
-            skill.daily
-              ? "text-accent-700 dark:text-accent-300"
-              : "text-stone-500 dark:text-stone-400",
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-lg font-bold text-stone-900 dark:text-stone-100">
+            {skillName(skill, locale)}
+          </p>
+          {skill.daily && (
+            <p className="mt-1 font-semibold text-accent-700 dark:text-accent-300">
+              {t.daily[locale]}
+            </p>
           )}
-        >
-          {skill.daily ? t.daily[locale] : t.notDaily[locale]}
-        </p>
+        </div>
+        {onUnpin && (
+          <button
+            type="button"
+            onClick={onUnpin}
+            aria-label={t.unpin[locale]}
+            title={t.unpin[locale]}
+            className="-mr-2 -mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {skill.note && (
@@ -197,6 +216,7 @@ function SkillDetails({
         </p>
       )}
 
+      {(used.length > 0 || !skill.note) && (
       <div>
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
           {t.inProjects[locale]}
@@ -220,6 +240,7 @@ function SkillDetails({
           </p>
         )}
       </div>
+      )}
     </div>
   );
 }
