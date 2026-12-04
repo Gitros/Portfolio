@@ -1,6 +1,6 @@
 # Portfolio
 
-Moje portfolio: [portfolio-rosy-iota-29.vercel.app](https://portfolio-rosy-iota-29.vercel.app)
+Moje portfolio: [jakub-owczarek.vercel.app](https://jakub-owczarek.vercel.app)
 
 Strona w dwóch językach (PL/EN) z projektami, doświadczeniem, umiejętnościami i kontaktem. Każdy projekt ma własną podstronę z opisem architektury, procesu powstawania i wniosków.
 

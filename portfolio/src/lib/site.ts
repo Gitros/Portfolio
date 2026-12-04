@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/locales";
 
 /** adres strony: do linków w podglądzie (Open Graph), sitemapy i hreflang */
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-rosy-iota-29.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://jakub-owczarek.vercel.app"
 ).replace(/\/$/, "");
 
 export const siteName = "Jakub Owczarek";
