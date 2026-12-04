@@ -66,6 +66,8 @@ export const projects: Project[] = [
       ".NET 8",
       "C#",
       "EF Core",
+      "FluentValidation",
+      "AutoMapper",
       "SQL Server",
       "Keycloak",
       "xUnit",
@@ -89,12 +91,12 @@ export const projects: Project[] = [
         items: {
           pl: [
             "Koordynacja pracy 5-osobowego zespołu (2× spotkania tygodniowo, priorytety, podział zadań).",
-            "Discord + bot do tasków (mini-Jira), jasna komunikacja i szybkie decyzje.",
+            "Tablica Kanban połączona z Discordem przez webhooki i konkretnie opisane zadania (endpointy, DTO, checklisty).",
             "Współpraca backend ↔ frontend ↔ UI: kontrakty API i iteracje po feedbacku.",
           ],
           en: [
             "Coordinated a 5-person team (2× weekly syncs, priorities, task breakdown).",
-            "Discord + task bot (mini-Jira), clear communication and fast decisions.",
+            "Kanban board connected to Discord via webhooks, with concrete task descriptions (endpoints, DTOs, checklists).",
             "Backend ↔ frontend ↔ UI collaboration: API contracts and feedback iterations.",
           ],
         },
@@ -131,7 +133,7 @@ export const projects: Project[] = [
         items: [
           "Clean Architecture (Domain / Application / Infrastructure / API) + CQRS",
           "Autoryzacja i uwierzytelnianie przez Keycloak (role, tokeny, zabezpieczenia endpointów)",
-          "Mechanizm zdarzeń (eventy domenowe / integracyjne) pod audyt i historię akcji",
+          "Event store do śledzenia zmian zamówień i płatności",
           "Testy jednostkowe serwisów (xUnit + Moq + FluentAssertions)",
           "EF Core: konfiguracje encji, seedy, relacje, walidacje i mapowanie DTO (AutoMapper)",
         ],
@@ -141,7 +143,7 @@ export const projects: Project[] = [
         items: [
           "Clean Architecture (Domain / Application / Infrastructure / API) + CQRS",
           "Keycloak auth (roles, tokens, secured endpoints)",
-          "Event mechanism (domain/integration events) for auditing and history",
+          "Event store tracking changes to orders and payments",
           "Unit tests for services (xUnit + Moq + FluentAssertions)",
           "EF Core: entity configs, seeding, relations, DTO mapping (AutoMapper)",
         ],
@@ -157,15 +159,19 @@ export const projects: Project[] = [
           "Tworzenie i zarządzanie zamówieniami przypisanymi do stolików",
           "Dodawanie pozycji z menu oraz składników",
           "Historia zamówień i rachunków",
-          "Wydruki do kuchni przez Wi-Fi",
+          "Wydruki dla kuchni na drukarce sieciowej",
           "Szybkie rozliczanie pojedynczych osób przy stole",
+          "Rezerwacje",
+          "Podsumowanie dnia",
         ],
         en: [
           "Create and manage table orders",
           "Add menu items and ingredients",
           "Order & bill history",
-          "Kitchen printing over Wi-Fi",
+          "Kitchen printouts on a network printer",
           "Split bills per guest",
+          "Reservations",
+          "End-of-day summary",
         ],
       },
       architecture: {
@@ -231,10 +237,18 @@ export const projects: Project[] = [
       {
         title: { pl: "Komunikacja i taski", en: "Comms & tasks" },
         text: {
-          pl: "Postawiliśmy Discorda + bota do tasków. Spotkania 2x w tygodniu i stałe iteracje.",
-          en: "We set up Discord with a task bot. Syncs twice a week and continuous iterations.",
+          pl: "Zadania prowadziliśmy na tablicy Kanban z etykietami dla backendu, frontendu, dokumentacji i grafiki (ok. 50 zadań, ponad 35 zamkniętych). Tablica była połączona z Discordem przez webhooki, więc nowe zadania i zmiany statusów trafiały same na kanały zespołu. Prowadziłem spotkania 2x w tygodniu i dzieliłem pracę między backend, frontend i grafikę.",
+          en: "We ran tasks on a Kanban board with labels for backend, frontend, documentation and design (about 50 tasks, over 35 closed). The board was connected to Discord via webhooks, so new tasks and status changes showed up on the team channels automatically. I ran syncs twice a week and split the work between backend, frontend and design.",
         },
-        tags: ["Discord", "Process"],
+        tags: ["Kanban", "Discord", "Webhooks", "Process"],
+      },
+      {
+        title: { pl: "Review i refaktor backendu", en: "Backend review & refactor" },
+        text: {
+          pl: "Po czasie przejrzałem backend i poprawiłem liczenie rabatów i sum zamówień, reguły stanów zamówień i stolików oraz podwójne liczenie przychodu w zdarzeniach. Obsługę błędów przeniosłem do jednego middleware i dopisałem testy regresyjne.",
+          en: "Later I reviewed the backend and fixed discount and order total calculations, order and table state rules, and revenue being counted twice in events. I moved error handling into a single middleware and added regression tests.",
+        },
+        tags: ["Refactor", "Tests"],
       },
     ],
   },
