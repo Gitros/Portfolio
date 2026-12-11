@@ -253,6 +253,141 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "supplement-store",
+    title: "Supplement Store",
+    short: {
+      pl: "Sklep z suplementami: API w .NET 10 z regułami magazynu, zamówień i ról + aplikacja w React Native.",
+      en: "Supplement store: .NET 10 API with stock, order and role rules + a React Native app.",
+    },
+    description: {
+      pl: "REST API w Clean Architecture z CQRS (MediatR) i PostgreSQL oraz aplikacja mobilna w React Native. Poza CRUD-em katalogu API pilnuje stanu magazynu, cyklu życia zamówienia i uprawnień użytkowników, a testy jednostkowe i integracyjne uruchamia CI.",
+      en: "Clean Architecture REST API with CQRS (MediatR) and PostgreSQL, plus a React Native mobile app. Beyond catalog CRUD, the API enforces stock levels, the order lifecycle and user permissions, with unit and integration tests running in CI.",
+    },
+    stack: [
+      ".NET 10",
+      "C#",
+      "EF Core",
+      "PostgreSQL",
+      "MediatR",
+      "FluentValidation",
+      "JWT",
+      "xUnit",
+      "Testcontainers",
+      "Docker",
+      "GitHub Actions",
+      "React Native",
+      "TypeScript",
+      "TanStack Query",
+      "Zod",
+    ],
+    links: {
+      github: "https://github.com/Gitros/supplement-store",
+    },
+
+    about: {
+      intro: {
+        pl: "Sklep z suplementami: backend w .NET 10 i aplikacja mobilna w React Native, która z niego korzysta. Projekt zaczął się jako CRUD, a potem rozbudowałem go o reguły biznesowe, logowanie z rolami i testy.",
+        en: "A supplement store: a .NET 10 backend and a React Native mobile app that uses it. It started as a CRUD app, and I then extended it with business rules, role-based login and tests.",
+      },
+      features: {
+        pl: [
+          "Katalog produktów z kategoriami, markami, tagami i opiniami",
+          "Składanie zamówień z kontrolą stanu magazynu i zwrotem towaru przy anulowaniu",
+          "Statusy zamówienia z dozwolonymi przejściami, anulowanie tylko przed wysyłką",
+          "Rejestracja i logowanie (JWT) z rolami Admin i Customer",
+          "Aplikacja mobilna z widokami zależnymi od roli i panelem admina",
+        ],
+        en: [
+          "Product catalog with categories, brands, tags and reviews",
+          "Placing orders with stock checks, returning stock on cancellation",
+          "Order statuses with allowed transitions, cancellation only before shipping",
+          "Registration and login (JWT) with Admin and Customer roles",
+          "Mobile app with role-based views and an admin panel",
+        ],
+      },
+      architecture: {
+        pl: [
+          "Clean Architecture: Domain / Application / Infrastructure / API, reguły w encjach Order i Product",
+          "CQRS z MediatR, walidacja FluentValidation w pipeline",
+          "EF Core + PostgreSQL, optymistyczna współbieżność na kolumnie xmin",
+          "Middleware zamieniający wyjątki na spójne odpowiedzi 400 / 401 / 403 / 404 / 409",
+        ],
+        en: [
+          "Clean Architecture: Domain / Application / Infrastructure / API, rules in the Order and Product entities",
+          "CQRS with MediatR, FluentValidation in the pipeline",
+          "EF Core + PostgreSQL, optimistic concurrency on the xmin column",
+          "Middleware mapping exceptions to consistent 400 / 401 / 403 / 404 / 409 responses",
+        ],
+      },
+    },
+
+    highlights: {
+      pl: {
+        title: "Co ten projekt pokazuje",
+        items: [
+          "Zamówienie i zmniejszenie stanu w jednej transakcji, produkty pobierane jednym zapytaniem",
+          "Wyścig o ostatnią sztukę: drugie żądanie dostaje 409 zamiast nadpisać stan",
+          "Uprawnienia sprawdzane w handlerach, identyfikator klienta brany z tokena, a nie z żądania",
+          "Testy jednostkowe (xUnit, NSubstitute) i integracyjne (WebApplicationFactory + Testcontainers z PostgreSQL)",
+          "CI w GitHub Actions: build, testy oraz lint i typecheck aplikacji mobilnej",
+        ],
+      },
+      en: {
+        title: "What this project demonstrates",
+        items: [
+          "Order and stock decrease in one transaction, products loaded in a single query",
+          "Race for the last item: the second request gets 409 instead of overwriting stock",
+          "Permissions checked in handlers, customer id taken from the token, not the request",
+          "Unit tests (xUnit, NSubstitute) and integration tests (WebApplicationFactory + Testcontainers with PostgreSQL)",
+          "CI in GitHub Actions: build, tests, plus lint and typecheck for the mobile app",
+        ],
+      },
+    },
+
+    process: [
+      {
+        title: { pl: "Start od CRUD-a", en: "Starting from CRUD" },
+        text: {
+          pl: "Pierwsza wersja to API w Clean Architecture z CQRS i aplikacja mobilna z ekranami do zarządzania danymi. Działała, ale nie pilnowała żadnych reguł.",
+          en: "The first version was a Clean Architecture API with CQRS and a mobile app with data management screens. It worked, but enforced no rules.",
+        },
+        tags: ["Clean Architecture", "CQRS", "React Native"],
+      },
+      {
+        title: { pl: "Magazyn i współbieżność", en: "Stock & concurrency" },
+        text: {
+          pl: "Zamówienie sprawdza stan i rezerwuje towar w tej samej transakcji, a anulowanie go zwraca. Przed wyścigiem chroni token xmin w PostgreSQL, a constraint w bazie nie pozwala zejść poniżej zera.",
+          en: "Placing an order checks and reserves stock in the same transaction, and cancelling returns it. The PostgreSQL xmin token guards against races, and a database constraint keeps stock from going below zero.",
+        },
+        tags: ["EF Core", "PostgreSQL", "Concurrency"],
+      },
+      {
+        title: { pl: "Statusy w encji", en: "Statuses in the entity" },
+        text: {
+          pl: "Zmiana statusu przeszła z handlera do encji Order, która zna dozwolone przejścia. API zwraca listę możliwych kolejnych statusów, więc aplikacja pokazuje tylko te przyciski, które mają sens.",
+          en: "Status changes moved from the handler into the Order entity, which knows the allowed transitions. The API returns the possible next statuses, so the app only shows buttons that make sense.",
+        },
+        tags: ["Domain", "API"],
+      },
+      {
+        title: { pl: "Logowanie i role", en: "Login & roles" },
+        text: {
+          pl: "JWT z rolami Admin i Customer, a każdy endpoint domyślnie wymaga logowania. Aplikacja trzyma token w Keychain / Keystore i po odpowiedzi 401 wraca do ekranu logowania.",
+          en: "JWT with Admin and Customer roles, and every endpoint requires login by default. The app keeps the token in Keychain / Keystore and returns to the login screen on a 401.",
+        },
+        tags: ["JWT", "Auth", "React Native"],
+      },
+      {
+        title: { pl: "Testy i CI", en: "Tests & CI" },
+        text: {
+          pl: "Testy jednostkowe domeny i handlerów oraz integracyjne na PostgreSQL w kontenerze, m.in. ośmiu klientów naraz o ostatnią sztukę. GitHub Actions uruchamia je przy każdym pushu.",
+          en: "Unit tests for the domain and handlers, plus integration tests on PostgreSQL in a container, including eight customers racing for the last item. GitHub Actions runs them on every push.",
+        },
+        tags: ["xUnit", "Testcontainers", "GitHub Actions"],
+      },
+    ],
+  },
+  {
     id: "activityguard",
     title: "ActivityGuard",
     short: {

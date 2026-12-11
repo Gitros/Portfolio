@@ -38,9 +38,9 @@ export default function ProjectsSection({ locale }: { locale: "pl" | "en" }) {
           </div>
         )}
 
-        {/* REST: wyśrodkowane, max szerokość, bez miejsca na 3 kafelek */}
-        <div className="mx-auto mt-10 max-w-4xl">
-          <div className="grid gap-6 sm:grid-cols-2">
+        {/* REST: trzy kafelki w rzędzie na dużych ekranach */}
+        <div className="mt-10">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((p) => (
               <ProjectCard
                 key={p.id}

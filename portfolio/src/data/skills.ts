@@ -30,10 +30,10 @@ export const skillGroups: SkillGroup[] = [
     label: { pl: "Backend", en: "Backend" },
     items: [
       { id: "cs", name: "C#", daily: true },
-      { id: "dotnet", name: ".NET / ASP.NET Core", daily: true, aliases: [".NET", ".NET 8"] },
+      { id: "dotnet", name: ".NET / ASP.NET Core", daily: true, aliases: [".NET", ".NET 8", ".NET 10"] },
       { id: "ef", name: "EF Core", daily: true },
       { id: "rest", name: "REST API", daily: true, extraProjects: ["restaurant-ordering-app", "activityguard"] },
-      { id: "cqrs", name: "CQRS / MediatR", extraProjects: ["restaurant-ordering-app"] },
+      { id: "cqrs", name: "CQRS / MediatR", aliases: ["MediatR"], extraProjects: ["restaurant-ordering-app"] },
       { id: "fluentvalidation", name: "FluentValidation", daily: true },
       { id: "tests", name: "xUnit / Moq", aliases: ["xUnit", "Moq"] },
       { id: "auth", name: "Keycloak / JWT", aliases: ["Keycloak", "JWT"] },
@@ -54,7 +54,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { id: "ts", name: "TypeScript", daily: true },
       { id: "vue", name: "Vue / Nuxt", daily: true },
-      { id: "react", name: "React" },
+      { id: "react", name: "React", aliases: ["React", "React Native"] },
       { id: "next", name: "Next.js" },
       { id: "tailwind", name: "Tailwind CSS", aliases: ["Tailwind"] },
     ],
