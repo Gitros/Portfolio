@@ -32,7 +32,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top))] border-b border-stone-200 bg-stone-50/80 pt-[env(safe-area-inset-top)] backdrop-blur md:sticky md:h-16 md:pt-0 dark:border-stone-800 dark:bg-stone-950/70">
+    <header className="fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top))] border-b border-zinc-200 bg-zinc-50/80 pt-[env(safe-area-inset-top)] backdrop-blur md:sticky md:h-16 md:pt-0 dark:border-zinc-800 dark:bg-zinc-950/70">
       <Container className="grid h-full grid-cols-[1fr_auto_1fr] items-center">
         <Logo href={`/${locale}`} className="justify-self-start" />
 
@@ -43,7 +43,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
                 key={it.id}
                 type="button"
                 onClick={() => scrollToId(it.id)}
-                className="text-sm font-medium text-stone-700 cursor-pointer hover:text-stone-900 dark:text-stone-200 dark:hover:text-white"
+                className="text-sm font-medium text-zinc-700 cursor-pointer hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-white"
               >
                 {it.label}
               </button>
@@ -56,7 +56,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
             <Link
               href="https://github.com/Gitros"
               target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
               aria-label="GitHub"
             >
               <GithubIcon className="h-4 w-4" />
@@ -64,7 +64,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
             <Link
               href="https://www.linkedin.com/in/jakub-owczarek47/"
               target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-4 w-4" />
@@ -79,7 +79,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
             <Link
               href="https://github.com/Gitros"
               target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
               aria-label="GitHub"
             >
               <GithubIcon className="h-4 w-4" />
@@ -87,7 +87,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
             <Link
               href="https://www.linkedin.com/in/jakub-owczarek47/"
               target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-4 w-4" />
@@ -96,7 +96,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
 
           <button
             type="button"
-            className="md:hidden rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+            className="md:hidden rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
           >
@@ -107,8 +107,8 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
       <div
         className={[
           "md:hidden absolute left-0 right-0 top-16 z-50",
-          "overflow-hidden border-t border-stone-200 bg-stone-50 transition-all duration-300 ease-out",
-          "dark:border-stone-800 dark:bg-stone-950",
+          "overflow-hidden border-t border-zinc-200 bg-zinc-50 transition-all duration-300 ease-out",
+          "dark:border-zinc-800 dark:bg-zinc-950",
           open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0",
         ].join(" ")}
         aria-hidden={!open}
@@ -128,7 +128,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
                   scrollToId(it.id);
                   setOpen(false);
                 }}
-                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-stone-800 hover:bg-white dark:text-stone-100 dark:hover:bg-stone-900"
+                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-white dark:text-zinc-100 dark:hover:bg-zinc-900"
               >
                 {it.label}
               </button>

@@ -30,7 +30,7 @@ export default async function Home({
       <section className="relative flex overflow-hidden pt-10 pb-14 md:min-h-[calc(100svh-4rem)] md:items-center md:py-10">
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-24 left-1/2 -translate-x-1/2">
-            <div className="h-130 w-225 rounded-full blur-3xl bg-linear-to-r from-accent-200/60 via-orange-200/40 to-amber-100/40 dark:from-accent-500/20 dark:via-orange-500/10 dark:to-amber-500/10 gradient-float" />
+            <div className="h-130 w-225 rounded-full blur-3xl bg-linear-to-r from-accent-200/60 via-indigo-200/40 to-sky-100/40 dark:from-accent-500/20 dark:via-indigo-500/10 dark:to-sky-500/10 gradient-float" />
           </div>
         </div>
 
@@ -43,7 +43,7 @@ export default async function Home({
                   {m.hero.badge}
                 </span>
 
-                <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100 lg:text-6xl">
+                <h1 className="mt-4 text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 lg:text-6xl">
                   {m.hero.title1}{" "}
                   <span className="text-accent-600 dark:text-accent-400">
                     {m.hero.title2}
@@ -76,7 +76,7 @@ export default async function Home({
                     href="https://github.com/Gitros"
                     target="_blank"
                     aria-label="GitHub"
-                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                    className="h-10 w-10 rounded-full border border-zinc-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <GithubIcon className="h-5 w-5" />
                   </a>
@@ -85,7 +85,7 @@ export default async function Home({
                     href="https://www.linkedin.com/in/jakub-owczarek47/"
                     target="_blank"
                     aria-label="LinkedIn"
-                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                    className="h-10 w-10 rounded-full border border-zinc-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <Linkedin className="h-5 w-5" />
                   </a>
@@ -93,7 +93,7 @@ export default async function Home({
                   <a
                     href="mailto:jakubowczarek882@gmail.com"
                     aria-label="Email"
-                    className="h-10 w-10 rounded-full border border-stone-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                    className="h-10 w-10 rounded-full border border-zinc-200 bg-white/70 grid place-items-center hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                   >
                     <MailIcon className="h-5 w-5" />
                   </a>
@@ -105,15 +105,15 @@ export default async function Home({
             <div className="relative">
               <div className="absolute -inset-10 -z-10 rounded-[2rem] bg-accent-200/50 blur-2xl dark:bg-accent-500/10" />
 
-              <div className="overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-sm dark:border-stone-800 dark:bg-stone-900">
+              <div className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                 <Image
-                  src="/images/hero.webp"
+                  src="/images/hero-london.webp"
                   alt="Jakub Owczarek"
-                  width={1300}
-                  height={1494}
+                  width={1400}
+                  height={1463}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   quality={90}
-                  className="h-[420px] w-full object-cover sm:h-[520px] md:h-[min(640px,calc(100svh-9rem))] md:min-h-[440px]"
+                  className="h-[420px] w-full object-cover object-[55%_30%] sm:h-[520px] md:h-[min(640px,calc(100svh-9rem))] md:min-h-[440px]"
                   priority
                 />
               </div>

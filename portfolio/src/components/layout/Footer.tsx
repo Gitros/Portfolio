@@ -9,14 +9,14 @@ export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
     locale === "en" ? "All rights reserved." : "Wszystkie prawa zastrzeżone.";
 
   return (
-    <footer className="mt-16 border-t border-stone-200/70 bg-white/60 py-10 backdrop-blur dark:border-stone-800/70 dark:bg-stone-950/30">
+    <footer className="mt-16 border-t border-zinc-200/70 bg-white/60 py-10 backdrop-blur dark:border-zinc-800/70 dark:bg-zinc-950/30">
       <Container>
         {/* top row */}
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           {/* left */}
           <div className="min-w-0">
             <Logo href={`/${locale}`} />
-            <div className="mt-2 text-sm text-stone-600 dark:text-stone-300">
+            <div className="mt-2 text-sm text-zinc-600 dark:text-zinc-300">
               Full-stack Developer (.NET)
             </div>
           </div>
@@ -42,10 +42,10 @@ export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
         </div>
 
         {/* divider */}
-        <div className="my-8 h-px w-full bg-stone-200/70 dark:bg-stone-800/70" />
+        <div className="my-8 h-px w-full bg-zinc-200/70 dark:bg-zinc-800/70" />
 
         {/* bottom row */}
-        <div className="text-center text-sm text-stone-500 dark:text-stone-400">
+        <div className="text-center text-sm text-zinc-500 dark:text-zinc-400">
           © {year} Jakub Owczarek. {rights}
         </div>
       </Container>
@@ -70,7 +70,7 @@ function IconLink({
       target={isMail ? undefined : "_blank"}
       rel={isMail ? undefined : "noreferrer"}
       aria-label={label}
-      className="grid h-10 w-10 place-items-center rounded-2xl border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-200 hover:text-accent-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-accent-300/30 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-200 dark:hover:border-accent-400/50 dark:hover:text-accent-300"
+      className="grid h-10 w-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-200 hover:text-accent-700 hover:shadow-md focus:outline-none focus:ring-4 focus:ring-accent-300/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-accent-400/50 dark:hover:text-accent-300"
     >
       {icon}
     </a>

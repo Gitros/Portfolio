@@ -68,7 +68,7 @@ export default function ProjectModal({
       <div
         className="
         relative w-full max-w-3xl
-        rounded-3xl bg-white shadow-2xl dark:bg-stone-900
+        rounded-3xl bg-white shadow-2xl dark:bg-zinc-900
         max-h-[90vh] overflow-hidden
       "
         role="dialog"
@@ -77,19 +77,19 @@ export default function ProjectModal({
         onTouchStart={(e) => e.stopPropagation()}
       >
         {/* HEADER (sticky) */}
-        <div className="sticky top-0 z-10 border-b border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
+        <div className="sticky top-0 z-10 border-b border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
           <button
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-xl p-2 text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800"
+            className="absolute right-4 top-4 rounded-xl p-2 text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
 
-          <h3 className="text-3xl font-extrabold text-stone-900 dark:text-stone-100">
+          <h3 className="text-3xl font-extrabold text-zinc-900 dark:text-zinc-100">
             {project.title}
           </h3>
-          <p className="mt-2 text-stone-600 dark:text-stone-300">
+          <p className="mt-2 text-zinc-600 dark:text-zinc-300">
             {project.short[locale]}
           </p>
 
@@ -110,17 +110,17 @@ export default function ProjectModal({
         {/* BODY (scroll) */}
         <div className="max-h-[calc(90vh-170px)] overflow-y-auto p-6">
           {/* opis */}
-          <h4 className="text-lg font-bold text-stone-900 dark:text-stone-100">
+          <h4 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
             {t("Opis projektu", "Project description")}
           </h4>
-          <p className="mt-2 text-stone-700 dark:text-stone-200">
+          <p className="mt-2 text-zinc-700 dark:text-zinc-200">
             {project.description[locale]}
           </p>
 
           {/* kluczowe funkcje (jeśli masz about.features) */}
           {project.about?.features?.[locale]?.length ? (
             <div className="mt-6">
-              <h4 className="text-lg font-bold text-stone-900 dark:text-stone-100">
+              <h4 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
                 {t("Kluczowe funkcjonalności", "Key features")}
               </h4>
 
@@ -128,8 +128,8 @@ export default function ProjectModal({
                 {project.about.features[locale].map((f) => (
                   <div
                     key={f}
-                    className="rounded-2xl border border-stone-100 bg-stone-50 px-4 py-3 text-sm text-stone-800
-                               dark:border-stone-800 dark:bg-stone-950 dark:text-stone-200"
+                    className="rounded-2xl border border-zinc-100 bg-zinc-50 px-4 py-3 text-sm text-zinc-800
+                               dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200"
                   >
                     • {f}
                   </div>
@@ -140,7 +140,7 @@ export default function ProjectModal({
         </div>
 
         {/* FOOTER (sticky bottom) */}
-        <div className="sticky bottom-0 z-10 border-t border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900">
+        <div className="sticky bottom-0 z-10 border-t border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* lewa strona: linki */}
             <div className="flex flex-wrap gap-3">
@@ -148,9 +148,9 @@ export default function ProjectModal({
                 <a
                   href={project.links.github}
                   target="_blank"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-800
+                  className="inline-flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-800
                              hover:border-accent-200 hover:text-accent-700
-                             dark:border-stone-800 dark:bg-stone-950 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                             dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                 >
                   <GithubIcon className="h-4 w-4" />
                   {t("Zobacz kod", "View code")}
@@ -163,7 +163,7 @@ export default function ProjectModal({
                   href={youtubeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                 >
                   <Video className="h-4 w-4" />
                   Video
@@ -175,7 +175,7 @@ export default function ProjectModal({
                   href={project.links.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:border-accent-200 hover:text-accent-700 dark:border-stone-800 dark:bg-stone-950 dark:text-stone-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-2 text-sm font-semibold text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
                 >
                   <ArrowRight className="h-4 w-4" />
                   Live Demo

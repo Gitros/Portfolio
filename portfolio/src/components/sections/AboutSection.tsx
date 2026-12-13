@@ -10,38 +10,38 @@ export default function AboutSection({ locale }: Readonly<{ locale: Locale }>) {
     <section id="about" className="scroll-mt-[84px] py-20">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
+          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
             {c.title[locale]}
           </h2>
-          <p className="mt-3 text-stone-600 dark:text-stone-300">
+          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
             {c.subtitle[locale]}
           </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:items-stretch">
           {/* tekst + zainteresowania */}
-          <div className="flex flex-col rounded-3xl border border-stone-200 bg-white p-8 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+          <div className="flex flex-col rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div>
-              <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
                 {c.cardTitle[locale]}
               </h3>
             </div>
 
-            <div className="mt-5 space-y-4 leading-relaxed text-stone-600 dark:text-stone-300">
+            <div className="mt-5 space-y-4 leading-relaxed text-zinc-600 dark:text-zinc-300">
               {c.paragraphs[locale].map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
 
             <div className="mt-auto pt-8">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
                 {c.interestsTitle[locale]}
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {c.interests.map((tag) => (
                   <span
                     key={tag.text[locale]}
-                    className="rounded-lg border border-stone-200 px-3 py-1.5 text-sm font-semibold text-stone-700 dark:border-stone-700 dark:text-stone-200"
+                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-semibold text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
                   >
                     {tag.text[locale]}
                   </span>
@@ -51,7 +51,7 @@ export default function AboutSection({ locale }: Readonly<{ locale: Locale }>) {
           </div>
 
           {/* zdjęcie */}
-          <div className="overflow-hidden rounded-3xl border border-stone-200 shadow-sm dark:border-stone-800">
+          <div className="overflow-hidden rounded-3xl border border-zinc-200 shadow-sm dark:border-zinc-800">
             <Image
               src={c.image.src}
               alt={c.image.alt[locale]}

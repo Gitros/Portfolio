@@ -32,9 +32,9 @@ export default function FeaturedProject({
           onClick={(e) => e.stopPropagation()}
           className={[
             "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-            "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+            "border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
             "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-            "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
+            "dark:border-white/10 dark:bg-black/20 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
           ].join(" ")}
         >
           <GithubIcon className="h-4 w-4" />
@@ -50,9 +50,9 @@ export default function FeaturedProject({
           onClick={(e) => e.stopPropagation()}
           className={[
             "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-            "border-stone-200 bg-white text-stone-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
+            "border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
             "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-            "dark:border-white/10 dark:bg-black/20 dark:text-stone-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
+            "dark:border-white/10 dark:bg-black/20 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
           ].join(" ")}
         >
           <Video className="h-4 w-4" />
@@ -78,13 +78,13 @@ export default function FeaturedProject({
         "hover:-translate-y-0.5 focus:outline-none focus:ring-4",
 
         // ✅ LIGHT
-        "border-stone-200 bg-gradient-to-br from-accent-50 via-white to-stone-50 shadow-sm",
+        "border-zinc-200 bg-gradient-to-br from-accent-50 via-white to-zinc-50 shadow-sm",
         "hover:border-accent-200 hover:shadow-lg hover:shadow-accent-100/60",
         "focus:ring-accent-200/60",
 
         // ✅ DARK
         "dark:border-accent-400/20",
-        "dark:bg-gradient-to-br dark:from-accent-950/70 dark:via-stone-950/60 dark:to-stone-950/40",
+        "dark:bg-gradient-to-br dark:from-accent-950/70 dark:via-zinc-950/60 dark:to-zinc-950/40",
         "dark:shadow-xl dark:shadow-accent-500/10",
         "dark:hover:border-accent-300/60 dark:hover:shadow-accent-500/20",
         "dark:focus:ring-accent-300/30",
@@ -113,11 +113,11 @@ export default function FeaturedProject({
             {t("Wyróżniony", "Featured")}
           </div>
 
-          <h3 className="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+          <h3 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             {project.title}
           </h3>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-stone-600 dark:text-stone-200/90">
+          <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-200/90">
             {project.short[locale]}
           </p>
 
@@ -127,8 +127,8 @@ export default function FeaturedProject({
                 key={s}
                 className={[
                   "rounded-full px-3 py-1 text-xs font-semibold",
-                  "bg-stone-900/5 text-stone-700",
-                  "dark:bg-white/10 dark:text-stone-100",
+                  "bg-zinc-900/5 text-zinc-700",
+                  "dark:bg-white/10 dark:text-zinc-100",
                 ].join(" ")}
               >
                 {s}
@@ -154,7 +154,7 @@ export default function FeaturedProject({
 
         {/* right: miniatura, a bez niej szybkie linki */}
         {project.image ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-white/10">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-zinc-200 shadow-sm dark:border-white/10">
             <Image
               src={project.image}
               alt={project.title}
@@ -167,17 +167,17 @@ export default function FeaturedProject({
           <div
             className={[
               "rounded-3xl border p-6",
-              "border-stone-200 bg-white/70",
+              "border-zinc-200 bg-white/70",
               "dark:border-white/10 dark:bg-white/5",
             ].join(" ")}
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-stone-500 dark:text-stone-200/70">
+            <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-200/70">
               {t("Szybkie linki", "Quick links")}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-3">{links}</div>
 
-            <div className="mt-5 text-sm text-stone-500 dark:text-stone-200/80">
+            <div className="mt-5 text-sm text-zinc-500 dark:text-zinc-200/80">
               {t(
                 "Kliknij kafelek, żeby zobaczyć opis, proces i materiały.",
                 "Click the tile to see description, process and resources.",

@@ -22,8 +22,8 @@ export default function MiroEmbed({
 
   if (!safeUrl) {
     return (
-      <div className="rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-stone-900">
-        <p className="text-stone-700 dark:text-stone-200">
+      <div className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+        <p className="text-zinc-700 dark:text-zinc-200">
           Nie udało się załadować osadzenia.
         </p>
       </div>
@@ -31,9 +31,9 @@ export default function MiroEmbed({
   }
 
   return (
-    <section className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm dark:border-stone-800 dark:bg-stone-900">
+    <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
+        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
           {title}
         </h3>
         <a
@@ -47,7 +47,7 @@ export default function MiroEmbed({
       </div>
 
       {/* 16:9 responsywnie */}
-      <div className="relative w-full overflow-hidden rounded-2xl border border-stone-200 dark:border-stone-800">
+      <div className="relative w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
         <div className="aspect-video w-full">
           <iframe
             className="h-full w-full"

@@ -5,8 +5,8 @@ export default function ProjectVideo({
   fill = false,
 }: Readonly<{ youtubeId: string; fill?: boolean }>) {
   const containerClass = fill
-    ? "relative h-full w-full overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-stone-800"
-    : "relative aspect-video w-full overflow-hidden rounded-2xl border border-stone-200 shadow-sm dark:border-stone-800";
+    ? "relative h-full w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-sm dark:border-zinc-800"
+    : "relative aspect-video w-full overflow-hidden rounded-2xl border border-zinc-200 shadow-sm dark:border-zinc-800";
 
   return (
     <div className={containerClass}>

@@ -35,10 +35,10 @@ export default function ExperienceSection({
     <section id="experience" className="scroll-mt-[84px] py-20">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100">
+          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
             {t.title[locale]}
           </h2>
-          <p className="mt-3 text-stone-600 dark:text-stone-300">
+          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
             {t.subtitle[locale]}
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function ExperienceSection({
         {/* mobile: przełącznik kolumn */}
         <div
           role="tablist"
-          className="mx-auto mt-10 grid max-w-sm grid-cols-2 gap-1 rounded-2xl border border-stone-200 bg-white p-1 lg:hidden dark:border-stone-800 dark:bg-stone-900"
+          className="mx-auto mt-10 grid max-w-sm grid-cols-2 gap-1 rounded-2xl border border-zinc-200 bg-white p-1 lg:hidden dark:border-zinc-800 dark:bg-zinc-900"
         >
           {(["experience", "education"] as const).map((id) => (
             <button
@@ -59,7 +59,7 @@ export default function ExperienceSection({
                 "rounded-xl px-4 py-2 text-sm font-semibold transition",
                 tab === id
                   ? "bg-accent-600 text-white dark:bg-accent-500"
-                  : "text-stone-700 hover:text-accent-700 dark:text-stone-200 dark:hover:text-accent-300",
+                  : "text-zinc-700 hover:text-accent-700 dark:text-zinc-200 dark:hover:text-accent-300",
               )}
             >
               {t[id][locale]}
@@ -92,18 +92,18 @@ export default function ExperienceSection({
                     className={cn(
                       "flex flex-col gap-1 rounded-2xl border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
                       c.inProgress
-                        ? "border-dashed border-stone-300 dark:border-stone-700"
-                        : "border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900",
+                        ? "border-dashed border-zinc-300 dark:border-zinc-700"
+                        : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900",
                     )}
                   >
-                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                       {c.name}
                     </span>
                     <span
                       className={cn(
                         "shrink-0 text-sm",
                         c.inProgress
-                          ? "text-stone-500 dark:text-stone-400"
+                          ? "text-zinc-500 dark:text-zinc-400"
                           : "font-semibold text-accent-700 dark:text-accent-300",
                       )}
                     >
@@ -123,10 +123,10 @@ export default function ExperienceSection({
 function ColumnHeader({ label }: Readonly<{ label: string }>) {
   return (
     <div className="mb-6 flex items-center gap-4">
-      <h3 className="text-xl font-bold text-stone-900 dark:text-stone-100">
+      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
         {label}
       </h3>
-      <span className="h-px flex-1 bg-stone-200 dark:bg-stone-800" />
+      <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
     </div>
   );
 }
@@ -136,7 +136,7 @@ function Timeline({
   locale,
 }: Readonly<{ entries: TimelineEntry[]; locale: Locale }>) {
   return (
-    <ol className="relative ml-5 border-l border-stone-200 dark:border-stone-800">
+    <ol className="relative ml-5 border-l border-zinc-200 dark:border-zinc-800">
       {entries.map((e) => (
         <li key={e.id} className="relative pb-10 pl-8 last:pb-0">
           <span
@@ -145,31 +145,31 @@ function Timeline({
               "absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2",
               e.current
                 ? "border-accent-500 bg-accent-500 shadow-[0_0_0_5px_rgba(212,108,44,0.18)]"
-                : "border-stone-300 bg-stone-50 dark:border-stone-600 dark:bg-stone-950",
+                : "border-zinc-300 bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-950",
             )}
           />
 
           <p className="text-sm font-semibold text-accent-700 dark:text-accent-300">
             {e.date[locale]}
           </p>
-          <h4 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-100">
+          <h4 className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-100">
             {e.title[locale]}
           </h4>
-          <p className="text-sm font-medium text-stone-600 dark:text-stone-300">
+          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
             {e.org[locale]}
           </p>
           {e.note && (
-            <p className="text-xs text-stone-500 dark:text-stone-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               {e.note[locale]}
             </p>
           )}
 
-          <p className="mt-3 leading-relaxed text-stone-700 dark:text-stone-200">
+          <p className="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-200">
             {e.description[locale]}
           </p>
 
           {e.bullets && (
-            <ul className="mt-3 space-y-1.5 text-sm text-stone-600 dark:text-stone-300">
+            <ul className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
               {e.bullets[locale].map((b) => (
                 <li key={b} className="flex gap-2">
                   <span
@@ -187,7 +187,7 @@ function Timeline({
               {e.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-lg bg-stone-100 px-2 py-0.5 text-xs font-semibold text-stone-700 dark:bg-stone-800 dark:text-stone-200"
+                  className="rounded-lg bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                 >
                   {tag}
                 </span>
