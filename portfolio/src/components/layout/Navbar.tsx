@@ -34,7 +34,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top))] border-b border-zinc-200 bg-zinc-50/80 pt-[env(safe-area-inset-top)] backdrop-blur md:sticky md:h-16 md:pt-0 dark:border-zinc-800 dark:bg-zinc-950/70">
       <Container className="grid h-full grid-cols-[1fr_auto_1fr] items-center">
-        <Logo href={`/${locale}`} className="justify-self-start" />
+        <Logo href={`/${locale}`} className="justify-self-start" hideNameOnTablet />
 
         <div className="flex items-center justify-center gap-2 justify-self-center">
           <nav className="hidden items-center justify-center gap-6 md:flex">
