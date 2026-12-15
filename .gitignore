@@ -59,3 +59,9 @@ coverage/
 # ===============================
 *.log
 *.tmp
+
+# ===============================
+# CV (numer telefonu i pliki robocze)
+# ===============================
+cv/private.json
+cv/out/

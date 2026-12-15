@@ -97,7 +97,7 @@ export default function ExperienceSection({
                     )}
                   >
                     <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      {c.name}
+                      {c.name[locale]}
                     </span>
                     <span
                       className={cn(
@@ -144,7 +144,7 @@ function Timeline({
             className={cn(
               "absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2",
               e.current
-                ? "border-accent-500 bg-accent-500 shadow-[0_0_0_5px_rgba(212,108,44,0.18)]"
+                ? "border-accent-500 bg-accent-500 shadow-[0_0_0_5px_rgba(168,85,247,0.18)]"
                 : "border-zinc-300 bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-950",
             )}
           />

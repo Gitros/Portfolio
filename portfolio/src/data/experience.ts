@@ -19,7 +19,7 @@ export type TimelineEntry = {
 
 export type Certificate = {
   id: string;
-  name: string;
+  name: Text;
   date: Text;
   inProgress?: boolean;
 };
@@ -136,13 +136,35 @@ export const education: TimelineEntry[] = [
 export const certificates: Certificate[] = [
   {
     id: "az104",
-    name: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    name: {
+      pl: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+      en: "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    },
     date: { pl: "08.2026", en: "Aug 2026" },
   },
   {
     id: "az305",
-    name: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)",
+    name: {
+      pl: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)",
+      en: "Microsoft Certified: Azure Solutions Architect Expert (AZ-305)",
+    },
     date: { pl: "w trakcie nauki", en: "in progress" },
     inProgress: true,
+  },
+  {
+    id: "inf03",
+    name: {
+      pl: "INF.03: Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych",
+      en: "INF.03: Creating and administering websites, web applications and databases (Polish vocational qualification)",
+    },
+    date: { pl: "2023", en: "2023" },
+  },
+  {
+    id: "inf02",
+    name: {
+      pl: "INF.02: Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych",
+      en: "INF.02: Administering and operating computer systems, peripherals and local networks (Polish vocational qualification)",
+    },
+    date: { pl: "2022", en: "2022" },
   },
 ];
