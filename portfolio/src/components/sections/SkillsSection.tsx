@@ -70,12 +70,12 @@ export default function SkillsSection({
           {t.daily[locale]}
         </p>
 
-        <div className="mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+        <div className="mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start">
           <div onMouseLeave={() => setHoverId(null)}>
             {skillGroups.map((group) => (
               <div
                 key={group.id}
-                className="grid gap-x-8 gap-y-2 border-t-2 border-line py-6 sm:grid-cols-[160px_minmax(0,1fr)]"
+                className="grid gap-x-8 gap-y-2 border-t-2 border-line py-6 sm:grid-cols-[10rem_minmax(0,1fr)]"
               >
                 <h3 className="pt-2 font-bold text-soft">
                   {group.label[locale]}
@@ -108,7 +108,7 @@ export default function SkillsSection({
           <aside
             aria-live="polite"
             className={cn(
-              "rounded-[28px] bg-panel p-7 lg:sticky lg:bottom-auto lg:top-28 lg:min-h-[280px]",
+              "rounded-[1.75rem] bg-panel p-7 lg:sticky lg:bottom-auto lg:top-28 lg:min-h-[17.5rem]",
               active ? "sticky bottom-4" : undefined,
             )}
           >
@@ -203,7 +203,7 @@ function SkillDetails({
 
       {(used.length > 0 || !skill.note) && (
         <div className="mt-4">
-          <p className="text-[15px] text-soft">
+          <p className="text-[0.9375rem] text-soft">
             {used.length > 0 ? t.inProjects[locale] : t.noProjects[locale]}
           </p>
           <ul className="flex flex-wrap gap-x-5 lg:block">

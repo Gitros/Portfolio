@@ -9,7 +9,7 @@ export default function AboutSection({ locale }: Readonly<{ locale: Locale }>) {
       className="@container mt-24 grid bg-panel lg:mt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
     >
       {/* lewy margines równa tekst do Containera, a zdjęcie dochodzi do krawędzi ekranu */}
-      <div className="px-5 py-16 sm:px-8 lg:py-28 lg:pl-[max(2rem,calc((100cqw-1320px)/2+2rem))] lg:pr-16">
+      <div className="px-5 py-16 sm:px-8 lg:py-28 lg:pl-[max(2rem,calc((100cqw-82.5rem)/2+2rem))] lg:pr-16">
         <h2 className="display text-5xl sm:text-6xl lg:text-7xl">
           {c.title[locale]}
         </h2>
@@ -26,7 +26,7 @@ export default function AboutSection({ locale }: Readonly<{ locale: Locale }>) {
         </p>
       </div>
 
-      <div className="relative min-h-[340px] sm:min-h-[460px]">
+      <div className="relative min-h-[21.25rem] sm:min-h-[28.75rem]">
         <Image
           src={c.image.src}
           alt={c.image.alt[locale]}

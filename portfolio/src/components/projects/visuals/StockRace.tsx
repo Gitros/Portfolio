@@ -30,7 +30,7 @@ export default function StockRace({ locale }: Readonly<{ locale: Locale }>) {
           return (
             <li
               key={i}
-              className="grid grid-cols-[4.75rem_minmax(0,1fr)_6rem] items-center gap-3 text-[15px]"
+              className="grid grid-cols-[4.75rem_minmax(0,1fr)_6rem] items-center gap-3 text-[0.9375rem]"
             >
               <span>{t(`Klient ${i + 1}`, `Client ${i + 1}`)}</span>
               <span aria-hidden="true" className="relative h-3.5">
@@ -47,7 +47,7 @@ export default function StockRace({ locale }: Readonly<{ locale: Locale }>) {
               </span>
               <span
                 className={cn(
-                  "verdict rounded-md px-2 py-0.5 text-center font-mono text-[14px] font-bold",
+                  "verdict rounded-md px-2 py-0.5 text-center font-mono text-[0.875rem] font-bold",
                   won ? "bg-[#ff9233] text-coal" : "bg-white/15",
                 )}
               >
@@ -59,7 +59,7 @@ export default function StockRace({ locale }: Readonly<{ locale: Locale }>) {
       </ul>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-[34ch] text-[15px] font-bold">
+        <p className="max-w-[34ch] text-[0.9375rem] font-bold">
           {t(
             "Osiem zamówień naraz, jedna sztuka na stanie. Stan nigdy nie spada poniżej zera.",
             "Eight orders at once, one item in stock. Stock never drops below zero.",

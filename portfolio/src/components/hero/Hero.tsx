@@ -14,12 +14,12 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <section
       id="start"
-      className="relative isolate overflow-hidden bg-sky text-white lg:min-h-[min(calc(100svh-5rem),960px)]"
+      className="relative isolate overflow-hidden bg-sky text-white lg:min-h-[min(calc(100svh-5rem),60rem)]"
     >
       <Clouds />
-      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-[230px] w-full lg:h-[300px]" />
+      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-[14.375rem] w-full lg:h-[18.75rem]" />
 
-      <Container className="grid gap-x-12 lg:min-h-[inherit] lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+      <Container className="grid gap-x-12 lg:min-h-[inherit] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,27.5rem)]">
         <div className="relative z-10 pt-10 sm:pt-16 lg:pb-40 lg:pt-36">
           <h1 className="display max-w-[15ch] text-[clamp(2.6rem,6vw,5.25rem)]">
             {m.title}
@@ -59,10 +59,10 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
           </p>
         </div>
 
-        <div className="relative mx-auto mt-16 w-full max-w-[330px] pb-28 sm:max-w-[380px] lg:mt-14 lg:max-w-none lg:pb-0">
+        <div className="relative mx-auto mt-16 w-full max-w-[20.625rem] pb-28 sm:max-w-[23.75rem] lg:mt-14 lg:max-w-none lg:pb-0">
           <div className="rope">
-            <SmallCabin className="left-[calc(50%-320px)] hidden lg:block" />
-            <SmallCabin className="left-[calc(50%+300px)]" />
+            <SmallCabin className="left-[calc(50%-20rem)] hidden lg:block" />
+            <SmallCabin className="left-[calc(50%+18.75rem)]" />
           </div>
 
           <div className="gondola relative">
@@ -70,14 +70,14 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
             <svg
               aria-hidden="true"
               viewBox="0 0 120 76"
-              className="relative mx-auto -mb-px block h-[76px] w-[120px]"
+              className="relative mx-auto -mb-px block h-[4.75rem] w-[7.5rem]"
             >
               <rect x="32" y="-8" width="56" height="18" rx="6" fill="#1c1030" />
               <path d="M60 4v44" stroke="#1c1030" strokeWidth="12" />
               <path d="M18 76L46 44H74L102 76z" fill="#1c1030" />
             </svg>
 
-            <div className="overflow-hidden rounded-[56px] rounded-b-[72px] border-[12px] border-coal bg-coal">
+            <div className="overflow-hidden rounded-[3.5rem] rounded-b-[4.5rem] border-[0.75rem] border-coal bg-coal">
               <Image
                 src="/images/hero-london.webp"
                 alt="Jakub Owczarek"
@@ -85,11 +85,11 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
                 height={1463}
                 sizes="(min-width: 1024px) 440px, 380px"
                 quality={90}
-                className="aspect-[10/11] w-full rounded-t-[42px] object-cover object-[56%_22%]"
+                className="aspect-[10/11] w-full rounded-t-[2.625rem] object-cover object-[56%_22%]"
                 priority
               />
               {/* dolny pas wagonika */}
-              <div className="h-14 border-t-[10px] border-coal bg-orange" />
+              <div className="h-14 border-t-[0.625rem] border-coal bg-orange" />
             </div>
           </div>
         </div>
@@ -103,7 +103,7 @@ function SmallCabin({ className }: Readonly<{ className: string }>) {
     <svg
       aria-hidden="true"
       viewBox="0 0 44 54"
-      className={`absolute top-0 h-[54px] w-11 origin-top rotate-[4deg] ${className}`}
+      className={`absolute top-0 h-[3.375rem] w-11 origin-top rotate-[4deg] ${className}`}
     >
       <path d="M22 0v16" stroke="#1c1030" strokeWidth="4" />
       <rect y="14" width="44" height="40" rx="12" fill="#1c1030" />
@@ -119,7 +119,7 @@ function Clouds() {
       aria-hidden="true"
       viewBox="0 0 1600 620"
       preserveAspectRatio="xMaxYMin slice"
-      className="clouds absolute inset-y-0 -left-16 -right-16 -z-10 h-[620px] w-[calc(100%+8rem)]"
+      className="clouds absolute inset-y-0 -left-16 -right-16 -z-10 h-[38.75rem] w-[calc(100%+8rem)]"
       fill="var(--cloud)"
     >
       <path d="M980 250a52 52 0 0 1 24-98a92 92 0 0 1 170-34a74 74 0 0 1 128 22a56 56 0 0 1 20 110z" />

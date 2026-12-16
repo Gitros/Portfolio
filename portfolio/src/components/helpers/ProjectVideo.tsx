@@ -3,7 +3,7 @@ export default function ProjectVideo({
   title,
 }: Readonly<{ youtubeId: string; title: string }>) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-[28px] bg-panel">
+    <div className="relative aspect-video w-full overflow-hidden rounded-[1.75rem] bg-panel">
       <iframe
         className="absolute inset-0 h-full w-full"
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}

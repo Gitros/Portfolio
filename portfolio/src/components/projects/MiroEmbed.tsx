@@ -14,7 +14,7 @@ export default function MiroEmbed({
   if (!isMiroUrl(embedUrl)) return null;
 
   return (
-    <div className="aspect-video w-full overflow-hidden rounded-[28px] border-2 border-line">
+    <div className="aspect-video w-full overflow-hidden rounded-[1.75rem] border-2 border-line">
       <iframe
         className="h-full w-full"
         src={embedUrl}

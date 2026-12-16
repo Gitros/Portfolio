@@ -17,8 +17,8 @@ export default function ProjectsSection({
           title={locale === "pl" ? "Projekty" : "Projects"}
           subtitle={
             locale === "pl"
-              ? "Każdy ma schemat, którym można się pobawić, i opis decyzji, które za nim stoją."
-              : "Each one has a diagram you can play with and a write-up of the decisions behind it."
+              ? "Przy każdym jest mały schemat do klikania, a na podstronie opis, jak powstawał."
+              : "Each one has a small clickable diagram here and a page about how I built it."
           }
         />
 
@@ -56,7 +56,7 @@ function ProjectRow({
     >
       <div
         className={cn(
-          "overflow-hidden rounded-[28px] lg:h-[460px]",
+          "overflow-hidden rounded-[1.75rem] lg:h-[28.75rem]",
           flip && "lg:order-2",
         )}
       >
@@ -76,7 +76,7 @@ function ProjectRow({
           {project.short[locale]}
         </p>
         <p className="mt-3 text-soft">{project.description[locale]}</p>
-        <p className="mt-4 text-[15px] text-soft">
+        <p className="mt-4 text-[0.9375rem] text-soft">
           <span className="font-bold text-ink">Stack: </span>
           {project.stack.slice(0, 8).join(", ")}
         </p>

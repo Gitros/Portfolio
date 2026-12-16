@@ -5,7 +5,7 @@ export default function Footer({ locale }: Readonly<{ locale: Locale }>) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-river py-6 text-[15px] text-white/80">
+    <footer className="bg-river py-6 text-[0.9375rem] text-white/80">
       <Container className="flex flex-wrap justify-between gap-x-8 gap-y-1">
         <p>© {year} Jakub Owczarek</p>
         <p>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Container from "./Container";
 import LanguageSwitch from "./LanguageSwitch";
 import Logo from "./Logo";
@@ -48,6 +48,20 @@ function readPosition(): number {
   const distance = Math.min(window.innerHeight / 2, tops[i + 1] - tops[i]);
   const ride = Math.max(0, 1 - (tops[i + 1] - eye) / distance);
   return i + ride * ride * (3 - 2 * ride);
+}
+
+/**
+ * Next nie przewija, gdy adres ma już ten sam #hash, więc drugie kliknięcie
+ * w tę samą stację nic by nie zrobiło. Na stronie głównej przewijamy sami.
+ */
+function goTo(e: MouseEvent, id: string) {
+  const section = document.getElementById(id);
+  if (!section || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  section.scrollIntoView();
+  if (window.location.hash !== `#${id}`) {
+    window.history.pushState(null, "", `#${id}`);
+  }
 }
 
 export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
@@ -120,7 +134,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
         {/* trasa: lina ze stacjami, wagonik jedzie razem ze scrollem */}
         <nav
           aria-label={locale === "pl" ? "Sekcje strony" : "Page sections"}
-          className="absolute inset-x-5 bottom-1 pointer-events-none sm:inset-x-8 lg:pointer-events-auto lg:static lg:max-w-[720px] lg:flex-1"
+          className="absolute inset-x-5 bottom-1 pointer-events-none sm:inset-x-8 lg:pointer-events-auto lg:static lg:max-w-[45rem] lg:flex-1"
         >
           <div ref={trackRef} className="relative pb-5">
             <ul className="flex justify-between">
@@ -131,9 +145,10 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
                 >
                   <Link
                     href={`/${locale}#${id}`}
+                    onClick={(e) => goTo(e, id)}
                     aria-current={active === i ? "location" : undefined}
                     className={cn(
-                      "sr-only text-[15px] font-bold transition-colors lg:not-sr-only lg:px-2 lg:py-2 lg:hover:text-orange",
+                      "sr-only text-[0.9375rem] font-bold transition-colors lg:not-sr-only lg:px-2 lg:py-2 lg:hover:text-orange",
                       active === i ? "lg:text-orange" : "lg:text-white",
                     )}
                   >
@@ -203,7 +218,10 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
                 <li key={id} className="border-t border-white/20">
                   <Link
                     href={`/${locale}#${id}`}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => {
+                      setOpen(false);
+                      goTo(e, id);
+                    }}
                     className="display block py-4 text-3xl hover:text-orange"
                   >
                     {m.nav[id]}

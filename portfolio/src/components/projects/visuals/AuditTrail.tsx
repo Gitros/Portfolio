@@ -32,7 +32,7 @@ export default function AuditTrail({ locale }: Readonly<{ locale: Locale }>) {
         onClick={() => setPicked(index)}
         style={{ height: ROW }}
         className={cn(
-          "flex w-full cursor-pointer flex-col justify-center rounded-lg px-3 text-left font-mono text-[14px] leading-snug text-coal transition-colors sm:px-4",
+          "flex w-full cursor-pointer flex-col justify-center rounded-lg px-3 text-left font-mono text-[0.875rem] leading-snug text-coal transition-colors sm:px-4",
           picked === index ? "bg-[#ff9233]" : "bg-white hover:bg-[#f3edfb]",
         )}
       >
@@ -80,7 +80,7 @@ export default function AuditTrail({ locale }: Readonly<{ locale: Locale }>) {
         </ul>
       </div>
 
-      <p className="text-[15px] font-bold" aria-live="polite">
+      <p className="text-[0.9375rem] font-bold" aria-live="polite">
         {t(
           `correlationId ${p.id}: ${p.demo}, użytkownik ${p.user}, odpowiedź ${p.status}. Dane przykładowe.`,
           `correlationId ${p.id}: ${p.demo}, user ${p.user}, response ${p.status}. Sample data.`,

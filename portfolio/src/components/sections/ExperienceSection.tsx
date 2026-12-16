@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
 import SectionHead from "@/components/layout/SectionHead";
@@ -6,6 +7,7 @@ import {
   certificates,
   education,
   experience,
+  type Certificate,
   type TimelineEntry,
 } from "@/data/experience";
 import { cn } from "@/lib/cn";
@@ -13,14 +15,27 @@ import { cn } from "@/lib/cn";
 const t = {
   title: { pl: "Doświadczenie", en: "Experience" },
   subtitle: {
-    pl: "Gdzie pracuję, czego się nauczyłem i w którą stronę idę.",
-    en: "Where I work, what I've learned and where I'm heading.",
+    pl: "Praca i nauka szły u mnie równolegle, więc pokazuję je na jednej osi czasu.",
+    en: "I've worked and studied in parallel, so both share one timeline.",
   },
+  work: { pl: "Praca", en: "Work" },
   education: { pl: "Edukacja", en: "Education" },
-  certificates: {
-    pl: "Certyfikaty, stacja po stacji",
-    en: "Certificates, stop by stop",
-  },
+  now: { pl: "Dziś", en: "Now" },
+  certificates: { pl: "Certyfikaty", en: "Certificates" },
+};
+
+/*
+  Wiersze osi czasu na desktopie: od góry dziś, 2026, 2023.
+  Studia (2023-2027) zajmują dwa wiersze, obok obu prac z tego okresu.
+*/
+const workRow: Record<string, string> = {
+  ideo: "lg:row-start-2",
+  piccolo: "lg:row-start-3",
+  esports: "lg:row-start-4",
+};
+const educationRow: Record<string, string> = {
+  uni: "lg:row-start-2 lg:row-span-2",
+  tech: "lg:row-start-4",
 };
 
 export default function ExperienceSection({
@@ -31,60 +46,120 @@ export default function ExperienceSection({
       <Container>
         <SectionHead title={t.title[locale]} subtitle={t.subtitle[locale]} />
 
-        <div className="mt-12 lg:mt-16">
+        <div className="mt-12 lg:mt-16 lg:grid lg:grid-cols-[minmax(0,1.15fr)_7rem_minmax(0,1fr)] lg:gap-x-8">
+          <ColumnTitle className="lg:col-start-1">{t.work[locale]}</ColumnTitle>
           {experience.map((e) => (
-            <Entry key={e.id} entry={e} locale={locale} />
+            <Entry
+              key={e.id}
+              entry={e}
+              locale={locale}
+              className={cn("lg:col-start-1", workRow[e.id])}
+            />
           ))}
-        </div>
 
-        <h3 className="display mt-16 text-4xl sm:text-5xl">
-          {t.education[locale]}
-        </h3>
-        <div className="mt-8">
+          <ColumnTitle className="mt-6 lg:col-start-3 lg:row-start-1 lg:mt-0">
+            {t.education[locale]}
+          </ColumnTitle>
           {education.map((e) => (
-            <Entry key={e.id} entry={e} locale={locale} />
+            <Entry
+              key={e.id}
+              entry={e}
+              locale={locale}
+              className={cn("lg:col-start-3", educationRow[e.id])}
+            />
           ))}
+
+          <Station className="lg:row-start-2" label={t.now[locale]} current />
+          <Station className="lg:row-start-3" label="2026" />
+          <Station className="lg:row-start-4" label="2023" last />
         </div>
       </Container>
 
-      <CertificateRoute locale={locale} />
+      <Certificates locale={locale} />
     </section>
+  );
+}
+
+function ColumnTitle({
+  className,
+  children,
+}: Readonly<{ className: string; children: ReactNode }>) {
+  return (
+    <h3 className={cn("display pb-6 text-4xl sm:text-5xl lg:pb-10", className)}>
+      {children}
+    </h3>
+  );
+}
+
+/** Odcinek osi czasu między pracą a edukacją (tylko desktop; daty są też we wpisach). */
+function Station({
+  label,
+  className,
+  current,
+  last,
+}: Readonly<{
+  label: string;
+  className: string;
+  current?: boolean;
+  last?: boolean;
+}>) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn("relative hidden lg:col-start-2 lg:block", className)}
+    >
+      <span
+        className={cn(
+          "absolute inset-y-0 left-1/2 w-1 -translate-x-1/2",
+          last ? "bg-gradient-to-b from-link to-transparent" : "bg-link",
+        )}
+      />
+      <span
+        className={cn(
+          "relative mx-auto block w-fit rounded-full px-4 py-1.5 text-lg font-bold leading-tight",
+          current ? "bg-orange text-coal" : "bg-link text-paper",
+        )}
+      >
+        {label}
+      </span>
+    </div>
   );
 }
 
 function Entry({
   entry: e,
   locale,
-}: Readonly<{ entry: TimelineEntry; locale: Locale }>) {
+  className,
+}: Readonly<{ entry: TimelineEntry; locale: Locale; className: string }>) {
   return (
-    <article className="grid gap-x-10 gap-y-3 border-t-2 border-line py-8 lg:grid-cols-[200px_minmax(0,4fr)_minmax(0,6fr)] lg:py-10">
-      <p className="flex items-start gap-2.5 font-bold">
-        {e.current && (
-          <span
-            aria-hidden="true"
-            className="mt-2 h-3 w-3 shrink-0 rounded-full bg-orange"
-          />
+    <article className={cn("pb-12 lg:pb-20", className)}>
+      {/* studia trwają obok dwóch prac, więc na desktopie wpis jedzie razem ze scrollem */}
+      <div className="lg:sticky lg:top-28">
+        <p className="flex items-center gap-2.5 font-bold text-link">
+          {e.current && (
+            <span
+              aria-hidden="true"
+              className="h-3 w-3 shrink-0 rounded-full bg-orange"
+            />
+          )}
+          {e.date[locale]}
+        </p>
+        <h4 className="display mt-2 text-3xl sm:text-4xl">{e.title[locale]}</h4>
+        <p className="mt-2 font-bold">{e.org[locale]}</p>
+        {e.note && (
+          <p className="text-[0.95rem] text-soft">{e.note[locale]}</p>
         )}
-        {e.date[locale]}
-      </p>
 
-      <div>
-        <h4 className="display text-2xl sm:text-3xl">{e.title[locale]}</h4>
-        <p className="mt-2 font-bold text-soft">{e.org[locale]}</p>
-        {e.note && <p className="text-[15px] text-soft">{e.note[locale]}</p>}
-      </div>
-
-      <div>
-        <p>{e.description[locale]}</p>
+        <p className="mt-4">{e.description[locale]}</p>
         {e.bullets && (
-          <ul className="mt-4 list-disc space-y-1.5 pl-5 text-soft marker:text-orange">
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-orange">
             {e.bullets[locale].map((b) => (
               <li key={b}>{b}</li>
             ))}
           </ul>
         )}
         {e.tags && (
-          <p className="mt-4 text-[15px] text-soft">
+          <p className="mt-4 text-[0.95rem] text-soft">
             <span className="font-bold text-ink">Stack: </span>
             {e.tags.join(", ")}
           </p>
@@ -101,50 +176,50 @@ function Entry({
   );
 }
 
-/** Certyfikaty jako kolejne stacje; odcinek do tego, którego się uczę, jest przerywany. */
-function CertificateRoute({ locale }: Readonly<{ locale: Locale }>) {
+function Certificates({ locale }: Readonly<{ locale: Locale }>) {
   return (
-    <div className="mt-16 bg-sky py-16 text-white lg:mt-24 lg:py-20">
+    <div className="mt-10 bg-sky py-16 text-white lg:mt-12 lg:py-24">
       <Container>
-        <h3 className="display text-4xl sm:text-5xl">
+        <h3 className="display text-5xl sm:text-6xl">
           {t.certificates[locale]}
         </h3>
-        <ol className="mt-12 lg:grid lg:grid-cols-4">
-          {certificates.map((c, i) => {
-            const next = certificates[i + 1];
-            return (
-              <li
-                key={c.id}
-                className="relative pb-10 pl-10 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-12"
-              >
-                {next && (
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute -bottom-3 left-[9px] top-5 border-l-4 border-white lg:bottom-auto lg:left-2.5 lg:right-0 lg:top-2 lg:border-l-0 lg:border-t-4",
-                      next.inProgress && "border-dashed border-white/60",
-                    )}
-                  />
-                )}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "absolute left-0 top-2.5 h-[22px] w-[22px] rounded-full border-4 lg:-top-px",
-                    c.inProgress
-                      ? "border-white bg-sky"
-                      : "border-orange bg-orange",
-                  )}
-                />
-                <p className="display text-4xl xl:text-5xl">{c.code}</p>
-                <p className="mt-2 font-bold text-orange">{c.date[locale]}</p>
-                <p className="mt-2 max-w-md text-[15px] leading-snug text-white/90">
-                  {c.name[locale]}
-                </p>
-              </li>
-            );
-          })}
-        </ol>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-5">
+          {certificates.map((c) => (
+            <CertificateCard key={c.id} certificate={c} locale={locale} />
+          ))}
+        </ul>
       </Container>
     </div>
+  );
+}
+
+function CertificateCard({
+  certificate: c,
+  locale,
+}: Readonly<{ certificate: Certificate; locale: Locale }>) {
+  return (
+    <li
+      className={cn(
+        "flex flex-col justify-between gap-8 rounded-[1.75rem] p-6 sm:p-7",
+        c.main && "bg-orange text-coal sm:col-span-2 lg:col-span-12 lg:flex-row lg:items-end lg:p-10",
+        !c.main && "lg:col-span-4",
+        !c.main && (c.inProgress ? "border-2 border-dashed border-white/60" : "bg-white text-coal"),
+      )}
+    >
+      <p
+        className={cn(
+          "display",
+          c.main ? "text-7xl sm:text-8xl lg:text-9xl" : "text-5xl",
+        )}
+      >
+        {c.code}
+      </p>
+      <div className={cn(c.main && "lg:max-w-md lg:text-right")}>
+        <p className={cn("text-balance font-bold leading-snug", c.main && "text-xl sm:text-2xl")}>
+          {c.name[locale]}
+        </p>
+        <p className="mt-2">{c.date[locale]}</p>
+      </div>
+    </li>
   );
 }

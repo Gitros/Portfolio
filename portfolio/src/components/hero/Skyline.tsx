@@ -1,4 +1,4 @@
-/** Nabrzeże Tamizy widziane z kolejki: wieżowce, kopuła O2 z masztami, rzeka. */
+/** Panorama miasta widziana z kolejki: wieżowce, kopuła O2 z masztami, rzeka. */
 
 type Tower = [x: number, width: number, height: number, roof?: "pyramid" | "slant"];
 

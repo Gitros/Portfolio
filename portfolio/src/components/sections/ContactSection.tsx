@@ -24,9 +24,9 @@ export default function ContactSection({
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden bg-sky pb-[260px] pt-20 text-white lg:pb-[340px] lg:pt-28"
+      className="relative isolate overflow-hidden bg-sky pb-[16.25rem] pt-20 text-white lg:pb-[21.25rem] lg:pt-28"
     >
-      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-[220px] w-full lg:h-[300px]" />
+      <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-[13.75rem] w-full lg:h-[18.75rem]" />
       <Container>
         <h2 className="display text-5xl sm:text-6xl lg:text-7xl">
           {t.title[locale]}

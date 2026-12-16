@@ -65,8 +65,10 @@
 }
 
 html {
+  /* powyżej 1600 px cała strona rośnie razem z ekranem, do 125% przy 2560 px */
+  font-size: clamp(100%, 0.583rem + 0.417vw, 125%);
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5rem;
 }
 
 /* min-height zamiast height: przy height: 100% body kończy się po jednym ekranie */
@@ -78,7 +80,7 @@ body {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.6;
   overflow-x: clip;
 }

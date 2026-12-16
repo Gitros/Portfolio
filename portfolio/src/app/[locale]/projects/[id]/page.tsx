@@ -21,7 +21,6 @@ export async function generateMetadata({
   if (!project) return {};
 
   const description = project.short[locale];
-  const images = project.image ? [project.image] : [ogImage];
 
   return {
     title: project.title,
@@ -34,13 +33,13 @@ export async function generateMetadata({
       description,
       url: `/${locale}/projects/${id}`,
       locale: locale === "pl" ? "pl_PL" : "en_US",
-      images,
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.title} | ${siteName}`,
       description,
-      images: [project.image ?? ogImage.url],
+      images: [ogImage.url],
     },
   };
 }

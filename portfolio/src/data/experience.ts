@@ -19,6 +19,8 @@ export type TimelineEntry = {
 
 export type Certificate = {
   id: string;
+  /** wyróżniony dużą kartą */
+  main?: boolean;
   /** skrót pokazywany dużym drukiem, np. "AZ-104" */
   code: string;
   name: Text;
@@ -30,7 +32,7 @@ export const experience: TimelineEntry[] = [
   {
     id: "ideo",
     current: true,
-    date: { pl: "03.2026 – obecnie", en: "Mar 2026 – present" },
+    date: { pl: "od 03.2026", en: "since Mar 2026" },
     title: { pl: "Full-stack Developer (.NET)", en: "Full-stack Developer (.NET)" },
     org: {
       pl: "Ideo · software house, Rzeszów",
@@ -75,7 +77,7 @@ export const experience: TimelineEntry[] = [
   },
   {
     id: "piccolo",
-    date: { pl: "2023 – 2026", en: "2023 – 2026" },
+    date: { pl: "2023-2026", en: "2023-2026" },
     title: { pl: "Administrator strony internetowej", en: "Website Administrator" },
     org: { pl: "Piccolo · restauracja", en: "Piccolo · restaurant" },
     description: {
@@ -89,7 +91,7 @@ export const experience: TimelineEntry[] = [
   },
   {
     id: "esports",
-    date: { pl: "2020 – 2023", en: "2020 – 2023" },
+    date: { pl: "2020-2023", en: "2020-2023" },
     title: {
       pl: "Organizator turniejów esportowych",
       en: "Esports tournament organizer",
@@ -106,14 +108,14 @@ export const education: TimelineEntry[] = [
   {
     id: "uni",
     current: true,
-    date: { pl: "2023 – 2027 (planowane)", en: "2023 – 2027 (expected)" },
+    date: { pl: "2023-2027 (planowane)", en: "2023-2027 (expected)" },
     title: {
       pl: "Informatyka · studia inżynierskie (zaoczne)",
       en: "Computer Science · BEng (part-time)",
     },
     org: {
-      pl: "Wyższa Szkoła Biznesu – National Louis University",
-      en: "WSB – National Louis University",
+      pl: "Wyższa Szkoła Biznesu - National Louis University",
+      en: "WSB - National Louis University",
     },
     description: {
       pl: "Specjalizacja: Programista Aplikacji Biznesowych.",
@@ -122,7 +124,7 @@ export const education: TimelineEntry[] = [
   },
   {
     id: "tech",
-    date: { pl: "2019 – 2023", en: "2019 – 2023" },
+    date: { pl: "2019-2023", en: "2019-2023" },
     title: { pl: "Technik informatyk", en: "IT Technician" },
     org: {
       pl: "Zespół Szkół Agro-Technicznych w Ropczycach",
@@ -135,28 +137,10 @@ export const education: TimelineEntry[] = [
   },
 ];
 
-/** od najstarszego: na stronie to kolejne stacje na linie */
 export const certificates: Certificate[] = [
   {
-    id: "inf02",
-    code: "INF.02",
-    name: {
-      pl: "Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych",
-      en: "Administering and operating computer systems, peripherals and local networks (Polish vocational qualification)",
-    },
-    date: { pl: "2022", en: "2022" },
-  },
-  {
-    id: "inf03",
-    code: "INF.03",
-    name: {
-      pl: "Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych",
-      en: "Creating and administering websites, web applications and databases (Polish vocational qualification)",
-    },
-    date: { pl: "2023", en: "2023" },
-  },
-  {
     id: "az104",
+    main: true,
     code: "AZ-104",
     name: {
       pl: "Microsoft Certified: Azure Administrator Associate",
@@ -173,5 +157,23 @@ export const certificates: Certificate[] = [
     },
     date: { pl: "w trakcie nauki", en: "in progress" },
     inProgress: true,
+  },
+  {
+    id: "inf03",
+    code: "INF.03",
+    name: {
+      pl: "Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych",
+      en: "Creating and administering websites, web applications and databases (Polish vocational qualification)",
+    },
+    date: { pl: "2023", en: "2023" },
+  },
+  {
+    id: "inf02",
+    code: "INF.02",
+    name: {
+      pl: "Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych",
+      en: "Administering and operating computer systems, peripherals and local networks (Polish vocational qualification)",
+    },
+    date: { pl: "2022", en: "2022" },
   },
 ];

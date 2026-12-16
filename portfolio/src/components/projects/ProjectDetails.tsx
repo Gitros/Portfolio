@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { projectVideoUrl, type Project } from "@/data/projects";
 import type { Locale } from "@/i18n/locales";
 import ProjectVideo from "../helpers/ProjectVideo";
+import Gallery from "./Gallery";
 import MiroEmbed from "./MiroEmbed";
 import ProjectVisual from "./visuals";
 
@@ -37,7 +37,7 @@ export default function ProjectDetails({
 
   return (
     <article>
-      <header className="bg-sky pb-40 pt-8 text-white sm:pb-56 lg:pt-12">
+      <header className="bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
         <Container>
           <Link
             href={`/${locale}#projects`}
@@ -68,21 +68,14 @@ export default function ProjectDetails({
         </Container>
       </header>
 
-      <Container className="-mt-28 sm:-mt-40">
-        <div className="overflow-hidden rounded-[28px] shadow-[0_0_0_8px_var(--paper)] lg:h-[500px]">
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={project.title}
-              width={1600}
-              height={1000}
-              className="h-full w-full object-cover object-top"
-              priority
-            />
-          ) : (
+      <Container className="pt-10 lg:pt-14">
+        {project.gallery ? (
+          <Gallery gallery={project.gallery} locale={locale} />
+        ) : (
+          <div className="overflow-hidden rounded-[1.75rem] lg:h-[31rem]">
             <ProjectVisual id={project.id} locale={locale} />
-          )}
-        </div>
+          </div>
+        )}
 
         {about && (
           <Part title={t("O projekcie", "About")}>
@@ -144,7 +137,7 @@ export default function ProjectDetails({
                     {step.title[locale]}
                   </h3>
                   {step.date && (
-                    <p className="text-[15px] text-soft">{step.date}</p>
+                    <p className="text-[0.9375rem] text-soft">{step.date}</p>
                   )}
                   <p className="mt-2 max-w-2xl">{step.text[locale]}</p>
                   {step.link && (
@@ -214,7 +207,7 @@ function Part({
   children,
 }: Readonly<{ title: string; children: ReactNode }>) {
   return (
-    <section className="mt-16 grid gap-x-12 gap-y-6 lg:mt-24 lg:grid-cols-[260px_minmax(0,1fr)]">
+    <section className="mt-16 grid gap-x-12 gap-y-6 lg:mt-24 lg:grid-cols-[16.25rem_minmax(0,1fr)]">
       <h2 className="display text-4xl">{title}</h2>
       <div className="min-w-0">{children}</div>
     </section>

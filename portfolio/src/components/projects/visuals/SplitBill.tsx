@@ -33,7 +33,7 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
     <div className="flex h-full flex-col justify-between gap-6 bg-[#ff9233] p-6 text-coal sm:p-9">
       <div className="grid flex-1 items-center gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* stolik widziany z góry */}
-        <div className="relative mx-auto aspect-square w-full max-w-[230px]">
+        <div className="relative mx-auto aspect-square w-full max-w-[14.375rem]">
           <button
             type="button"
             onClick={() => setPicked(null)}
@@ -43,7 +43,7 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
             <span className="display block text-3xl">
               {t("Stolik 4", "Table 4")}
             </span>
-            <span className="text-[15px]">
+            <span className="text-[0.9375rem]">
               {t("cały rachunek", "whole bill")}
             </span>
           </button>
@@ -69,7 +69,7 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
         {/* rachunek */}
         <div
           aria-live="polite"
-          className="zigzag mx-auto w-full max-w-[300px] rotate-2 bg-white px-5 pb-8 pt-5 font-mono text-[14px]"
+          className="zigzag mx-auto w-full max-w-[18.75rem] rotate-2 bg-white px-5 pb-8 pt-5 font-mono text-[0.875rem]"
         >
           <ul className="space-y-1.5">
             {items.map((i) => (
@@ -100,7 +100,7 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
           </p>
         </div>
       </div>
-      <p className="text-[15px] font-bold">
+      <p className="text-[0.9375rem] font-bold">
         {t(
           "Kliknij gościa, żeby rozliczyć go osobno. Dane przykładowe.",
           "Click a guest to settle their share. Sample data.",

@@ -35,7 +35,7 @@ export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
     <div className="flex h-full flex-col justify-between gap-6 bg-[#2d0d63] p-6 text-white sm:p-9">
       <div className="grid flex-1 grid-cols-[auto_minmax(2rem,0.7fr)_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(2.5rem,0.7fr)_minmax(0,1fr)] items-center gap-3 sm:gap-5">
         {/* katalog skryptów */}
-        <div className="font-mono text-[14px] leading-8 sm:text-base sm:leading-9">
+        <div className="font-mono text-[0.875rem] leading-8 sm:text-base sm:leading-9">
           <p className="font-bold text-[#ff9233]">scripts/</p>
           <ul className="ml-1.5 border-l-2 border-white/30">
             {["domains", "tables", "procedures"].map((dir) => (
@@ -65,7 +65,7 @@ export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
           viewBox="0 0 150 170"
           role="img"
           aria-label="Firebird 5.0"
-          className="mx-auto w-full max-w-[170px]"
+          className="mx-auto w-full max-w-[10.625rem]"
         >
           <path d="M0 26V144c0 34 150 34 150 0V26z" fill="#cdb6f7" />
           <path d="M96 26V168c32-3 54-11 54-24V26z" fill="#a987ea" />
@@ -90,7 +90,7 @@ export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
       </div>
 
       <div>
-        <div className="flex flex-wrap gap-2 font-mono text-[15px]">
+        <div className="flex flex-wrap gap-2 font-mono text-[0.9375rem]">
           {commands.map((c, i) => (
             <button
               key={c.name}
@@ -108,7 +108,7 @@ export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-[15px] font-bold" aria-live="polite">
+        <p className="mt-3 text-[0.9375rem] font-bold" aria-live="polite">
           {cmd[locale]}
         </p>
       </div>

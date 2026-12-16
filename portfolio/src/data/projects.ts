@@ -20,8 +20,6 @@ export type Project = {
   description: { pl: string; en: string };
   stack: string[];
   links: { github?: string; demo?: string; video?: string };
-  /** miniatura projektu, np. "/images/projects/activityguard.png" (16:10) */
-  image?: string;
   learnings?: ProjectLearningGroup[];
 
   // NOWE
@@ -46,12 +44,56 @@ export type Project = {
     en: { title: string; items: string[] };
   };
 
-  gallery?: { src: string; alt: { pl: string; en: string } }[];
+  /** prawdziwe zrzuty na podstronie projektu; bez nich podstrona pokazuje schemat */
+  gallery?: {
+    caption: { pl: string; en: string };
+    images: {
+      src: string;
+      width: number;
+      height: number;
+      alt: { pl: string; en: string };
+    }[];
+  };
 };
 
 export const projects: Project[] = [
   {
     id: "restaurant-ordering-app",
+    gallery: {
+      caption: {
+        pl: "Ekrany z aplikacji na tablecie kelnera: sala z rachunkami stolika, ekran główny i karta dań. Zamówienia i rezerwacje są przykładowe.",
+        en: "Screens from the waiter's tablet app: the dining room with a table's bills, the main screen and the menu. Orders and reservations are sample data.",
+      },
+      images: [
+        {
+          src: "/images/projects/ordering-tables.webp",
+          width: 1600,
+          height: 1200,
+          alt: {
+            pl: "Widok sali: stoliki i dwa rachunki przy stoliku L1",
+            en: "Dining room view: tables and two bills at table L1",
+          },
+        },
+        {
+          src: "/images/projects/ordering-main.webp",
+          width: 1600,
+          height: 1200,
+          alt: {
+            pl: "Ekran główny: rezerwacje, zamówienia, dowozy i odbiory",
+            en: "Main screen: reservations, orders, deliveries and pickups",
+          },
+        },
+        {
+          src: "/images/projects/ordering-menu.webp",
+          width: 1600,
+          height: 1200,
+          alt: {
+            pl: "Karta dań z kategoriami i cenami",
+            en: "Menu with categories and prices",
+          },
+        },
+      ],
+    },
     featured: true,
     title: "OrderingApp",
     short: {
@@ -59,8 +101,8 @@ export const projects: Project[] = [
       en: "Waiter assistance system: dine-in & takeaway.",
     },
     description: {
-      pl: "Aplikacja do obsługi zamówień przypisanych do stolików, rozliczeń oraz pracy zespołowej (backend .NET + frontend Next.js). Projekt rozwijany w zespole 5-osobowym — pełniłem rolę Project Lead / Backend Developera (koordynacja prac, planowanie, decyzje architektoniczne, code review z seniorem).",
-      en: "System for table orders, billing, and team workflow (backend .NET + frontend Next.js). Built by a 5-person team — I worked as Project Lead / Backend Developer (coordination, planning, architecture decisions, senior code reviews).",
+      pl: "Aplikacja do obsługi zamówień przypisanych do stolików, rozliczeń oraz pracy zespołowej (backend .NET + frontend Next.js). Projekt rozwijany w zespole 5-osobowym, w którym pełniłem rolę Project Lead / Backend Developera (koordynacja prac, planowanie, decyzje architektoniczne, code review z seniorem).",
+      en: "System for table orders, billing, and team workflow (backend .NET + frontend Next.js). Built by a 5-person team where I worked as Project Lead / Backend Developer (coordination, planning, architecture decisions, senior code reviews).",
     },
     stack: [
       ".NET 8",
@@ -151,8 +193,8 @@ export const projects: Project[] = [
     },
     about: {
       intro: {
-        pl: "System obsługi kelnerskiej (Waiter Assistance System) stworzony w C# .NET oraz Next.js. Kelner prowadzi zamówienia przypisane do stolików i na wynos, wysyła je do kuchni i rozlicza gości — także osobno przy jednym stole.",
-        en: "Waiter assistance system built with C# .NET and Next.js. Waiters handle dine-in table orders and takeaway, send them to the kitchen and settle bills — including splitting the bill per guest.",
+        pl: "System obsługi kelnerskiej (Waiter Assistance System) stworzony w C# .NET oraz Next.js. Kelner prowadzi zamówienia przypisane do stolików i na wynos, wysyła je do kuchni i rozlicza gości, także osobno przy jednym stole.",
+        en: "Waiter assistance system built with C# .NET and Next.js. Waiters handle dine-in table orders and takeaway, send them to the kitchen and settle bills, including splitting the bill per guest.",
       },
       features: {
         pl: [
@@ -176,16 +218,16 @@ export const projects: Project[] = [
       },
       architecture: {
         pl: [
-          "Domain – encje i logika biznesowa",
-          "Infrastructure – EF Core i seedy",
-          "Application – logika, DTO, mapowanie",
-          "API – REST API dla frontendu",
+          "Domain: encje i logika biznesowa",
+          "Infrastructure: EF Core i seedy",
+          "Application: logika, DTO, mapowanie",
+          "API: REST API dla frontendu",
         ],
         en: [
-          "Domain – entities and business logic",
-          "Infrastructure – EF Core and seed data",
-          "Application – logic, DTOs, mapping",
-          "API – REST API for the frontend",
+          "Domain: entities and business logic",
+          "Infrastructure: EF Core and seed data",
+          "Application: logic, DTOs, mapping",
+          "API: REST API for the frontend",
         ],
       },
     },
@@ -254,6 +296,23 @@ export const projects: Project[] = [
   },
   {
     id: "supplement-store",
+    gallery: {
+      caption: {
+        pl: "Dokumentacja API (Scalar) ze wszystkimi zasobami sklepu i endpointem składania zamówienia.",
+        en: "API documentation (Scalar) with all the store's resources and the endpoint for placing an order.",
+      },
+      images: [
+        {
+          src: "/images/projects/supplement-api.webp",
+          width: 1600,
+          height: 1000,
+          alt: {
+            pl: "Dokumentacja endpointu POST /api/Orders w Scalarze",
+            en: "Documentation of the POST /api/Orders endpoint in Scalar",
+          },
+        },
+      ],
+    },
     title: "Supplement Store",
     short: {
       pl: "Sklep z suplementami: API w .NET 10 z regułami magazynu, zamówień i ról + aplikacja w React Native.",
@@ -389,14 +448,40 @@ export const projects: Project[] = [
   },
   {
     id: "activityguard",
+    gallery: {
+      caption: {
+        pl: "Panel administratora: zdarzenia audytowe i logi żądań z filtrami oraz szczegółami wpisu.",
+        en: "The admin panel: audit events and request logs with filters and entry details.",
+      },
+      images: [
+        {
+          src: "/images/projects/activity-events.webp",
+          width: 1416,
+          height: 910,
+          alt: {
+            pl: "Lista zdarzeń audytowych ze szczegółami wybranego zdarzenia",
+            en: "Audit events list with details of the selected event",
+          },
+        },
+        {
+          src: "/images/projects/activity-logs.webp",
+          width: 1326,
+          height: 852,
+          alt: {
+            pl: "Lista logów żądań ze szczegółami wybranego wpisu",
+            en: "Request logs list with details of the selected entry",
+          },
+        },
+      ],
+    },
     title: "ActivityGuard",
     short: {
       pl: "Audit logi i audit eventy z correlationId + panel admina (POC).",
       en: "Audit logs & audit events with correlationId + admin panel (POC).",
     },
     description: {
-      pl: "POC systemu audytu i śledzenia aktywności użytkowników: request-level Audit Logs + domain-level Audit Events, korelowane correlationId. Skupiony na architekturze, obserwowalności i czytelnym UI admina — nie na CRUD.",
-      en: "POC audit/activity tracking system: request-level Audit Logs + domain-level Audit Events connected via correlationId. Focused on architecture, observability and a clean admin UI — not CRUD.",
+      pl: "POC systemu audytu i śledzenia aktywności użytkowników: request-level Audit Logs + domain-level Audit Events, korelowane correlationId. Skupiony na architekturze, obserwowalności i czytelnym UI admina, a nie na CRUD.",
+      en: "POC audit/activity tracking system: request-level Audit Logs + domain-level Audit Events connected via correlationId. Focused on architecture, observability and a clean admin UI rather than CRUD.",
     },
     stack: [
       ".NET",
@@ -491,8 +576,8 @@ export const projects: Project[] = [
           en: "Middleware & reliability",
         },
         text: {
-          pl: "Audit jest non-breaking — nawet jeśli zapis audytu padnie, request nie powinien się wysypać.",
-          en: "Audit is non-breaking — audit failures should never break requests.",
+          pl: "Audit jest non-breaking: nawet jeśli zapis audytu padnie, request nie powinien się wysypać.",
+          en: "Audit is non-breaking: audit failures should never break requests.",
         },
         tags: ["Middleware", "Resilience"],
       },
@@ -623,8 +708,8 @@ export const projects: Project[] = [
       {
         title: { pl: "Testy integracyjne", en: "Integration tests" },
         text: {
-          pl: "Testy działają na tymczasowych katalogach i osobnych plikach .fdb — bez ręcznego sprzątania. Sprawdzają m.in. export, update i brak usuwania kolumn.",
-          en: "Tests run on temp folders and separate .fdb files — no manual cleanup. They cover export, update and no column deletion.",
+          pl: "Testy działają na tymczasowych katalogach i osobnych plikach .fdb, bez ręcznego sprzątania. Sprawdzają m.in. export, update i brak usuwania kolumn.",
+          en: "Tests run on temp folders and separate .fdb files, with no manual cleanup. They cover export, update and no column deletion.",
         },
         tags: ["Testing"],
       },
