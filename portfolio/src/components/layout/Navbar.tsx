@@ -1,141 +1,219 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import Container from "./Container";
 import LanguageSwitch from "./LanguageSwitch";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import type { Locale } from "@/i18n/locales";
 import { getMessages } from "@/i18n/messages";
-import { GithubIcon, Linkedin } from "lucide-react";
+import { cn } from "@/lib/cn";
 
-function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
+const STATIONS = [
+  "start",
+  "projects",
+  "experience",
+  "skills",
+  "about",
+  "contact",
+] as const;
 
-  const yOffset = -84;
-  const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
-  window.scrollTo({ top: y, behavior: "smooth" });
+/** o ile px lina zwisa między stacjami */
+const SAG = 7;
+
+/**
+ * Pozycja wagonika wg scrolla: 0 = start, 1 = projekty, 1.5 = w połowie drogi do kolejnej.
+ * Przez większość sekcji wagonik stoi na stacji i rusza dopiero pod jej koniec.
+ */
+function readPosition(): number {
+  const tops = STATIONS.map(
+    (id) =>
+      document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN,
+  );
+  // podstrona projektu: nie ma tu sekcji, więc wagonik czeka na stacji „Projekty”
+  if (tops.some(Number.isNaN)) return 1;
+
+  const root = document.documentElement;
+  if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) {
+    return STATIONS.length - 1;
+  }
+
+  const eye = window.innerHeight * 0.4;
+  const i = Math.max(0, tops.findLastIndex((top) => top <= eye));
+  if (i === STATIONS.length - 1) return i;
+
+  // przejazd trwa pół ekranu scrolla, bez względu na długość sekcji
+  const distance = Math.min(window.innerHeight / 2, tops[i + 1] - tops[i]);
+  const ride = Math.max(0, 1 - (tops[i + 1] - eye) / distance);
+  return i + ride * ride * (3 - 2 * ride);
 }
 
 export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   const m = getMessages(locale);
   const [open, setOpen] = useState(false);
+  // na podstronie projektu od razu świeci się stacja „Projekty”
+  const pathname = usePathname();
+  const [active, setActive] = useState(pathname.includes("/projects/") ? 1 : 0);
 
-  const items = [
-    { id: "projects", label: m.nav.projects },
-    { id: "experience", label: m.nav.experience },
-    { id: "skills", label: m.nav.skills },
-    { id: "about", label: m.nav.about },
-    { id: "contact", label: m.nav.contact },
-  ];
+  const trackRef = useRef<HTMLDivElement>(null);
+  const ropeRef = useRef<SVGPathElement>(null);
+  const cabinRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let xs: number[] = [];
+    let frame = 0;
+
+    const moveCabin = () => {
+      frame = 0;
+      const pos = readPosition();
+      const i = Math.min(Math.floor(pos), xs.length - 2);
+      const t = pos - i;
+      const x = xs[i] + (xs[i + 1] - xs[i]) * t;
+      const y = 4 * SAG * t * (1 - t);
+      if (cabinRef.current) {
+        cabinRef.current.style.transform = `translate(${x}px, ${y}px)`;
+        cabinRef.current.style.opacity = "1";
+      }
+      setActive(Math.round(pos));
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(moveCabin);
+    };
+
+    const measure = () => {
+      const left = track.getBoundingClientRect().left;
+      xs = [...track.querySelectorAll("[data-station]")].map((el) => {
+        const r = el.getBoundingClientRect();
+        return r.left + r.width / 2 - left;
+      });
+      // parabola między stacjami, ta sama co w moveCabin
+      const spans = xs
+        .slice(1)
+        .map((x, i) => `Q${(xs[i] + x) / 2} ${1 + 2 * SAG} ${x} 1`)
+        .join("");
+      ropeRef.current?.setAttribute("d", `M${xs[0]} 1${spans}`);
+      schedule();
+    };
+
+    const ro = new ResizeObserver(measure);
+    ro.observe(track);
+    ro.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [locale, pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-[calc(4rem+env(safe-area-inset-top))] border-b border-zinc-200 bg-zinc-50/80 pt-[env(safe-area-inset-top)] backdrop-blur md:sticky md:h-16 md:pt-0 dark:border-zinc-800 dark:bg-zinc-950/70">
-      <Container className="grid h-full grid-cols-[1fr_auto_1fr] items-center">
-        <Logo href={`/${locale}`} className="justify-self-start" hideNameOnTablet />
+    <header className="sticky top-0 z-50 bg-sky pt-[env(safe-area-inset-top)] text-white">
+      <Container className="relative flex h-[5.25rem] items-start justify-between gap-6 pt-2.5 lg:h-20 lg:items-center lg:pt-0">
+        <Logo href={`/${locale}`} />
 
-        <div className="flex items-center justify-center gap-2 justify-self-center">
-          <nav className="hidden items-center justify-center gap-6 md:flex">
-            {items.map((it) => (
-              <button
-                key={it.id}
-                type="button"
-                onClick={() => scrollToId(it.id)}
-                className="text-sm font-medium text-zinc-700 cursor-pointer hover:text-zinc-900 dark:text-zinc-200 dark:hover:text-white"
-              >
-                {it.label}
-              </button>
-            ))}
-          </nav>
+        {/* trasa: lina ze stacjami, wagonik jedzie razem ze scrollem */}
+        <nav
+          aria-label={locale === "pl" ? "Sekcje strony" : "Page sections"}
+          className="absolute inset-x-5 bottom-1 pointer-events-none sm:inset-x-8 lg:pointer-events-auto lg:static lg:max-w-[720px] lg:flex-1"
+        >
+          <div ref={trackRef} className="relative pb-5">
+            <ul className="flex justify-between">
+              {STATIONS.map((id, i) => (
+                <li
+                  key={id}
+                  className="relative flex w-2 justify-center lg:w-auto"
+                >
+                  <Link
+                    href={`/${locale}#${id}`}
+                    aria-current={active === i ? "location" : undefined}
+                    className={cn(
+                      "sr-only text-[15px] font-bold transition-colors lg:not-sr-only lg:px-2 lg:py-2 lg:hover:text-orange",
+                      active === i ? "lg:text-orange" : "lg:text-white",
+                    )}
+                  >
+                    {m.nav[id]}
+                  </Link>
+                  <span
+                    data-station
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full",
+                      active === i ? "bg-orange" : "bg-white",
+                    )}
+                  />
+                </li>
+              ))}
+            </ul>
 
-          <div className="flex items-center gap-2 md:hidden">
-            <LanguageSwitch locale={locale} />
-            <ThemeToggle />
-            <Link
-              href="https://github.com/Gitros"
-              target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
-              aria-label="GitHub"
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-5 w-full overflow-visible"
             >
-              <GithubIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/jakub-owczarek47/"
-              target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
-              aria-label="LinkedIn"
+              <path
+                ref={ropeRef}
+                fill="none"
+                stroke="#fff"
+                strokeOpacity="0.6"
+                strokeWidth="1.5"
+              />
+            </svg>
+
+            <svg
+              ref={cabinRef}
+              aria-hidden="true"
+              viewBox="0 0 22 24"
+              className="pointer-events-none absolute bottom-0 left-0 -mb-1 -ml-[11px] h-6 w-[22px] opacity-0"
             >
-              <Linkedin className="h-4 w-4" />
-            </Link>
+              <path d="M11 0v7" stroke="#fff" strokeWidth="2" />
+              <rect x="1" y="6" width="20" height="17" rx="5" fill="#ff9233" />
+              <path
+                d="M4 11.5a2.5 2.5 0 0 1 2.5-2.5H10v7H4zM12 9h3.500a2.500 2.500 0 0 1 2.500 2.500V16h-6z"
+                fill="#1c1030"
+              />
+            </svg>
           </div>
-        </div>
+        </nav>
 
-        <div className="flex items-center justify-end gap-2 justify-self-end">
-          <div className="hidden items-center gap-2 md:flex">
-            <LanguageSwitch locale={locale} />
-            <ThemeToggle />
-            <Link
-              href="https://github.com/Gitros"
-              target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="h-4 w-4" />
-            </Link>
-            <Link
-              href="https://www.linkedin.com/in/jakub-owczarek47/"
-              target="_blank"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="h-4 w-4" />
-            </Link>
-          </div>
-
+        <div className="flex items-center gap-1">
+          <LanguageSwitch locale={locale} />
+          <ThemeToggle locale={locale} />
           <button
             type="button"
-            className="md:hidden rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400 dark:hover:text-accent-300"
+            className="min-h-11 rounded-xl px-3 text-base font-bold hover:text-orange lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            Menu
+            {open ? (locale === "pl" ? "Zamknij" : "Close") : "Menu"}
           </button>
         </div>
       </Container>
-      <div
-        className={[
-          "md:hidden absolute left-0 right-0 top-16 z-50",
-          "overflow-hidden border-t border-zinc-200 bg-zinc-50 transition-all duration-300 ease-out",
-          "dark:border-zinc-800 dark:bg-zinc-950",
-          open ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0",
-        ].join(" ")}
-        aria-hidden={!open}
-      >
-        <Container
-          className={[
-            "py-3 transition-transform duration-300 ease-out",
-            open ? "translate-y-0" : "-translate-y-2",
-          ].join(" ")}
-        >
-          <div className="flex flex-col gap-1">
-            {items.map((it) => (
-              <button
-                key={it.id}
-                type="button"
-                onClick={() => {
-                  scrollToId(it.id);
-                  setOpen(false);
-                }}
-                className="rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-800 hover:bg-white dark:text-zinc-100 dark:hover:bg-zinc-900"
-              >
-                {it.label}
-              </button>
-            ))}
-          </div>
-        </Container>
-      </div>
+
+      {open && (
+        <div id="mobile-menu" className="absolute inset-x-0 top-full bg-sky pb-8 lg:hidden">
+          <Container>
+            <ul>
+              {STATIONS.slice(1).map((id) => (
+                <li key={id} className="border-t border-white/20">
+                  <Link
+                    href={`/${locale}#${id}`}
+                    onClick={() => setOpen(false)}
+                    className="display block py-4 text-3xl hover:text-orange"
+                  >
+                    {m.nav[id]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

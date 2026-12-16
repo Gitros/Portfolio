@@ -1,9 +1,6 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import Container from "@/components/layout/Container";
+import SectionHead from "@/components/layout/SectionHead";
 import type { Locale } from "@/i18n/locales";
 import {
   certificates,
@@ -13,199 +10,141 @@ import {
 } from "@/data/experience";
 import { cn } from "@/lib/cn";
 
-type Tab = "experience" | "education";
-
 const t = {
-  title: { pl: "Doświadczenie i edukacja", en: "Experience & education" },
+  title: { pl: "Doświadczenie", en: "Experience" },
   subtitle: {
     pl: "Gdzie pracuję, czego się nauczyłem i w którą stronę idę.",
     en: "Where I work, what I've learned and where I'm heading.",
   },
-  experience: { pl: "Doświadczenie", en: "Experience" },
   education: { pl: "Edukacja", en: "Education" },
-  certificates: { pl: "Certyfikaty", en: "Certificates" },
+  certificates: {
+    pl: "Certyfikaty, stacja po stacji",
+    en: "Certificates, stop by stop",
+  },
 };
 
 export default function ExperienceSection({
   locale,
 }: Readonly<{ locale: Locale }>) {
-  const [tab, setTab] = useState<Tab>("experience");
-
   return (
-    <section id="experience" className="scroll-mt-[84px] py-20">
+    <section id="experience" className="pt-24 lg:pt-36">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-            {t.title[locale]}
-          </h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-            {t.subtitle[locale]}
-          </p>
-        </div>
+        <SectionHead title={t.title[locale]} subtitle={t.subtitle[locale]} />
 
-        {/* mobile: przełącznik kolumn */}
-        <div
-          role="tablist"
-          className="mx-auto mt-10 grid max-w-sm grid-cols-2 gap-1 rounded-2xl border border-zinc-200 bg-white p-1 lg:hidden dark:border-zinc-800 dark:bg-zinc-900"
-        >
-          {(["experience", "education"] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={tab === id}
-              onClick={() => setTab(id)}
-              className={cn(
-                "rounded-xl px-4 py-2 text-sm font-semibold transition",
-                tab === id
-                  ? "bg-accent-600 text-white dark:bg-accent-500"
-                  : "text-zinc-700 hover:text-accent-700 dark:text-zinc-200 dark:hover:text-accent-300",
-              )}
-            >
-              {t[id][locale]}
-            </button>
+        <div className="mt-12 lg:mt-16">
+          {experience.map((e) => (
+            <Entry key={e.id} entry={e} locale={locale} />
           ))}
         </div>
 
-        <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-2 lg:gap-16">
-          <div className={cn(tab !== "experience" && "hidden lg:block")}>
-            <ColumnHeader
-              label={t.experience[locale]}
-            />
-            <Timeline entries={experience} locale={locale} />
-          </div>
-
-          <div className={cn(tab !== "education" && "hidden lg:block")}>
-            <ColumnHeader
-              label={t.education[locale]}
-            />
-            <Timeline entries={education} locale={locale} />
-
-            <div className="mt-10">
-              <ColumnHeader
-                label={t.certificates[locale]}
-              />
-              <ul className="space-y-3">
-                {certificates.map((c) => (
-                  <li
-                    key={c.id}
-                    className={cn(
-                      "flex flex-col gap-1 rounded-2xl border px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
-                      c.inProgress
-                        ? "border-dashed border-zinc-300 dark:border-zinc-700"
-                        : "border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900",
-                    )}
-                  >
-                    <span className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                      {c.name[locale]}
-                    </span>
-                    <span
-                      className={cn(
-                        "shrink-0 text-sm",
-                        c.inProgress
-                          ? "text-zinc-500 dark:text-zinc-400"
-                          : "font-semibold text-accent-700 dark:text-accent-300",
-                      )}
-                    >
-                      {c.date[locale]}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <h3 className="display mt-16 text-4xl sm:text-5xl">
+          {t.education[locale]}
+        </h3>
+        <div className="mt-8">
+          {education.map((e) => (
+            <Entry key={e.id} entry={e} locale={locale} />
+          ))}
         </div>
       </Container>
+
+      <CertificateRoute locale={locale} />
     </section>
   );
 }
 
-function ColumnHeader({ label }: Readonly<{ label: string }>) {
+function Entry({
+  entry: e,
+  locale,
+}: Readonly<{ entry: TimelineEntry; locale: Locale }>) {
   return (
-    <div className="mb-6 flex items-center gap-4">
-      <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-        {label}
-      </h3>
-      <span className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
-    </div>
+    <article className="grid gap-x-10 gap-y-3 border-t-2 border-line py-8 lg:grid-cols-[200px_minmax(0,4fr)_minmax(0,6fr)] lg:py-10">
+      <p className="flex items-start gap-2.5 font-bold">
+        {e.current && (
+          <span
+            aria-hidden="true"
+            className="mt-2 h-3 w-3 shrink-0 rounded-full bg-orange"
+          />
+        )}
+        {e.date[locale]}
+      </p>
+
+      <div>
+        <h4 className="display text-2xl sm:text-3xl">{e.title[locale]}</h4>
+        <p className="mt-2 font-bold text-soft">{e.org[locale]}</p>
+        {e.note && <p className="text-[15px] text-soft">{e.note[locale]}</p>}
+      </div>
+
+      <div>
+        <p>{e.description[locale]}</p>
+        {e.bullets && (
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 text-soft marker:text-orange">
+            {e.bullets[locale].map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        )}
+        {e.tags && (
+          <p className="mt-4 text-[15px] text-soft">
+            <span className="font-bold text-ink">Stack: </span>
+            {e.tags.join(", ")}
+          </p>
+        )}
+        {e.link && (
+          <p className="mt-4">
+            <Link href={`/${locale}${e.link.href}`} className="link">
+              {e.link.label[locale]}
+            </Link>
+          </p>
+        )}
+      </div>
+    </article>
   );
 }
 
-function Timeline({
-  entries,
-  locale,
-}: Readonly<{ entries: TimelineEntry[]; locale: Locale }>) {
+/** Certyfikaty jako kolejne stacje; odcinek do tego, którego się uczę, jest przerywany. */
+function CertificateRoute({ locale }: Readonly<{ locale: Locale }>) {
   return (
-    <ol className="relative ml-5 border-l border-zinc-200 dark:border-zinc-800">
-      {entries.map((e) => (
-        <li key={e.id} className="relative pb-10 pl-8 last:pb-0">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2",
-              e.current
-                ? "border-accent-500 bg-accent-500 shadow-[0_0_0_5px_rgba(168,85,247,0.18)]"
-                : "border-zinc-300 bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-950",
-            )}
-          />
-
-          <p className="text-sm font-semibold text-accent-700 dark:text-accent-300">
-            {e.date[locale]}
-          </p>
-          <h4 className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            {e.title[locale]}
-          </h4>
-          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
-            {e.org[locale]}
-          </p>
-          {e.note && (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              {e.note[locale]}
-            </p>
-          )}
-
-          <p className="mt-3 leading-relaxed text-zinc-700 dark:text-zinc-200">
-            {e.description[locale]}
-          </p>
-
-          {e.bullets && (
-            <ul className="mt-3 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-              {e.bullets[locale].map((b) => (
-                <li key={b} className="flex gap-2">
+    <div className="mt-16 bg-sky py-16 text-white lg:mt-24 lg:py-20">
+      <Container>
+        <h3 className="display text-4xl sm:text-5xl">
+          {t.certificates[locale]}
+        </h3>
+        <ol className="mt-12 lg:grid lg:grid-cols-4">
+          {certificates.map((c, i) => {
+            const next = certificates[i + 1];
+            return (
+              <li
+                key={c.id}
+                className="relative pb-10 pl-10 last:pb-0 lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-12"
+              >
+                {next && (
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
+                    className={cn(
+                      "absolute -bottom-3 left-[9px] top-5 border-l-4 border-white lg:bottom-auto lg:left-2.5 lg:right-0 lg:top-2 lg:border-l-0 lg:border-t-4",
+                      next.inProgress && "border-dashed border-white/60",
+                    )}
                   />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {e.tags && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {e.tags.map((tag) => (
+                )}
                 <span
-                  key={tag}
-                  className="rounded-lg bg-zinc-100 px-2 py-0.5 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {e.link && (
-            <Link
-              href={`/${locale}${e.link.href}`}
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
-            >
-              {e.link.label[locale]}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-        </li>
-      ))}
-    </ol>
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute left-0 top-2.5 h-[22px] w-[22px] rounded-full border-4 lg:-top-px",
+                    c.inProgress
+                      ? "border-white bg-sky"
+                      : "border-orange bg-orange",
+                  )}
+                />
+                <p className="display text-4xl xl:text-5xl">{c.code}</p>
+                <p className="mt-2 font-bold text-orange">{c.date[locale]}</p>
+                <p className="mt-2 max-w-md text-[15px] leading-snug text-white/90">
+                  {c.name[locale]}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
+      </Container>
+    </div>
   );
 }

@@ -1,39 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
+import type { Locale } from "@/i18n/locales";
 
-export default function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setMounted(true), []);
-
-  if (!mounted) {
-    // żeby uniknąć hydration mismatch
-    return (
-      <button
-        type="button"
-        className="h-9 w-9 rounded-xl border cursor-pointer border-zinc-200 bg-white"
-        aria-label="Toggle theme"
-      />
-    );
-  }
-
-  const isDark =
-    theme === "dark" || (theme === "system" && resolvedTheme === "dark");
+/** Obie ikony są w HTML-u, a CSS pokazuje właściwą, więc nie ma hydration mismatch. */
+export default function ThemeToggle({ locale }: Readonly<{ locale: Locale }>) {
+  const { resolvedTheme, setTheme } = useTheme();
+  const label = locale === "pl" ? "Dzień / noc" : "Day / night";
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-xl cursor-pointer border border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400"
-      aria-label="Toggle theme"
-      title={isDark ? "Light mode" : "Dark mode"}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl text-white hover:text-orange"
+      aria-label={label}
+      title={label}
     >
-      {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+      <Moon className="h-5 w-5 dark:hidden" />
+      <Sun className="hidden h-5 w-5 dark:block" />
     </button>
   );
 }

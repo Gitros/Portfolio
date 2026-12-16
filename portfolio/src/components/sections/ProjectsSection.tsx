@@ -1,65 +1,117 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Container from "@/components/layout/Container";
+import SectionHead from "@/components/layout/SectionHead";
+import ProjectVisual from "@/components/projects/visuals";
+import { projects, projectVideoUrl, type Project } from "@/data/projects";
+import type { Locale } from "@/i18n/locales";
+import { cn } from "@/lib/cn";
 
-import { useMemo, useState } from "react";
-import { projects } from "@/data/projects";
-import FeaturedProject from "../projects/FeaturedProject";
-import ProjectCard from "../projects/ProjectCard";
-import ProjectModal from "../projects/ProjectModal";
-import Container from "../layout/Container";
-
-export default function ProjectsSection({ locale }: { locale: "pl" | "en" }) {
-  const [open, setOpen] = useState<string | null>(null);
-  const active = useMemo(() => projects.find((p) => p.id === open), [open]);
-
-  const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
+export default function ProjectsSection({
+  locale,
+}: Readonly<{ locale: Locale }>) {
   return (
-    <section id="projects" className="py-20 scroll-mt-[84px]">
+    <section id="projects" className="pt-20 lg:pt-28">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-            {locale === "pl" ? "Projekty" : "Projects"}
-          </h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-            {locale === "pl"
-              ? "Najważniejsze rzeczy, które zbudowałem i jak do tego podszedłem."
-              : "My key projects and how I approached building them."}
-          </p>
-        </div>
+        <SectionHead
+          title={locale === "pl" ? "Projekty" : "Projects"}
+          subtitle={
+            locale === "pl"
+              ? "Każdy ma schemat, którym można się pobawić, i opis decyzji, które za nim stoją."
+              : "Each one has a diagram you can play with and a write-up of the decisions behind it."
+          }
+        />
 
-        {featured && (
-          <div className="mt-10">
-            <FeaturedProject
-              project={featured}
+        <div className="mt-12 space-y-16 lg:mt-16 lg:space-y-24">
+          {projects.map((p, i) => (
+            <ProjectRow
+              key={p.id}
+              project={p}
               locale={locale}
-              onOpen={() => setOpen(featured.id)}
+              flip={i % 2 === 1}
             />
-          </div>
-        )}
-
-        {/* REST: trzy kafelki w rzędzie na dużych ekranach */}
-        <div className="mt-10">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((p) => (
-              <ProjectCard
-                key={p.id}
-                project={p}
-                locale={locale}
-                onOpen={() => setOpen(p.id)}
-              />
-            ))}
-          </div>
+          ))}
         </div>
       </Container>
-
-      {active && (
-        <ProjectModal
-          project={active}
-          locale={locale}
-          onClose={() => setOpen(null)}
-        />
-      )}
     </section>
+  );
+}
+
+function ProjectRow({
+  project,
+  locale,
+  flip,
+}: Readonly<{ project: Project; locale: Locale; flip: boolean }>) {
+  const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
+  const videoUrl = projectVideoUrl(project);
+
+  return (
+    <article
+      className={cn(
+        "grid gap-x-14 gap-y-7 lg:items-center",
+        flip
+          ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+          : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
+      )}
+    >
+      <div
+        className={cn(
+          "overflow-hidden rounded-[28px] lg:h-[460px]",
+          flip && "lg:order-2",
+        )}
+      >
+        <ProjectVisual id={project.id} locale={locale} />
+      </div>
+
+      <div>
+        <h3 className="display text-4xl sm:text-5xl">
+          <Link
+            href={`/${locale}/projects/${project.id}`}
+            className="hover:text-link"
+          >
+            {project.title}
+          </Link>
+        </h3>
+        <p className="mt-4 text-lg font-bold leading-snug">
+          {project.short[locale]}
+        </p>
+        <p className="mt-3 text-soft">{project.description[locale]}</p>
+        <p className="mt-4 text-[15px] text-soft">
+          <span className="font-bold text-ink">Stack: </span>
+          {project.stack.slice(0, 8).join(", ")}
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link
+            href={`/${locale}/projects/${project.id}`}
+            className="btn bg-link text-paper hover:bg-ink"
+          >
+            {t("Jak to zbudowałem", "How I built it")}
+            <ArrowRight className="h-5 w-5" />
+            <span className="sr-only">: {project.title}</span>
+          </Link>
+          {project.links.github && (
+            <a
+              href={project.links.github}
+              target="_blank"
+              rel="noreferrer"
+              className="link py-2"
+            >
+              GitHub
+            </a>
+          )}
+          {videoUrl && (
+            <a
+              href={videoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="link py-2"
+            >
+              {t("Wideo", "Video")}
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

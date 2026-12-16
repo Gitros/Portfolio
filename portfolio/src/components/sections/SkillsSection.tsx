@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Container from "@/components/layout/Container";
+import SectionHead from "@/components/layout/SectionHead";
 import type { Locale } from "@/i18n/locales";
 import { X } from "lucide-react";
 import {
@@ -60,36 +61,31 @@ export default function SkillsSection({
   );
 
   return (
-    <section id="skills" className="scroll-mt-[84px] py-20">
+    <section id="skills" className="pt-24 lg:pt-36">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-            {t.title[locale]}
-          </h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-            {t.subtitle[locale]}
-          </p>
-        </div>
+        <SectionHead title={t.title[locale]} subtitle={t.subtitle[locale]} />
 
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-          {/* grupy: jeden wiersz na grupę */}
-          <div
-            className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-            onMouseLeave={() => setHoverId(null)}
-          >
+        <p className="mt-6 flex items-center gap-2.5 font-bold">
+          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-orange" />
+          {t.daily[locale]}
+        </p>
+
+        <div className="mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+          <div onMouseLeave={() => setHoverId(null)}>
             {skillGroups.map((group) => (
               <div
                 key={group.id}
-                className="grid gap-3 border-b border-zinc-200 px-6 py-5 last:border-b-0 sm:grid-cols-[150px_1fr] sm:items-baseline sm:gap-6 dark:border-zinc-800"
+                className="grid gap-x-8 gap-y-2 border-t-2 border-line py-6 sm:grid-cols-[160px_minmax(0,1fr)]"
               >
-                <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
+                <h3 className="pt-2 font-bold text-soft">
                   {group.label[locale]}
                 </h3>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-6 gap-y-1">
                   {group.items.map((skill) => (
-                    <SkillChip
+                    <SkillButton
                       key={skill.id}
                       name={skillName(skill, locale)}
+                      daily={skill.daily}
                       isActive={activeId === skill.id}
                       isPinned={pinnedId === skill.id}
                       isDimmed={activeId !== null && activeId !== skill.id}
@@ -108,33 +104,30 @@ export default function SkillsSection({
             ))}
           </div>
 
-          {/* szczegóły: obok na desktopie, pod spodem na telefonie */}
+          {/* szczegóły: obok na desktopie, na telefonie po wyborze przyklejone do dołu ekranu */}
           <aside
             aria-live="polite"
-            className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
+            className={cn(
+              "rounded-[28px] bg-panel p-7 lg:sticky lg:bottom-auto lg:top-28 lg:min-h-[280px]",
+              active ? "sticky bottom-4" : undefined,
+            )}
           >
-            <div className="min-h-[150px]">
-              {active ? (
-                <SkillDetails
-                  skill={active}
-                  locale={locale}
-                  onUnpin={
-                    pinnedId === active.id && !hoverId
-                      ? () => setPinnedId(null)
-                      : undefined
-                  }
-                />
-              ) : (
-                <>
-                  <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                    {t.pickTitle[locale]}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {t.hint[locale]}
-                  </p>
-                </>
-              )}
-            </div>
+            {active ? (
+              <SkillDetails
+                skill={active}
+                locale={locale}
+                onUnpin={
+                  pinnedId === active.id && !hoverId
+                    ? () => setPinnedId(null)
+                    : undefined
+                }
+              />
+            ) : (
+              <>
+                <p className="display text-3xl">{t.pickTitle[locale]}</p>
+                <p className="mt-3 text-soft">{t.hint[locale]}</p>
+              </>
+            )}
           </aside>
         </div>
       </Container>
@@ -142,8 +135,9 @@ export default function SkillsSection({
   );
 }
 
-function SkillChip({
+function SkillButton({
   name,
+  daily,
   isActive,
   isPinned,
   isDimmed,
@@ -151,6 +145,7 @@ function SkillChip({
   onPin,
 }: Readonly<{
   name: string;
+  daily?: boolean;
   isActive: boolean;
   isPinned: boolean;
   isDimmed: boolean;
@@ -164,14 +159,17 @@ function SkillChip({
       onClick={onPin}
       aria-pressed={isPinned}
       className={cn(
-        "rounded-lg border px-3 py-1.5 text-sm font-semibold transition",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400/60",
-        isActive
-          ? "border-accent-500 bg-accent-50 text-accent-800 ring-1 ring-accent-500 dark:border-accent-400 dark:bg-accent-500/10 dark:text-accent-200 dark:ring-accent-400"
-          : "border-zinc-200 bg-zinc-50 text-zinc-800 hover:border-accent-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100",
-        isDimmed && "opacity-45",
+        "flex min-h-11 cursor-pointer items-center gap-2 text-left text-xl font-bold decoration-orange decoration-[3px] underline-offset-[6px] transition-opacity sm:text-2xl",
+        isActive && "text-link underline",
+        isDimmed && "opacity-50",
       )}
     >
+      {daily && (
+        <span
+          aria-hidden="true"
+          className="h-2.5 w-2.5 shrink-0 rounded-full bg-orange"
+        />
+      )}
       {name}
     </button>
   );
@@ -185,61 +183,42 @@ function SkillDetails({
   const used = projectsForSkill(skill);
 
   return (
-    <div className="space-y-4 text-sm">
+    <div>
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-            {skillName(skill, locale)}
-          </p>
-          {skill.daily && (
-            <p className="mt-1 font-semibold text-accent-700 dark:text-accent-300">
-              {t.daily[locale]}
-            </p>
-          )}
-        </div>
+        <p className="display text-3xl">{skillName(skill, locale)}</p>
         {onUnpin && (
           <button
             type="button"
             onClick={onUnpin}
             aria-label={t.unpin[locale]}
             title={t.unpin[locale]}
-            className="-mr-2 -mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="-mr-3 -mt-2 grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-paper"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         )}
       </div>
-
-      {skill.note && (
-        <p className="leading-relaxed text-zinc-700 dark:text-zinc-300">
-          {skill.note[locale]}
-        </p>
-      )}
+      {skill.daily && <p className="mt-2 font-bold">{t.daily[locale]}</p>}
+      {skill.note && <p className="mt-2 text-soft">{skill.note[locale]}</p>}
 
       {(used.length > 0 || !skill.note) && (
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
-          {t.inProjects[locale]}
-        </p>
-        {used.length > 0 ? (
-          <ul className="mt-2 space-y-1">
+        <div className="mt-4">
+          <p className="text-[15px] text-soft">
+            {used.length > 0 ? t.inProjects[locale] : t.noProjects[locale]}
+          </p>
+          <ul className="flex flex-wrap gap-x-5 lg:block">
             {used.map((p) => (
               <li key={p.id}>
                 <Link
                   href={`/${locale}/projects/${p.id}`}
-                  className="font-semibold text-zinc-900 underline decoration-accent-400/60 underline-offset-4 hover:text-accent-700 hover:decoration-accent-600 dark:text-zinc-100 dark:hover:text-accent-300"
+                  className="link inline-block py-1"
                 >
-                  {p.title} →
+                  {p.title}
                 </Link>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="mt-2 text-zinc-500 dark:text-zinc-400">
-            {t.noProjects[locale]}
-          </p>
-        )}
-      </div>
+        </div>
       )}
     </div>
   );

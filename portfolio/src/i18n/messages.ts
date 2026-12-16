@@ -2,6 +2,7 @@ import type { Locale } from "./locales";
 
 export type Messages = {
   nav: {
+    start: string;
     projects: string;
     experience: string;
     skills: string;
@@ -9,9 +10,7 @@ export type Messages = {
     contact: string;
   };
   hero: {
-    badge: string;
-    title1: string;
-    title2: string;
+    title: string;
     subtitle: string;
     ctaProjects: string;
     ctaCv: string;
@@ -20,6 +19,7 @@ export type Messages = {
 
 const pl: Messages = {
   nav: {
+    start: "Start",
     projects: "Projekty",
     experience: "Doświadczenie",
     skills: "Umiejętności",
@@ -27,11 +27,9 @@ const pl: Messages = {
     contact: "Kontakt",
   },
   hero: {
-    badge: "Cześć, jestem Jakub",
-    title1: "Full-stack",
-    title2: "Developer",
+    title: "Cześć, jestem Jakub. Tworzę aplikacje w .NET i jadę w stronę chmury.",
     subtitle:
-      "Z naciskiem na .NET. Tworzę aplikacje webowe w software housie Ideo. Mam certyfikat Azure AZ-104 i rozwijam się w stronę Cloud/DevOps.",
+      "Full-stack Developer z naciskiem na backend. Pracuję w software housie Ideo, mam certyfikat Azure AZ-104 i rozwijam się w kierunku Cloud/DevOps.",
     ctaProjects: "Zobacz projekty",
     ctaCv: "Pobierz CV",
   },
@@ -39,6 +37,7 @@ const pl: Messages = {
 
 const en: Messages = {
   nav: {
+    start: "Start",
     projects: "Projects",
     experience: "Experience",
     skills: "Skills",
@@ -46,11 +45,9 @@ const en: Messages = {
     contact: "Contact",
   },
   hero: {
-    badge: "Hi, I'm Jakub",
-    title1: "Full-stack",
-    title2: "Developer",
+    title: "Hi, I'm Jakub. I build .NET apps and I'm heading for the cloud.",
     subtitle:
-      "With a focus on .NET. I build web applications at the Ideo software house. Azure AZ-104 certified and growing towards Cloud/DevOps.",
+      "Full-stack Developer with a focus on the backend. I work at the Ideo software house, I'm Azure AZ-104 certified and growing towards Cloud/DevOps.",
     ctaProjects: "See projects",
     ctaCv: "Download CV",
   },

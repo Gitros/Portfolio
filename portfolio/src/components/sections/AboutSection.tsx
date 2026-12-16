@@ -1,68 +1,40 @@
-import Container from "@/components/layout/Container";
 import Image from "next/image";
-import { aboutContent } from "@/data/about";
+import { aboutContent as c } from "@/data/about";
 import type { Locale } from "@/i18n/locales";
 
 export default function AboutSection({ locale }: Readonly<{ locale: Locale }>) {
-  const c = aboutContent;
-
   return (
-    <section id="about" className="scroll-mt-[84px] py-20">
-      <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-            {c.title[locale]}
-          </h2>
-          <p className="mt-3 text-zinc-600 dark:text-zinc-300">
-            {c.subtitle[locale]}
-          </p>
+    <section
+      id="about"
+      className="@container mt-24 grid bg-panel lg:mt-36 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+    >
+      {/* lewy margines równa tekst do Containera, a zdjęcie dochodzi do krawędzi ekranu */}
+      <div className="px-5 py-16 sm:px-8 lg:py-28 lg:pl-[max(2rem,calc((100cqw-1320px)/2+2rem))] lg:pr-16">
+        <h2 className="display text-5xl sm:text-6xl lg:text-7xl">
+          {c.title[locale]}
+        </h2>
+        <div className="mt-8 max-w-xl space-y-5 text-lg">
+          {c.paragraphs[locale].map((p) => (
+            <p key={p}>{p}</p>
+          ))}
         </div>
+        <p className="mt-8 max-w-xl text-soft">
+          <span className="font-bold text-ink">
+            {c.interestsTitle[locale]}:{" "}
+          </span>
+          {c.interests.map((i) => i.text[locale]).join(", ")}
+        </p>
+      </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:items-stretch">
-          {/* tekst + zainteresowania */}
-          <div className="flex flex-col rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-            <div>
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                {c.cardTitle[locale]}
-              </h3>
-            </div>
-
-            <div className="mt-5 space-y-4 leading-relaxed text-zinc-600 dark:text-zinc-300">
-              {c.paragraphs[locale].map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-
-            <div className="mt-auto pt-8">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-500 dark:text-zinc-400">
-                {c.interestsTitle[locale]}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {c.interests.map((tag) => (
-                  <span
-                    key={tag.text[locale]}
-                    className="rounded-lg border border-zinc-200 px-3 py-1.5 text-sm font-semibold text-zinc-700 dark:border-zinc-700 dark:text-zinc-200"
-                  >
-                    {tag.text[locale]}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* zdjęcie */}
-          <div className="overflow-hidden rounded-3xl border border-zinc-200 shadow-sm dark:border-zinc-800">
-            <Image
-              src={c.image.src}
-              alt={c.image.alt[locale]}
-              width={1400}
-              height={900}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="h-[320px] w-full object-cover sm:h-[420px] lg:h-full"
-            />
-          </div>
-        </div>
-      </Container>
+      <div className="relative min-h-[340px] sm:min-h-[460px]">
+        <Image
+          src={c.image.src}
+          alt={c.image.alt[locale]}
+          fill
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className="object-cover object-[58%_50%]"
+        />
+      </div>
     </section>
   );
 }

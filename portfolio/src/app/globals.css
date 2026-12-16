@@ -2,96 +2,224 @@
 
 @import "tailwindcss";
 
-/* Kolor akcentu strony (fiolet pod zdjęcie z hero). Używaj klas accent-*, np. bg-accent-600. */
-@theme {
-  --color-accent-50: #faf5ff;
-  --color-accent-100: #f3e8ff;
-  --color-accent-200: #e9d5ff;
-  --color-accent-300: #d8b4fe;
-  --color-accent-400: #c084fc;
-  --color-accent-500: #a855f7;
-  --color-accent-600: #9333ea;
-  --color-accent-700: #7e22ce;
-  --color-accent-800: #6b21a8;
-  --color-accent-900: #581c87;
-  --color-accent-950: #3b0764;
-}
-
+/*
+  Kolory wzięte ze zdjęcia z londyńskiej kolejki: fiolet wagonika i pomarańcz masztów.
+  Jasny motyw = kolejka w dzień, ciemny = ta sama trasa nocą.
+  Klasy: bg-paper, text-ink, text-soft, border-line, bg-panel, bg-sky, text-link, bg-orange.
+*/
 :root {
   color-scheme: light;
+  --paper: #ffffff;
+  --ink: #1c1030;
+  --soft: #5b4f70;
+  --line: #dcd3ea;
+  --panel: #f3edfb;
+  --link: #5b21b6;
+  --orange: #ff9233;
+
+  --sky: #5b21b6;
+  --cloud: #6f37c9;
+  --far: #4c1a9c;
+  --mid: #3d1382;
+  --near: #2d0d63;
+  --river: #230a4e;
+  --dome: #d9c6fb;
+  --window: transparent;
 }
 
 .dark {
   color-scheme: dark;
+  --paper: #130a22;
+  --ink: #f5f0fd;
+  --soft: #b9abd0;
+  --line: #37274f;
+  --panel: #1f1334;
+  --link: #c6a6ff;
+  --orange: #ff9f47;
+
+  --sky: #241048;
+  --cloud: #2f185c;
+  --far: #2d1657;
+  --mid: #1d0c3c;
+  --near: #150830;
+  --river: #0e0521;
+  --dome: #7a5bb3;
+  --window: #ffc27d;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-link: var(--link);
+  --color-orange: var(--orange);
+  --color-sky: var(--sky);
+  --color-river: var(--river);
+  /* stały ciemny atrament: tekst na pomarańczowym i białym niezależnie od motywu */
+  --color-coal: #1c1030;
+
+  --font-sans: var(--font-cabin), "Gill Sans", "Trebuchet MS", sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, Consolas, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
-/* min-height zamiast height: przy height: 100% body kończy się po jednym
-   ekranie i sticky navbar odjeżdża razem z nim */
+/* min-height zamiast height: przy height: 100% body kończy się po jednym ekranie */
 html,
 body {
   min-height: 100%;
 }
 
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--orange);
+  color: #1c1030;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
 @layer components {
-  .page-bg {
-    @apply bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+  .display {
+    font-weight: 700;
+    font-stretch: 84%;
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
   }
 
-  .card {
-    @apply rounded-3xl border border-zinc-200 bg-white shadow-sm
-    dark:border-zinc-800 dark:bg-zinc-900;
+  .btn,
+  .btn-orange,
+  .btn-sky {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 text-base font-bold sm:px-5 transition-colors;
   }
 
-  .muted {
-    @apply text-zinc-600 dark:text-zinc-300;
+  .btn-orange {
+    @apply bg-orange text-coal hover:bg-white;
   }
 
-  .btn-primary {
-    @apply rounded-2xl bg-accent-600 px-5 py-3 text-sm font-semibold text-white
-    hover:bg-accent-700;
+  /* przycisk na fioletowym niebie */
+  .btn-sky {
+    @apply border-2 border-white/40 text-white hover:border-white hover:bg-white hover:text-coal;
   }
 
-  .btn-ghost {
-    @apply rounded-2xl border border-zinc-200 bg-white px-5 py-3 text-sm font-semibold text-zinc-800
-    hover:border-accent-200 hover:text-accent-700
-    dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-accent-400;
+  .link {
+    @apply font-bold text-link underline decoration-orange decoration-2 underline-offset-4 hover:decoration-4;
   }
 }
 
-@keyframes floatGradient {
-  0% {
-    transform: translateX(-50%) translateY(0) scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translateX(-50%) translateY(18px) scale(1.03);
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(-50%) translateY(0) scale(1);
-    opacity: 0.9;
-  }
+/* ---------- kolejka w hero ---------- */
+
+.gondola {
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
 }
 
-.gradient-float {
-  animation: floatGradient 12s ease-in-out infinite;
-}
-
-@keyframes modalIn {
+@keyframes sway {
   from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: rotate(-1.1deg);
   }
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(1.1deg);
   }
 }
 
-.animate-modal-in {
-  animation: modalIn 0.18s ease-out;
+.clouds {
+  animation: drift 50s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(50px);
+  }
+}
+
+/* lina przechodzi dokładnie przez zaczep wagonika, więc trzyma się go przy każdej szerokości */
+.rope {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 360vw;
+  height: 3px;
+  margin-left: -180vw;
+  background: #f5f0fd;
+  transform: rotate(-4deg);
+}
+
+.rope::after {
+  content: "";
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.zigzag {
+  --s: 10px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg)
+      50% 100% / calc(2 * var(--s)) var(--s) repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat;
+}
+
+/* ---------- wyścig o ostatnią sztukę (Supplement Store) ---------- */
+
+.racer {
+  animation: race 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes race {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 14px);
+  }
+}
+
+.verdict {
+  animation: verdict 0.25s 0.85s ease-out both;
+}
+
+@keyframes verdict {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .gondola,
+  .clouds {
+    animation: none;
+  }
 }

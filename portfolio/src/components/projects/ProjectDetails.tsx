@@ -1,303 +1,238 @@
-import type { Project } from "@/data/projects";
-import {
-  ExternalLink,
-  GithubIcon,
-} from "lucide-react";
+import type { ReactNode } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import MiroEmbed from "./MiroEmbed";
-import ProjectHighlights from "./ProjectHighlights";
-import ProjectLearnings from "./ProjectLearnings";
+import { ArrowLeft } from "lucide-react";
+import Container from "@/components/layout/Container";
+import { projectVideoUrl, type Project } from "@/data/projects";
+import type { Locale } from "@/i18n/locales";
 import ProjectVideo from "../helpers/ProjectVideo";
+import MiroEmbed from "./MiroEmbed";
+import ProjectVisual from "./visuals";
+
+function youtubeId(url: string | null): string | null {
+  if (!url) return null;
+  const u = new URL(url);
+  return u.hostname === "youtu.be"
+    ? u.pathname.slice(1)
+    : u.searchParams.get("v");
+}
 
 export default function ProjectDetails({
   project,
+  next,
   locale,
-}: Readonly<{
-  project: Project;
-  locale: "pl" | "en";
-}>) {
+}: Readonly<{ project: Project; next: Project; locale: Locale }>) {
   const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
 
-  const youtubeRaw = project.links?.video?.trim();
-  const youtubeIdOnly = (() => {
-    if (!youtubeRaw) return null;
-    try {
-      const u = new URL(youtubeRaw);
-      if (u.hostname.includes("youtube.com")) return u.searchParams.get("v");
-      if (u.hostname === "youtu.be") return u.pathname.slice(1);
-      return null;
-    } catch {
-      // not a URL → treat as an ID
-      return youtubeRaw;
-    }
-  })();
+  const videoUrl = projectVideoUrl(project);
+  const videoId = youtubeId(videoUrl);
+  const { about, highlights, process, learnings, resources } = project;
 
-  const hasVideo = Boolean(youtubeRaw);
-  const videoHref =
-    youtubeRaw && youtubeRaw !== ""
-      ? youtubeRaw.startsWith("http")
-        ? youtubeRaw
-        : `https://www.youtube.com/watch?v=${youtubeRaw}`
-      : null;
+  const links = [
+    { label: "GitHub", href: project.links.github },
+    { label: "Demo", href: project.links.demo },
+    { label: t("Wideo", "Video"), href: videoUrl },
+    { label: t("Tablica Miro", "Miro board"), href: resources?.miro },
+  ].filter((l) => l.href);
 
   return (
-    <div className="space-y-10 mt-5">
-      {/* header */}
-      <header className="space-y-3">
-        <h1 className="text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
-          {project.title}
-        </h1>
-        <p className="text-zinc-600 dark:text-zinc-300">
-          {project.short[locale]}
-        </p>
-
-        <div className="flex flex-wrap gap-2">
-          {project.stack.map((s) => (
-            <span
-              key={s}
-              className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700
-                         dark:bg-zinc-800 dark:text-zinc-200"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap gap-3 pt-2">
-          {project.links.github && (
-            <a
-              className={[
-                "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                "border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
-                "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-                "dark:border-white/10 dark:bg-black/20 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
-              ].join(" ")}
-              href={project.links.github}
-              target="_blank"
-            >
-              <GithubIcon className="h-4 w-4" />
-              GitHub
-            </a>
-          )}
-          {project.resources?.miro && (
-            <a
-              className={[
-                "inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold transition",
-                "border-zinc-200 bg-white text-zinc-800 hover:border-accent-200 hover:text-accent-700 hover:shadow-sm hover:scale-[1.03]",
-                "focus:outline-none focus:ring-2 focus:ring-accent-200/60",
-                "dark:border-white/10 dark:bg-black/20 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-accent-300/40",
-              ].join(" ")}
-              href={project.resources.miro}
-              target="_blank"
-            >
-              {t("Miro board", "Miro board")}{" "}
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          )}
-        </div>
+    <article>
+      <header className="bg-sky pb-40 pt-8 text-white sm:pb-56 lg:pt-12">
+        <Container>
+          <Link
+            href={`/${locale}#projects`}
+            className="inline-flex min-h-11 items-center gap-2 font-bold hover:text-orange"
+          >
+            <ArrowLeft className="h-5 w-5" />
+            {t("Wszystkie projekty", "All projects")}
+          </Link>
+          <h1 className="display mt-6 text-[clamp(2.75rem,8vw,6.5rem)]">
+            {project.title}
+          </h1>
+          <p className="mt-5 max-w-3xl text-xl text-white/90">
+            {project.short[locale]}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {links.map((l) => (
+              <a
+                key={l.label}
+                href={l.href ?? undefined}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-sky"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </Container>
       </header>
 
-      {/* miniatura: tylko gdy nie ma wideo, żeby nie dublować */}
-      {project.image && !hasVideo && (
-        <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-zinc-200 shadow-sm dark:border-zinc-800">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(min-width: 1440px) 1376px, 100vw"
-            className="object-cover object-top"
-            priority
-          />
+      <Container className="-mt-28 sm:-mt-40">
+        <div className="overflow-hidden rounded-[28px] shadow-[0_0_0_8px_var(--paper)] lg:h-[500px]">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              width={1600}
+              height={1000}
+              className="h-full w-full object-cover object-top"
+              priority
+            />
+          ) : (
+            <ProjectVisual id={project.id} locale={locale} />
+          )}
         </div>
-      )}
 
-      {/* O projekcie */}
-      {project.about && (
-        <section className="rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-6 flex items-center gap-3">
-            <h2 className="text-2xl font-bold">{t("O projekcie", "About")}</h2>
-          </div>
-
-          <div
-            className={
-              hasVideo
-                ? "grid gap-8 lg:grid-cols-2 lg:items-stretch"
-                : "grid gap-8"
-            }
-          >
-            {/* LEWA STRONA – opis */}
-            <div>
-              <p className="text-zinc-700 dark:text-zinc-200">
-                {project.about.intro[locale]}
-              </p>
-
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                <div>
-                  <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {t("Główne funkcje", "Key features")}
-                  </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-200">
-                    {project.about.features[locale].map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-zinc-900 dark:text-zinc-100">
-                    {t("Architektura", "Architecture")}
-                  </h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-zinc-700 dark:text-zinc-200">
-                    {project.about.architecture[locale].map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+        {about && (
+          <Part title={t("O projekcie", "About")}>
+            <p className="max-w-3xl text-xl">{about.intro[locale]}</p>
+            <p className="mt-5 max-w-3xl text-soft">
+              <span className="font-bold text-ink">Stack: </span>
+              {project.stack.join(", ")}
+            </p>
+            <div className="mt-10 grid gap-10 md:grid-cols-2">
+              <List
+                title={t("Główne funkcje", "Key features")}
+                items={about.features[locale]}
+              />
+              <List
+                title={t("Architektura", "Architecture")}
+                items={about.architecture[locale]}
+              />
             </div>
+          </Part>
+        )}
 
-            {/* PRAWA STRONA – video */}
-            {hasVideo && (
-              <div className="lg:self-stretch">
-                <div className="hidden lg:block h-full">
-                  {youtubeIdOnly ? (
-                    <ProjectVideo youtubeId={youtubeIdOnly} fill />
-                  ) : null}
-                </div>
+        {videoId && (
+          <Part title={t("Wideo", "Video")}>
+            <ProjectVideo
+              youtubeId={videoId}
+              title={`${project.title}: ${t("wideo", "video")}`}
+            />
+          </Part>
+        )}
 
-                <div className="lg:hidden">
-                  <div className="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
-                    <p className="text-zinc-700 dark:text-zinc-200">
-                      {t(
-                        "Wideo nie jest osadzone na mniejszych ekranach. Otwórz na YouTube.",
-                        "Video is not embedded on smaller screens. Open on YouTube.",
-                      )}
-                    </p>
-                    {videoHref && (
-                      <div className="mt-3">
-                        <a
-                          href={videoHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
-                        >
-                          {t("Otwórz w YouTube", "Open on YouTube")} →
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
+        {highlights && (
+          <Part title={highlights[locale].title}>
+            <ul className="grid gap-x-10 md:grid-cols-2">
+              {highlights[locale].items.map((x) => (
+                <li
+                  key={x}
+                  className="border-t-2 border-line py-5 text-lg font-bold leading-snug"
+                >
+                  {x}
+                </li>
+              ))}
+            </ul>
+          </Part>
+        )}
 
-      {project.highlights && (
-        <ProjectHighlights
-          title={project.highlights[locale].title}
-          items={project.highlights[locale].items}
-        />
-      )}
-
-      {/* Proces powstawania */}
-      {project.process?.length ? (
-        <section className="rounded-3xl border border-accent-100 bg-accent-50/50 p-8 dark:border-accent-400/20 dark:bg-accent-500/5">
-          <div className="mb-6 flex items-center gap-3">
-            <h2 className="text-2xl font-bold">
-              {t("Proces powstawania", "How I built it")}
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {project.process.map((step, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+        {process && process.length > 0 && (
+          <Part title={t("Jak to powstawało", "How I built it")}>
+            <ol className="relative ml-2 border-l-4 border-link">
+              {process.map((step) => (
+                <li
+                  key={step.title.pl}
+                  className="relative pb-10 pl-8 last:pb-0 sm:pl-10"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-3 top-1.5 h-5 w-5 rounded-full border-4 border-paper bg-orange"
+                  />
+                  <h3 className="text-xl font-bold leading-snug">
                     {step.title[locale]}
                   </h3>
                   {step.date && (
-                    <span className="text-sm text-zinc-500 dark:text-zinc-400">
-                      {step.date}
-                    </span>
+                    <p className="text-[15px] text-soft">{step.date}</p>
                   )}
-                </div>
-
-                <p className="mt-2 text-zinc-700 dark:text-zinc-200">
-                  {step.text[locale]}
-                </p>
-
-                {!!step.tags?.length && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {step.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                  <p className="mt-2 max-w-2xl">{step.text[locale]}</p>
+                  {step.link && (
+                    <p className="mt-2">
+                      <a
+                        href={step.link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link"
                       >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                        {step.link.label}
+                      </a>
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Part>
+        )}
 
-                {step.link && (
-                  <div className="mt-4">
-                    <a
-                      href={step.link.href}
-                      target="_blank"
-                      className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
-                    >
-                      {step.link.label} →
-                    </a>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {project.resources?.miroEmbed && (
-        <>
+        {/* na telefonie wystarczy przycisk „Tablica Miro” w nagłówku */}
+        {resources?.miroEmbed && (
           <div className="hidden lg:block">
-            <MiroEmbed
-              embedUrl={project.resources.miroEmbed}
-              title="Miro – plan / diagramy"
-            />
+            <Part title={t("Plan i diagramy", "Plan and diagrams")}>
+              <MiroEmbed
+                embedUrl={resources.miroEmbed}
+                title={`${project.title}: Miro`}
+              />
+            </Part>
           </div>
+        )}
 
-          <div className="lg:hidden">
-            <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
-                  Miro – plan / diagramy
-                </h3>
-                <a
-                  href={project.resources?.miro ?? project.resources?.miroEmbed}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sm font-semibold text-accent-700 hover:underline dark:text-accent-300"
-                >
-                  {t("Otwórz w Miro", "Open in Miro")} →
-                </a>
-              </div>
-              <p className="text-zinc-700 dark:text-zinc-200">
-                {t(
-                  "Interaktywny board nie jest osadzony na małych ekranach. Kliknij, aby otworzyć w nowej karcie.",
-                  "Interactive board is not embedded on small screens. Click to open in a new tab.",
-                )}
-              </p>
-            </section>
-          </div>
-        </>
-      )}
+        {learnings && learnings.length > 0 && (
+          <Part title={t("Czego się nauczyłem", "What I learned")}>
+            <div className="grid gap-10 md:grid-cols-2">
+              {learnings.map((g) => (
+                <List
+                  key={g.title.pl}
+                  title={g.title[locale]}
+                  items={g.items[locale]}
+                />
+              ))}
+            </div>
+          </Part>
+        )}
+      </Container>
 
-      {project.learnings?.length ? (
-        <ProjectLearnings locale={locale} learnings={project.learnings} />
-      ) : null}
+      <Link
+        href={`/${locale}/projects/${next.id}`}
+        className="group mt-20 block bg-panel py-14 lg:mt-28 lg:py-20"
+      >
+        <Container>
+          <span className="text-lg text-soft">
+            {t("Następny projekt", "Next project")}
+          </span>
+          <span className="display mt-2 block text-5xl decoration-orange decoration-4 underline-offset-8 group-hover:underline sm:text-6xl">
+            {next.title}
+          </span>
+        </Container>
+      </Link>
+    </article>
+  );
+}
+
+function Part({
+  title,
+  children,
+}: Readonly<{ title: string; children: ReactNode }>) {
+  return (
+    <section className="mt-16 grid gap-x-12 gap-y-6 lg:mt-24 lg:grid-cols-[260px_minmax(0,1fr)]">
+      <h2 className="display text-4xl">{title}</h2>
+      <div className="min-w-0">{children}</div>
+    </section>
+  );
+}
+
+function List({
+  title,
+  items,
+}: Readonly<{ title: string; items: string[] }>) {
+  return (
+    <div>
+      <h3 className="text-xl font-bold">{title}</h3>
+      <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-orange">
+        {items.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
     </div>
   );
 }

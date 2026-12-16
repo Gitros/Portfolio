@@ -4,9 +4,7 @@ import { localeAlternates, ogImage, siteName } from "@/lib/site";
 import { projects } from "@/data/projects";
 import type { Locale } from "@/i18n/locales";
 import { isLocale } from "@/i18n/locales";
-import Container from "@/components/layout/Container";
 import ProjectDetails from "@/components/projects/ProjectDetails";
-import BackButton from "@/components/buttons/BackButton";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ id: p.id }));
@@ -55,18 +53,16 @@ export default async function ProjectPage({
   const { locale: rawLocale, id } = await params;
   const locale: Locale = isLocale(rawLocale) ? (rawLocale as Locale) : "pl";
 
-  const project = projects.find((p) => p.id === id);
-  if (!project) notFound();
+  const index = projects.findIndex((p) => p.id === id);
+  if (index === -1) notFound();
 
   return (
-    <main className="py-16">
-      <Container>
-        <BackButton
-          label={locale === "pl" ? "Wróć do projektów" : "Back to projects"}
-        />
-
-        <ProjectDetails project={project} locale={locale} />
-      </Container>
+    <main>
+      <ProjectDetails
+        project={projects[index]}
+        next={projects[(index + 1) % projects.length]}
+        locale={locale}
+      />
     </main>
   );
 }

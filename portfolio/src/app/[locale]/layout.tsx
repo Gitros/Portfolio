@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Cabin, Red_Hat_Mono } from "next/font/google";
 import "../globals.css";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -13,6 +14,18 @@ import {
   siteUrl,
 } from "@/lib/site";
 import { ReactNode } from "react";
+
+// Cabin: krój z rodziny Johnstona, czyli liter londyńskiego transportu
+const cabin = Cabin({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-cabin",
+});
+
+const redHatMono = Red_Hat_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-red-hat-mono",
+});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -61,13 +74,16 @@ export default async function LocaleLayout({
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "pl";
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className="page-bg">
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={`${cabin.variable} ${redHatMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans">
         <ThemeProvider>
           <Navbar locale={locale} />
-          <div className="pt-[calc(4rem+env(safe-area-inset-top))] md:pt-0">
-            {children}
-          </div>
+          {children}
           <Footer locale={locale} />
         </ThemeProvider>
       </body>

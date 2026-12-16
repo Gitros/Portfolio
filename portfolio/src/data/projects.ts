@@ -689,3 +689,12 @@ export const projects: Project[] = [
     // image: "/images/projects/dbmetatool.png",
   },
 ];
+
+/** Link do YouTube, gdy projekt ma wideo (w danych trzymamy ID albo pełny adres). */
+export function projectVideoUrl(project: Project): string | null {
+  const video = project.links.video?.trim();
+  if (!video) return null;
+  return video.startsWith("http")
+    ? video
+    : `https://www.youtube.com/watch?v=${video}`;
+}
