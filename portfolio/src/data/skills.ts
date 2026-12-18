@@ -24,6 +24,12 @@ export type SkillGroup = {
   items: Skill[];
 };
 
+/** znane z pracy, ale bez oznaczenia „na co dzień” */
+const fromWork: Text = {
+  pl: "Znam z pracy w Ideo.",
+  en: "I know it from my work at Ideo.",
+};
+
 export const skillGroups: SkillGroup[] = [
   {
     id: "backend",
@@ -63,12 +69,10 @@ export const skillGroups: SkillGroup[] = [
     id: "devops",
     label: { pl: "DevOps i chmura", en: "DevOps & cloud" },
     items: [
-      { id: "docker", name: "Docker", daily: true },
-      { id: "k8s", name: "Kubernetes", daily: true },
-      { id: "gitlab", name: "GitLab CI", daily: true },
-      { id: "git", name: "Git", daily: true },
-      { id: "grafana", name: "Grafana", daily: true },
-      { id: "postman", name: "Postman", daily: true },
+      { id: "docker", name: "Docker", note: fromWork },
+      { id: "k8s", name: "Kubernetes", note: fromWork },
+      { id: "gitlab", name: "GitLab CI", note: fromWork },
+      { id: "grafana", name: "Grafana", note: fromWork },
       {
         id: "azure",
         name: "Azure",
@@ -77,6 +81,14 @@ export const skillGroups: SkillGroup[] = [
           en: "AZ-104 certified, studying for AZ-305",
         },
       },
+    ],
+  },
+  {
+    id: "tools",
+    label: { pl: "Narzędzia", en: "Tools" },
+    items: [
+      { id: "git", name: "Git", daily: true },
+      { id: "postman", name: "Postman", daily: true },
     ],
   },
   {

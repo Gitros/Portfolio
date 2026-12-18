@@ -32,7 +32,7 @@ export const experience: TimelineEntry[] = [
   {
     id: "ideo",
     current: true,
-    date: { pl: "od 03.2026", en: "since Mar 2026" },
+    date: { pl: "03.2026 - obecnie", en: "Mar 2026 - present" },
     title: { pl: "Full-stack Developer (.NET)", en: "Full-stack Developer (.NET)" },
     org: {
       pl: "Ideo · software house, Rzeszów",
@@ -40,23 +40,23 @@ export const experience: TimelineEntry[] = [
     },
     note: { pl: "stanowisko: Webdeveloper", en: "job title: Webdeveloper" },
     description: {
-      pl: "Tworzę aplikacje webowe dla klientów, głównie backend w .NET, a także panel administracyjny w Nuxt/Vue.",
-      en: "I build web applications for clients, mostly the .NET backend, plus the admin panel in Nuxt/Vue.",
+      pl: "Tworzę aplikacje webowe dla klientów i pracuję z nimi bezpośrednio: analizujemy razem zadania, wyceniam je i proponuję usprawnienia. Technicznie głównie backend w .NET, a także panel administracyjny w Nuxt/Vue.",
+      en: "I build web applications for clients and work with them directly: we analyse tasks together, I estimate them and propose improvements. On the technical side mostly the .NET backend, plus the admin panel in Nuxt/Vue.",
     },
     bullets: {
       pl: [
+        "Bezpośredni kontakt z klientem, udział w analizie zadań i wycenach",
+        "Proponuję klientom własne rozwiązania i usprawnienia",
         "Backend w .NET: API, modele danych, migracje baz danych",
         "Panel administracyjny w Nuxt/Vue",
         "Migracje projektów i treści ze starszych systemów na nową platformę",
-        "Bezpośredni kontakt z klientem, udział w analizie zadań i wycenach",
-        "Proponuję klientom własne rozwiązania i usprawnienia",
       ],
       en: [
+        "Direct client contact, taking part in task analysis and estimates",
+        "Proposing my own solutions and improvements to clients",
         ".NET backend: APIs, data models, database migrations",
         "Admin panel in Nuxt/Vue",
         "Migrating projects and content from legacy systems to a new platform",
-        "Direct client contact, taking part in task analysis and estimates",
-        "Proposing my own solutions and improvements to clients",
       ],
     },
     tags: [
@@ -81,8 +81,8 @@ export const experience: TimelineEntry[] = [
     title: { pl: "Administrator strony internetowej", en: "Website Administrator" },
     org: { pl: "Piccolo · restauracja", en: "Piccolo · restaurant" },
     description: {
-      pl: "Prowadziłem stronę internetową restauracji. Z własnej inicjatywy zaproponowałem system dla kelnerów, zebrałem 5-osobowy zespół i koordynowałem jego budowę.",
-      en: "I ran the restaurant's website. On my own initiative I proposed a system for the waiting staff, put together a 5-person team and coordinated building it.",
+      pl: "Prowadziłem stronę internetową restauracji. Z własnej inicjatywy zaproponowałem wewnętrzną aplikację dla kelnerów, zebrałem 5-osobowy zespół i koordynowałem jego pracę nad aplikacją.",
+      en: "I ran the restaurant's website. On my own initiative I proposed an internal app for the waiting staff, put together a 5-person team and coordinated its work on the app.",
     },
     link: {
       href: "/projects/restaurant-ordering-app",

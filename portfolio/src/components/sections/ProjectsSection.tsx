@@ -45,15 +45,42 @@ function ProjectRow({
   const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
   const videoUrl = projectVideoUrl(project);
 
+  // na telefonie nazwa i jedno zdanie idą przed schematem, żeby było wiadomo, czego dotyczy
+  const heading = (
+    <>
+      <h3 className="display text-4xl sm:text-5xl">
+        {/* podkreślenie i strzałka: od razu widać, że nazwa prowadzi do opisu projektu */}
+        <Link
+          href={`/${locale}/projects/${project.id}`}
+          className="group/title underline decoration-orange decoration-[0.12em] underline-offset-[0.16em] transition-colors hover:text-link"
+        >
+          {project.title}
+          <ArrowRight
+            aria-hidden="true"
+            className="ml-2 inline-block h-[0.7em] w-[0.7em] align-[0.02em] text-orange transition-transform group-hover/title:translate-x-1"
+          />
+        </Link>
+      </h3>
+      <p className="mt-4 text-lg font-bold leading-snug">
+        {project.short[locale]}
+      </p>
+    </>
+  );
+
   return (
     <article
+      id={`project-${project.id}`}
       className={cn(
         "grid gap-x-14 gap-y-7 lg:items-center",
+        // na telefonie linia oddziela projekty, żeby schemat nie mieszał się z sąsiednim opisem
+        "border-t-2 border-line pt-12 first:border-t-0 first:pt-0 lg:border-t-0 lg:pt-0",
         flip
           ? "lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
           : "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]",
       )}
     >
+      <div className="lg:hidden">{heading}</div>
+
       <div
         className={cn(
           "overflow-hidden rounded-[1.75rem] lg:h-[28.75rem]",
@@ -64,18 +91,8 @@ function ProjectRow({
       </div>
 
       <div>
-        <h3 className="display text-4xl sm:text-5xl">
-          <Link
-            href={`/${locale}/projects/${project.id}`}
-            className="hover:text-link"
-          >
-            {project.title}
-          </Link>
-        </h3>
-        <p className="mt-4 text-lg font-bold leading-snug">
-          {project.short[locale]}
-        </p>
-        <p className="mt-3 text-soft">{project.description[locale]}</p>
+        <div className="hidden lg:block">{heading}</div>
+        <p className="text-soft lg:mt-3">{project.description[locale]}</p>
         <p className="mt-4 text-[0.9375rem] text-soft">
           <span className="font-bold text-ink">Stack: </span>
           {project.stack.slice(0, 8).join(", ")}

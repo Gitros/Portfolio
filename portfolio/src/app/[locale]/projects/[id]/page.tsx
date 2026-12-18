@@ -59,7 +59,6 @@ export default async function ProjectPage({
     <main>
       <ProjectDetails
         project={projects[index]}
-        next={projects[(index + 1) % projects.length]}
         locale={locale}
       />
     </main>

@@ -44,6 +44,12 @@ export default function AuditTrail({ locale }: Readonly<{ locale: Locale }>) {
 
   return (
     <div className="flex h-full flex-col justify-between gap-6 bg-[#cdb6f7] p-6 text-coal sm:p-9">
+      <p className="text-base font-bold leading-snug">
+        {t(
+          "Żądanie HTTP (log) i to, co zrobiło w systemie (zdarzenie), łączy wspólne correlationId. Kliknij wiersz.",
+          "An HTTP request (log) and what it did in the system (event) share one correlationId. Click a row.",
+        )}
+      </p>
       <div className="grid flex-1 grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] content-center sm:grid-cols-[minmax(0,1fr)_6rem_minmax(0,1fr)]">
         <p className="pb-3 font-bold">Audit Logs</p>
         <span />

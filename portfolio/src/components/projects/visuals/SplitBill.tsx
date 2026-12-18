@@ -31,9 +31,15 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
 
   return (
     <div className="flex h-full flex-col justify-between gap-6 bg-[#ff9233] p-6 text-coal sm:p-9">
-      <div className="grid flex-1 items-center gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <p className="text-base font-bold leading-snug">
+        {t(
+          "Jeden stolik, kilka rachunków: każdy gość może zapłacić za swoje.",
+          "One table, several bills: each guest can pay for their own.",
+        )}
+      </p>
+      <div className="grid flex-1 items-center gap-5 sm:gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* stolik widziany z góry */}
-        <div className="relative mx-auto aspect-square w-full max-w-[14.375rem]">
+        <div className="relative mx-auto aspect-square w-full max-w-[11.5rem] sm:max-w-[14.375rem]">
           <button
             type="button"
             onClick={() => setPicked(null)}

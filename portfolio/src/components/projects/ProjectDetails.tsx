@@ -3,8 +3,11 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { projectVideoUrl, type Project } from "@/data/projects";
+import { storyFor } from "@/data/stories";
 import type { Locale } from "@/i18n/locales";
 import ProjectVideo from "../helpers/ProjectVideo";
+import ProjectRoute from "./ProjectRoute";
+import ProjectArticle from "./ProjectArticle";
 import Gallery from "./Gallery";
 import MiroEmbed from "./MiroEmbed";
 import ProjectVisual from "./visuals";
@@ -19,9 +22,14 @@ function youtubeId(url: string | null): string | null {
 
 export default function ProjectDetails({
   project,
-  next,
   locale,
-}: Readonly<{ project: Project; next: Project; locale: Locale }>) {
+}: Readonly<{ project: Project; locale: Locale }>) {
+  // projekt z opisanym wpisem dostaje układ bloga
+  const story = storyFor(project.id);
+  if (story) {
+    return <ProjectArticle project={project} story={story} locale={locale} />;
+  }
+
   const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
 
   const videoUrl = projectVideoUrl(project);
@@ -40,7 +48,7 @@ export default function ProjectDetails({
       <header className="bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
         <Container>
           <Link
-            href={`/${locale}#projects`}
+            href={`/${locale}#project-${project.id}`}
             className="inline-flex min-h-11 items-center gap-2 font-bold hover:text-orange"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -185,19 +193,7 @@ export default function ProjectDetails({
         )}
       </Container>
 
-      <Link
-        href={`/${locale}/projects/${next.id}`}
-        className="group mt-20 block bg-panel py-14 lg:mt-28 lg:py-20"
-      >
-        <Container>
-          <span className="text-lg text-soft">
-            {t("Następny projekt", "Next project")}
-          </span>
-          <span className="display mt-2 block text-5xl decoration-orange decoration-4 underline-offset-8 group-hover:underline sm:text-6xl">
-            {next.title}
-          </span>
-        </Container>
-      </Link>
+      <ProjectRoute currentId={project.id} locale={locale} />
     </article>
   );
 }

@@ -1,3 +1,4 @@
+import HomeScrollRestore from "@/components/helpers/HomeScrollRestore";
 import Hero from "@/components/hero/Hero";
 import AboutSection from "@/components/sections/AboutSection";
 import ContactSection from "@/components/sections/ContactSection";
@@ -17,6 +18,7 @@ export default async function Home({
 
   return (
     <main>
+      <HomeScrollRestore />
       <Hero locale={locale} />
       <ProjectsSection locale={locale} />
       <ExperienceSection locale={locale} />

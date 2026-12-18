@@ -28,11 +28,18 @@ const commands = [
 ];
 
 export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
+  const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
   const [picked, setPicked] = useState(0);
   const cmd = commands[picked];
 
   return (
     <div className="flex h-full flex-col justify-between gap-6 bg-[#2d0d63] p-6 text-white sm:p-9">
+      <p className="text-base font-bold leading-snug">
+        {t(
+          "Trzy komendy narzędzia i kierunek, w którym płyną metadane między skryptami a bazą.",
+          "The tool's three commands and which way metadata flows between scripts and the database.",
+        )}
+      </p>
       <div className="grid flex-1 grid-cols-[auto_minmax(2rem,0.7fr)_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(2.5rem,0.7fr)_minmax(0,1fr)] items-center gap-3 sm:gap-5">
         {/* katalog skryptów */}
         <div className="font-mono text-[0.875rem] leading-8 sm:text-base sm:leading-9">

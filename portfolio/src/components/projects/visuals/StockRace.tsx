@@ -21,6 +21,12 @@ export default function StockRace({ locale }: Readonly<{ locale: Locale }>) {
 
   return (
     <div className="flex h-full flex-col justify-between gap-6 bg-[#5b21b6] p-6 text-white sm:p-9">
+      <p className="text-base font-bold leading-snug">
+        {t(
+          "Wyścig o ostatnią sztukę, jak w teście integracyjnym: 8 klientów zamawia naraz, a na stanie jest 1.",
+          "A race for the last item, as in the integration test: 8 customers order at once, with 1 in stock.",
+        )}
+      </p>
       <ul
         key={race.run}
         className="flex flex-1 flex-col justify-center gap-1.5"
@@ -61,8 +67,8 @@ export default function StockRace({ locale }: Readonly<{ locale: Locale }>) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-[34ch] text-[0.9375rem] font-bold">
           {t(
-            "Osiem zamówień naraz, jedna sztuka na stanie. Stan nigdy nie spada poniżej zera.",
-            "Eight orders at once, one item in stock. Stock never drops below zero.",
+            "Wygrywa jeden, reszta dostaje 409 Conflict. Stan nigdy nie spada poniżej zera.",
+            "One wins, the rest get 409 Conflict. Stock never drops below zero.",
           )}
         </p>
         <button
