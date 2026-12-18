@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import RouteLine from "./route/RouteLine";
 import { routeStops, summaryHref } from "./route/stops";
-import RouteLink from "./route/RouteLink";
+import RouteLink, { type RideDirection } from "./route/RouteLink";
 
 /**
  * Stopka podstrony projektu w motywie kolejki: lina ze wszystkimi stacjami
@@ -82,11 +82,12 @@ function StopCard({
   label,
   title,
   direction,
-}: Readonly<{ href: string; label: string; title: string; direction: "prev" | "next" }>) {
+}: Readonly<{ href: string; label: string; title: string; direction: RideDirection }>) {
   const next = direction === "next";
   return (
     <RouteLink
       href={href}
+      direction={direction}
       className={cn(
         "group flex items-center gap-4 rounded-2xl border-2 border-white/25 p-5 transition-colors hover:border-white hover:bg-white hover:text-coal",
         next && "justify-end text-right",

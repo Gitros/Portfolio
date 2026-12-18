@@ -14,6 +14,7 @@ export default function RouteRail({
 }: Readonly<{ currentKey: string; locale: Locale }>) {
   const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
   const stops = routeStops(locale);
+  const currentIndex = stops.findIndex((s) => s.key === currentKey);
 
   return (
     <nav aria-label={t("Trasa projektów (boczna)", "Project route (side)")}>
@@ -57,6 +58,7 @@ export default function RouteRail({
               {stop.href ? (
                 <RouteLink
                   href={stop.href}
+                  direction={i < currentIndex ? "prev" : "next"}
                   aria-current={current ? "page" : undefined}
                   className={cn(
                     "mt-0.5 inline-flex items-center gap-2 font-bold leading-tight",

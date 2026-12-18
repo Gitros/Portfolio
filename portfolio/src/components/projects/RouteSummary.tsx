@@ -133,6 +133,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                     {/* zrzut z aplikacji albo kolorowa plansza */}
                     <RouteLink
                       href={href}
+                      direction="prev"
                       className="group block overflow-hidden rounded-[1.75rem] border-2 border-line bg-panel transition-colors hover:border-orange"
                     >
                       <span
@@ -169,6 +170,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                     <h3 className="display mt-2 text-[clamp(2.25rem,4.5vw,3.25rem)]">
                       <RouteLink
                         href={href}
+                        direction="prev"
                         className="underline decoration-orange decoration-[0.1em] underline-offset-[0.16em] hover:text-link"
                       >
                         {project.title}
@@ -213,6 +215,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                       {story && (
                         <RouteLink
                           href={href}
+                          direction="prev"
                           className="group inline-flex items-center gap-3 rounded-2xl border-2 border-line p-4 pr-5 transition-colors hover:border-orange"
                         >
                           <span>

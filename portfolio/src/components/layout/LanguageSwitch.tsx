@@ -108,8 +108,12 @@ export default function LanguageSwitch({
   // po zmianie języka wracamy w to samo miejsce strony i kończymy przejście
   useEffect(() => {
     const cleanup = restoreScroll(pathname);
-    finishTransition?.();
-    finishTransition = null;
+    if (finishTransition) {
+      // nowy język to nowy layout: React czyści atrybuty <html>, więc klasa przejścia znika
+      document.documentElement.classList.add("lang-vt");
+      finishTransition();
+      finishTransition = null;
+    }
     return cleanup;
   }, [pathname]);
 

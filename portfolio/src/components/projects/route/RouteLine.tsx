@@ -17,6 +17,7 @@ export default function RouteLine({
 }: Readonly<{ currentKey: string; locale: Locale; className?: string }>) {
   const t = (pl: string, en: string) => (locale === "pl" ? pl : en);
   const stops = routeStops(locale);
+  const currentIndex = stops.findIndex((s) => s.key === currentKey);
   const count = stops.length;
 
   return (
@@ -76,6 +77,7 @@ export default function RouteLine({
             {stop.href ? (
               <RouteLink
                 href={stop.href}
+                direction={i < currentIndex ? "prev" : "next"}
                 aria-current={current ? "page" : undefined}
                 className={cn(
                   "mt-3 px-1 text-[0.8125rem] font-bold leading-tight sm:text-base",

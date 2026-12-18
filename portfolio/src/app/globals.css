@@ -243,25 +243,35 @@ body {
   animation: lang-in 320ms 120ms ease-out both;
 }
 
-/* przejście między stacjami trasy: stary wpis gaśnie, nowy wjeżdża lekko od dołu */
+/* przejazd między stacjami trasy: stara i nowa strona jadą obok siebie jak na jednej linie.
+   --ride (RouteLink): szerokość strony w px, dodatnia = nowa wjeżdża z prawej, ujemna = z lewej.
+   Rusza się tylko transform gotowych zrzutów, bez przenikania, więc tło nie mruga. */
+.page-vt [data-reading-progress] {
+  view-transition-name: reading-progress;
+}
+
+/* pełny skrót animation przy każdym widoku: bez nazwy minifikator zamienia go na "none" */
 .page-vt::view-transition-old(root) {
-  animation: page-out 200ms ease-in both;
+  animation: ride-out 620ms cubic-bezier(0.5, 0, 0.15, 1) both;
+  mix-blend-mode: normal;
+  /* zrzut ma z prawej pusty pas po pasku przewijania: zawsze chowa się pod sąsiednią stroną */
+  z-index: var(--ride-old-z);
 }
 
 .page-vt::view-transition-new(root) {
-  animation: page-in 420ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: ride-in 620ms cubic-bezier(0.5, 0, 0.15, 1) both;
+  mix-blend-mode: normal;
 }
 
-@keyframes page-out {
+@keyframes ride-out {
   to {
-    opacity: 0;
+    transform: translateX(calc(var(--ride) * -1));
   }
 }
 
-@keyframes page-in {
+@keyframes ride-in {
   from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateX(var(--ride));
   }
 }
 

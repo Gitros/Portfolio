@@ -33,7 +33,7 @@ export default function ReadingProgress({ targetId }: Readonly<{ targetId: strin
   }, [targetId]);
 
   return (
-    <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-1">
+    <div data-reading-progress aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-1">
       <div
         ref={bar}
         className="h-full origin-left bg-orange"
