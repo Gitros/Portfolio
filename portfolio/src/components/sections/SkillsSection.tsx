@@ -26,6 +26,10 @@ const t = {
     en: "Hover to preview or click to pin (click again to unpin). You'll see whether I use it at work and in which projects.",
   },
   daily: { pl: "Na co dzień w pracy w Ideo", en: "Daily at work at Ideo" },
+  legend: {
+    pl: "Pomarańczowa kropka przy nazwie: używam tego na co dzień w pracy w Ideo.",
+    en: "Orange dot next to a name: I use it daily at work at Ideo.",
+  },
   unpin: { pl: "Odepnij", en: "Unpin" },
   inProjects: { pl: "W projektach", en: "In projects" },
   noProjects: {
@@ -65,9 +69,10 @@ export default function SkillsSection({
       <Container>
         <SectionHead title={t.title[locale]} subtitle={t.subtitle[locale]} />
 
-        <p className="mt-6 flex items-center gap-2.5 font-bold">
-          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-orange" />
-          {t.daily[locale]}
+        {/* legenda jako osobna ramka, żeby nie wyglądała jak kolejna umiejętność */}
+        <p className="mt-6 inline-flex items-center gap-3 rounded-xl bg-panel px-4 py-3 text-[0.9375rem]">
+          <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full bg-orange" />
+          {t.legend[locale]}
         </p>
 
         <div className="mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start">

@@ -15,8 +15,8 @@ import { cn } from "@/lib/cn";
 const t = {
   title: { pl: "Doświadczenie", en: "Experience" },
   subtitle: {
-    pl: "Praca i nauka szły u mnie równolegle, więc pokazuję je na jednej osi czasu.",
-    en: "I've worked and studied in parallel, so both share one timeline.",
+    pl: "Praca i nauka szły u mnie równolegle. Poniżej praca, edukacja i certyfikaty.",
+    en: "I've worked and studied in parallel. Below: work, education and certificates.",
   },
   work: { pl: "Praca", en: "Work" },
   education: { pl: "Edukacja", en: "Education" },
@@ -215,7 +215,7 @@ function CertificateCard({
         {c.code}
       </p>
       <div className={cn(c.main && "lg:max-w-md lg:text-right")}>
-        <p className={cn("text-balance font-bold leading-snug", c.main && "text-xl sm:text-2xl")}>
+        <p className={cn("text-balance font-bold leading-snug", c.main ? "text-lg sm:text-xl" : "text-[0.9375rem]")}>
           {c.name[locale]}
         </p>
         <p className="mt-2">{c.date[locale]}</p>

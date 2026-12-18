@@ -146,7 +146,7 @@ export const certificates: Certificate[] = [
       pl: "Microsoft Certified: Azure Administrator Associate",
       en: "Microsoft Certified: Azure Administrator Associate",
     },
-    date: { pl: "08.2026", en: "Aug 2026" },
+    date: { pl: "uzyskany 08.2026 · ważny do 08.2027", en: "earned Aug 2026 · valid until Aug 2027" },
   },
   {
     id: "az305",
@@ -165,7 +165,7 @@ export const certificates: Certificate[] = [
       pl: "Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych",
       en: "Creating and administering websites, web applications and databases (Polish vocational qualification)",
     },
-    date: { pl: "2023", en: "2023" },
+    date: { pl: "uzyskany 2023", en: "earned 2023" },
   },
   {
     id: "inf02",
@@ -174,6 +174,6 @@ export const certificates: Certificate[] = [
       pl: "Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych",
       en: "Administering and operating computer systems, peripherals and local networks (Polish vocational qualification)",
     },
-    date: { pl: "2022", en: "2022" },
+    date: { pl: "uzyskany 2022", en: "earned 2022" },
   },
 ];
