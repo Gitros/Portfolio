@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import Gondola from "./Gondola";
 import { isDashedSegment, routeStops } from "./stops";
+import RouteLink from "./RouteLink";
 
 /**
  * Pionowa lina trasy z boku wpisu (tylko na szerokim ekranie): wszystkie stacje
@@ -55,7 +55,7 @@ export default function RouteRail({
               </span>
 
               {stop.href ? (
-                <Link
+                <RouteLink
                   href={stop.href}
                   aria-current={current ? "page" : undefined}
                   className={cn(
@@ -67,7 +67,7 @@ export default function RouteRail({
                 >
                   {stop.title}
                   {current && <Gondola hanger="currentColor" className="h-6 w-5 text-soft" />}
-                </Link>
+                </RouteLink>
               ) : (
                 <span className="mt-0.5 block font-bold leading-tight text-soft">
                   {stop.title}

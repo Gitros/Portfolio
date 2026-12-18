@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Container from "@/components/layout/Container";
 import { upcoming } from "@/data/journey";
@@ -7,6 +6,7 @@ import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import RouteLine from "./route/RouteLine";
 import { routeStops, summaryHref } from "./route/stops";
+import RouteLink from "./route/RouteLink";
 
 /**
  * Stopka podstrony projektu w motywie kolejki: lina ze wszystkimi stacjami
@@ -85,7 +85,7 @@ function StopCard({
 }: Readonly<{ href: string; label: string; title: string; direction: "prev" | "next" }>) {
   const next = direction === "next";
   return (
-    <Link
+    <RouteLink
       href={href}
       className={cn(
         "group flex items-center gap-4 rounded-2xl border-2 border-white/25 p-5 transition-colors hover:border-white hover:bg-white hover:text-coal",
@@ -102,6 +102,6 @@ function StopCard({
       {next && (
         <ArrowRight className="h-6 w-6 shrink-0 text-orange transition-transform group-hover:translate-x-1" />
       )}
-    </Link>
+    </RouteLink>
   );
 }

@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Flag } from "lucide-react";
 import type { Locale } from "@/i18n/locales";
 import { cn } from "@/lib/cn";
 import Gondola from "./Gondola";
 import { isDashedSegment, routeStops } from "./stops";
+import RouteLink from "./RouteLink";
 
 /**
  * Pozioma lina ze wszystkimi stacjami trasy, na ciemnym tle (bg-sky).
@@ -74,7 +74,7 @@ export default function RouteLine({
             {stop.kind === "end" && !current && <span aria-hidden="true" className="h-2" />}
 
             {stop.href ? (
-              <Link
+              <RouteLink
                 href={stop.href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
@@ -94,7 +94,7 @@ export default function RouteLine({
                     <span className="sr-only sm:not-sr-only">{stop.title}</span>
                   </>
                 )}
-              </Link>
+              </RouteLink>
             ) : (
               <span className="mt-3 px-1 text-[0.8125rem] font-bold leading-tight text-white/60 sm:text-base">
                 <span className="sm:hidden" aria-hidden="true">
