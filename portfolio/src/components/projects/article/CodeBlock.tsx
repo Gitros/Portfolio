@@ -17,7 +17,7 @@ export default async function CodeBlock({
 }: Readonly<{ block: CodeBlockData; locale: Locale }>) {
   const highlighter = await getSingletonHighlighter({
     themes: [THEME],
-    langs: ["csharp", "typescript", "tsx", "sql", "json"],
+    langs: ["csharp", "typescript", "tsx", "sql", "json", "bash"],
   });
   const html = highlighter.codeToHtml(block.code.trim(), {
     lang: block.lang,

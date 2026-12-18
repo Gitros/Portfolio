@@ -227,8 +227,9 @@ body {
   }
 }
 
-/* przy zmianie języka nagłówek stoi w miejscu, przenika się tylko treść */
-.lang-vt header {
+/* przy zmianie języka nagłówek stoi w miejscu, przenika się tylko treść.
+   Tylko nagłówek strony: nazwa przejścia musi być unikalna, a wpis na blogu ma własny <header>. */
+.lang-vt [data-site-header] {
   view-transition-name: site-header;
 }
 

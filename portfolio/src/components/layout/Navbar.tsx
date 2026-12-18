@@ -164,7 +164,9 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   }, [locale, pathname]);
 
   return (
-    <header className="sticky top-0 z-50 bg-sky pt-[env(safe-area-inset-top)] text-white">
+    <header
+      data-site-header
+      className="sticky top-0 z-50 bg-sky pt-[env(safe-area-inset-top)] text-white">
       <Container className="relative flex h-[5.25rem] items-start justify-between gap-6 pt-2.5 lg:h-20 lg:items-center lg:pt-0">
         <Logo href={`/${locale}`} />
 

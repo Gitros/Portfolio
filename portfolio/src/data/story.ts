@@ -12,7 +12,7 @@ export type StoryBlock =
   /** fragment prawdziwego kodu z repozytorium */
   | {
       type: "code";
-      lang: "csharp" | "typescript" | "tsx" | "sql" | "json";
+      lang: "csharp" | "typescript" | "tsx" | "sql" | "json" | "bash";
       file: string;
       code: string;
       caption?: Localized;

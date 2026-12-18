@@ -100,6 +100,11 @@ export default function LanguageSwitch({
   const title = nextLocale === "pl" ? "Zmień na PL" : "Switch to EN";
   const href = replaceLocale(pathname, nextLocale as (typeof locales)[number]);
 
+  // druga wersja językowa pobrana zawczasu, żeby przejście nie czekało na sieć
+  useEffect(() => {
+    router.prefetch(href);
+  }, [router, href]);
+
   // po zmianie języka wracamy w to samo miejsce strony i kończymy przejście
   useEffect(() => {
     const cleanup = restoreScroll(pathname);
@@ -124,7 +129,7 @@ export default function LanguageSwitch({
           finishTransition = resolve;
           router.push(href, { scroll: false });
           // zabezpieczenie: strona nie może zostać zamrożona, gdyby nawigacja się nie udała
-          window.setTimeout(resolve, 1500);
+          window.setTimeout(resolve, 3000);
         }),
     );
     transition.finished.finally(() => root.classList.remove("lang-vt"));
