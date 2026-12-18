@@ -4,7 +4,7 @@ import { locales } from "@/i18n/locales";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", ...projects.map((p) => `/projects/${p.id}`)];
+  const paths = ["", ...projects.map((p) => `/projects/${p.id}`), "/projects/summary"];
 
   return paths.flatMap((path) =>
     locales.map((locale) => ({

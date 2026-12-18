@@ -10,6 +10,7 @@ import RichText from "./article/RichText";
 import Toc from "./article/Toc";
 import Gallery from "./Gallery";
 import ProjectRoute from "./ProjectRoute";
+import RouteRail from "./route/RouteRail";
 
 /** Podstrona projektu jako wpis: nagłówek z tezą, tekst w wąskiej kolumnie, spis treści z boku. */
 export default function ProjectArticle({
@@ -88,7 +89,14 @@ export default function ProjectArticle({
       </header>
 
       <Container className="pt-12 lg:pt-16">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-20">
+        {/* szeroki ekran: lina trasy po lewej, tekst, spis treści po prawej */}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] xl:grid-cols-[10.5rem_minmax(0,1fr)_15rem] xl:gap-14 2xl:grid-cols-[11.5rem_minmax(0,1fr)_16rem]">
+          <aside className="hidden xl:block">
+            <div className="sticky top-28">
+              <RouteRail currentKey={project.id} locale={locale} />
+            </div>
+          </aside>
+
           <div id="story" className="min-w-0 max-w-[43rem] text-[1.1875rem] leading-[1.75]">
             {story.sections.map((section, i) => (
               <section key={section.id} id={section.id} className="mt-16 first:mt-0">
