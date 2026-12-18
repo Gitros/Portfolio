@@ -54,10 +54,11 @@ function readPosition(): number {
  * Next nie przewija, gdy adres ma już ten sam #hash, więc drugie kliknięcie
  * w tę samą stację nic by nie zrobiło. Na stronie głównej przewijamy sami.
  */
-function goTo(e: MouseEvent, id: string) {
+function goTo(e: MouseEvent, id: string, onJump?: (station: number) => void) {
   const section = document.getElementById(id);
   if (!section || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
+  onJump?.(STATIONS.indexOf(id as (typeof STATIONS)[number]));
   section.scrollIntoView();
   if (window.location.hash !== `#${id}`) {
     window.history.pushState(null, "", `#${id}`);
@@ -74,6 +75,9 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   const trackRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGPathElement>(null);
   const cabinRef = useRef<SVGSVGElement>(null);
+  /** przy skoku z menu wagonik jedzie prosto do celu, zamiast skakać razem ze scrollem */
+  const jumpRef = useRef<{ station: number; until: number } | null>(null);
+  const jumpTo = useRef<(station: number) => void>(() => {});
 
   useEffect(() => {
     const track = trackRef.current;
@@ -84,7 +88,9 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
 
     const moveCabin = () => {
       frame = 0;
-      const pos = readPosition();
+      const jump = jumpRef.current;
+      if (jump && performance.now() > jump.until) endJump();
+      const pos = jumpRef.current ? jumpRef.current.station : readPosition();
       const i = Math.min(Math.floor(pos), xs.length - 2);
       const t = pos - i;
       const x = xs[i] + (xs[i + 1] - xs[i]) * t;
@@ -98,6 +104,34 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
 
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(moveCabin);
+    };
+
+    let jumpTimer = 0;
+    function endJump() {
+      jumpRef.current = null;
+      if (cabinRef.current) cabinRef.current.style.transition = "";
+    }
+    jumpTo.current = (station) => {
+      if (station < 0) return;
+      jumpRef.current = { station, until: performance.now() + 1200 };
+      if (cabinRef.current) {
+        cabinRef.current.style.transition = "transform 700ms cubic-bezier(0.4, 0, 0.2, 1)";
+      }
+      setActive(station);
+      schedule();
+      window.clearTimeout(jumpTimer);
+      jumpTimer = window.setTimeout(() => {
+        endJump();
+        schedule();
+      }, 1250);
+    };
+    const onScrollEnd = () => {
+      if (!jumpRef.current) return;
+      // wagonik musi zdążyć dojechać, zanim znów pójdzie za scrollem
+      window.setTimeout(() => {
+        endJump();
+        schedule();
+      }, 250);
     };
 
     const measure = () => {
@@ -119,9 +153,12 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
     ro.observe(track);
     ro.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("scrollend", onScrollEnd);
     return () => {
       ro.disconnect();
       window.removeEventListener("scroll", schedule);
+      window.removeEventListener("scrollend", onScrollEnd);
+      window.clearTimeout(jumpTimer);
       cancelAnimationFrame(frame);
     };
   }, [locale, pathname]);
@@ -145,14 +182,17 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
                 >
                   <Link
                     href={`/${locale}#${id}`}
-                    onClick={(e) => goTo(e, id)}
+                    onClick={(e) => goTo(e, id, jumpTo.current)}
                     aria-current={active === i ? "location" : undefined}
                     className={cn(
-                      "sr-only text-[0.9375rem] font-bold transition-colors lg:not-sr-only lg:px-2 lg:py-2 lg:hover:text-orange",
+                      "pointer-events-auto text-[0.9375rem] font-bold transition-colors",
+                      // telefon: niewidoczne pole 44 px na kropce stacji
+                      "absolute left-1/2 top-full z-10 h-11 w-11 -translate-x-1/2 -translate-y-1/2",
+                      "lg:static lg:h-auto lg:w-auto lg:translate-x-0 lg:translate-y-0 lg:px-2 lg:py-2 lg:hover:text-orange",
                       active === i ? "lg:text-orange" : "lg:text-white",
                     )}
                   >
-                    {m.nav[id]}
+                    <span className="sr-only lg:not-sr-only">{m.nav[id]}</span>
                   </Link>
                   <span
                     data-station
@@ -210,28 +250,41 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
         </div>
       </Container>
 
-      {open && (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full bg-sky pb-8 lg:hidden">
-          <Container>
-            <ul>
-              {STATIONS.slice(1).map((id) => (
-                <li key={id} className="border-t border-white/20">
-                  <Link
-                    href={`/${locale}#${id}`}
-                    onClick={(e) => {
-                      setOpen(false);
-                      goTo(e, id);
-                    }}
-                    className="display block py-4 text-3xl hover:text-orange"
-                  >
-                    {m.nav[id]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </div>
-      )}
+      {/* menu zawsze jest w DOM, żeby mogło się wysuwać; zamknięte jest inert */}
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={cn(
+          "absolute inset-x-0 top-full origin-top bg-sky pb-8 shadow-[0_1.5rem_2rem_-1rem_rgb(20_8_40/0.5)] transition-[opacity,transform,visibility] duration-300 ease-out lg:hidden",
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0",
+        )}
+      >
+        <Container>
+          <ul>
+            {STATIONS.slice(1).map((id, i) => (
+              <li
+                key={id}
+                className={cn(
+                  "border-t border-white/20 transition-[opacity,transform] duration-300 ease-out",
+                  open ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0",
+                )}
+                style={{ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" }}
+              >
+                <Link
+                  href={`/${locale}#${id}`}
+                  onClick={(e) => {
+                    setOpen(false);
+                    goTo(e, id, jumpTo.current);
+                  }}
+                  className="display block py-4 text-3xl hover:text-orange"
+                >
+                  {m.nav[id]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
     </header>
   );
 }

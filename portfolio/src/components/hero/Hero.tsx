@@ -21,8 +21,14 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
 
       <Container className="grid gap-x-12 lg:min-h-[inherit] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,27.5rem)]">
         <div className="relative z-10 pt-10 sm:pt-16 lg:pb-40 lg:pt-36">
+          {/* pierwsze zdanie (powitanie) w osobnej linii, reszta pod nim */}
           <h1 className="display max-w-[15ch] text-[clamp(2.6rem,6vw,5.25rem)]">
-            {m.title}
+            {m.title.split(/(?<=\.) /).map((part, i) => (
+              <span key={part} className={i > 0 ? "block" : undefined}>
+                {i > 0 && " "}
+                {part}
+              </span>
+            ))}
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
             {m.subtitle}
