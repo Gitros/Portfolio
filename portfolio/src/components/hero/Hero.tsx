@@ -30,7 +30,7 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
+          <p className="mt-6 max-w-xl text-pretty text-lg text-white/90 sm:text-xl">
             {m.subtitle}
           </p>
 

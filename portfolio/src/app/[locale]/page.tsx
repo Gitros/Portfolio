@@ -20,8 +20,8 @@ export default async function Home({
     <main>
       <HomeScrollRestore />
       <Hero locale={locale} />
-      <ProjectsSection locale={locale} />
       <ExperienceSection locale={locale} />
+      <ProjectsSection locale={locale} />
       <SkillsSection locale={locale} />
       <AboutSection locale={locale} />
       <ContactSection locale={locale} />

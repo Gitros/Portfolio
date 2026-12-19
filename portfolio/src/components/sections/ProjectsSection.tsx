@@ -11,7 +11,7 @@ export default function ProjectsSection({
   locale,
 }: Readonly<{ locale: Locale }>) {
   return (
-    <section id="projects" className="pt-20 lg:pt-28">
+    <section id="projects" className="pt-24 lg:pt-36">
       <Container>
         <SectionHead
           title={locale === "pl" ? "Projekty" : "Projects"}

@@ -42,7 +42,7 @@ export default function ExperienceSection({
   locale,
 }: Readonly<{ locale: Locale }>) {
   return (
-    <section id="experience" className="pt-24 lg:pt-36">
+    <section id="experience" className="pt-20 lg:pt-28">
       <Container>
         <SectionHead title={t.title[locale]} subtitle={t.subtitle[locale]} />
 

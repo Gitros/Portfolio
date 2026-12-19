@@ -29,7 +29,7 @@ const pl: Messages = {
   hero: {
     title: "Cześć, tu Jakub. Oprowadzę Cię po moim doświadczeniu.",
     subtitle:
-      "Jestem full-stack developerem .NET i pracuję w software housie Ideo. Po drodze zobaczysz moje projekty, miejsca, w których pracowałem, i technologie, których używam.",
+      "Jestem full-stack developerem .NET w software housie Ideo i mam certyfikat Azure Administrator (AZ-104). Po drodze zobaczysz miejsca, w których pracowałem, moje projekty i technologie, których używam.",
     ctaProjects: "Zobacz projekty",
     ctaCv: "Pobierz CV",
   },
@@ -47,7 +47,7 @@ const en: Messages = {
   hero: {
     title: "Hi, I'm Jakub. Let me show you around my work.",
     subtitle:
-      "I'm a full-stack .NET developer at the Ideo software house. Along the way you'll see my projects, the places I've worked and the technologies I use.",
+      "I'm a full-stack .NET developer at the Ideo software house and a certified Azure Administrator (AZ-104). Along the way you'll see the places I've worked, my projects and the technologies I use.",
     ctaProjects: "See projects",
     ctaCv: "Download CV",
   },

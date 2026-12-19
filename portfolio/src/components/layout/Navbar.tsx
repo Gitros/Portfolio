@@ -13,18 +13,20 @@ import { cn } from "@/lib/cn";
 
 const STATIONS = [
   "start",
-  "projects",
   "experience",
+  "projects",
   "skills",
   "about",
   "contact",
 ] as const;
 
+const PROJECTS = STATIONS.indexOf("projects");
+
 /** o ile px lina zwisa między stacjami */
 const SAG = 7;
 
 /**
- * Pozycja wagonika wg scrolla: 0 = start, 1 = projekty, 1.5 = w połowie drogi do kolejnej.
+ * Pozycja wagonika wg scrolla: 0 = start, 1 = doświadczenie, 1.5 = w połowie drogi do kolejnej.
  * Przez większość sekcji wagonik stoi na stacji i rusza dopiero pod jej koniec.
  */
 function readPosition(): number {
@@ -33,7 +35,7 @@ function readPosition(): number {
       document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN,
   );
   // podstrona projektu: nie ma tu sekcji, więc wagonik czeka na stacji „Projekty”
-  if (tops.some(Number.isNaN)) return 1;
+  if (tops.some(Number.isNaN)) return PROJECTS;
 
   const root = document.documentElement;
   if (window.scrollY + window.innerHeight >= root.scrollHeight - 4) {
@@ -70,7 +72,7 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
   const [open, setOpen] = useState(false);
   // na podstronie projektu od razu świeci się stacja „Projekty”
   const pathname = usePathname();
-  const [active, setActive] = useState(pathname.includes("/projects/") ? 1 : 0);
+  const [active, setActive] = useState(pathname.includes("/projects/") ? PROJECTS : 0);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGPathElement>(null);
