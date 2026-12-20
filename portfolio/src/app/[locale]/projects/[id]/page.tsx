@@ -18,7 +18,7 @@ export async function generateMetadata({
   const { locale: rawLocale, id } = await params;
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "pl";
   const project = projects.find((p) => p.id === id);
-  if (!project) return {};
+  if (!project) return { title: "404" };
 
   const description = project.short[locale];
 

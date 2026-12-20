@@ -29,7 +29,10 @@ const SAG = 7;
  * Pozycja wagonika wg scrolla: 0 = start, 1 = doświadczenie, 1.5 = w połowie drogi do kolejnej.
  * Przez większość sekcji wagonik stoi na stacji i rusza dopiero pod jej koniec.
  */
-function readPosition(): number {
+function readPosition(): number | null {
+  // 404: wagonik utknął w kadrze na stronie, więc w menu go nie ma
+  if (document.querySelector("[data-not-found]")) return null;
+
   const tops = STATIONS.map(
     (id) =>
       document.getElementById(id)?.getBoundingClientRect().top ?? Number.NaN,
@@ -93,6 +96,11 @@ export default function Navbar({ locale }: Readonly<{ locale: Locale }>) {
       const jump = jumpRef.current;
       if (jump && performance.now() > jump.until) endJump();
       const pos = jumpRef.current ? jumpRef.current.station : readPosition();
+      if (pos === null) {
+        if (cabinRef.current) cabinRef.current.style.opacity = "0";
+        setActive(-1);
+        return;
+      }
       const i = Math.min(Math.floor(pos), xs.length - 2);
       const t = pos - i;
       const x = xs[i] + (xs[i + 1] - xs[i]) * t;

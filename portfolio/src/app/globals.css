@@ -181,6 +181,61 @@ body {
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--s)) no-repeat;
 }
 
+/* ---------- strona 404: kadr komiksu ---------- */
+
+/* raster drukarski gęstniejący ku dołowi */
+.halftone {
+  background: radial-gradient(circle, var(--cloud) 34%, transparent 37%) 0 0 / 1.125rem 1.125rem;
+  mask: linear-gradient(transparent 15%, #000);
+}
+
+/* zacięty wagonik: szarpie i powoli się uspokaja */
+.cabin-stuck {
+  animation: cabin-stuck 4.5s ease-in-out infinite;
+}
+
+@keyframes cabin-stuck {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0);
+  }
+  5% {
+    transform: rotate(-4deg);
+  }
+  16% {
+    transform: rotate(3deg);
+  }
+  30% {
+    transform: rotate(-2deg);
+  }
+  46% {
+    transform: rotate(1.2deg);
+  }
+  62% {
+    transform: rotate(-0.6deg);
+  }
+}
+
+/* odjazd wzdłuż liny (nachylenie 0,07); czas musi zgadzać się z DEPARTURE_MS */
+.cabin-away {
+  animation: cabin-away 800ms both;
+}
+
+@keyframes cabin-away {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: translate(-26px, 1.8px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  100% {
+    transform: translate(660px, -46.2px);
+  }
+}
+
 /* ---------- wyścig o ostatnią sztukę (Supplement Store) ---------- */
 
 .racer {
@@ -304,7 +359,8 @@ body {
   }
 
   .gondola,
-  .clouds {
+  .clouds,
+  .cabin-stuck {
     animation: none;
   }
 }
