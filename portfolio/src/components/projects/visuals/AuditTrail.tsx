@@ -32,7 +32,7 @@ export default function AuditTrail({ locale }: Readonly<{ locale: Locale }>) {
         onClick={() => setPicked(index)}
         style={{ height: ROW }}
         className={cn(
-          "flex w-full cursor-pointer flex-col justify-center rounded-lg px-3 text-left font-mono text-[0.875rem] leading-snug text-coal transition-colors sm:px-4",
+          "flex w-full cursor-pointer flex-col justify-center border-[3px] border-coal px-3 text-left font-mono text-[0.875rem] leading-snug text-coal transition-colors sm:px-4",
           picked === index ? "bg-[#ff9233]" : "bg-white hover:bg-[#f3edfb]",
         )}
       >

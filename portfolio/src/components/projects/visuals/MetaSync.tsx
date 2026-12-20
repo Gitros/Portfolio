@@ -105,7 +105,7 @@ export default function MetaSync({ locale }: Readonly<{ locale: Locale }>) {
               aria-pressed={picked === i}
               onClick={() => setPicked(i)}
               className={cn(
-                "min-h-11 cursor-pointer rounded-lg px-3 font-bold transition-colors",
+                "min-h-11 cursor-pointer border-[3px] border-coal px-3 font-bold transition-colors",
                 picked === i
                   ? "bg-white text-coal"
                   : "bg-white/15 hover:bg-white/30",

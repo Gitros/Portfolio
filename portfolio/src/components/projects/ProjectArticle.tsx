@@ -36,7 +36,7 @@ export default function ProjectArticle({
           {project.stack.map((s) => (
             <li
               key={s}
-              className="rounded-lg border border-line px-2.5 py-1 text-[0.875rem] leading-tight"
+              className="border-2 border-ink px-2.5 py-1 text-[0.875rem] font-bold leading-tight"
             >
               {s}
             </li>
@@ -59,7 +59,8 @@ export default function ProjectArticle({
     <article>
       <ReadingProgress targetId="story" />
 
-      <header className="bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
+      <header className="relative isolate border-b-4 border-coal bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
+        <div aria-hidden="true" className="halftone absolute inset-0 -z-10" />
         <Container>
           <Link
             href={`/${locale}#project-${project.id}`}
@@ -69,10 +70,10 @@ export default function ProjectArticle({
             {t("Wszystkie projekty", "All projects")}
           </Link>
 
-          <p className="mt-8 font-mono text-[0.9375rem] font-bold uppercase tracking-wider text-orange">
+          <p className="caption mt-8">
             {project.title}
           </p>
-          <h1 className="display mt-3 max-w-5xl text-[clamp(2.5rem,6.5vw,5.25rem)]">
+          <h1 className="display mt-5 max-w-5xl text-[clamp(2.5rem,6.5vw,5.25rem)]">
             {story.headline[locale]}
           </h1>
           <p className="mt-6 max-w-3xl text-xl text-white/90">{story.lede[locale]}</p>
@@ -100,10 +101,10 @@ export default function ProjectArticle({
           <div id="story" className="min-w-0 max-w-[43rem] text-[1.1875rem] leading-[1.75]">
             {story.sections.map((section, i) => (
               <section key={section.id} id={section.id} className="mt-16 first:mt-0">
-                <p className="font-mono text-[0.875rem] font-bold text-orange">
+                <p className="w-fit border-[3px] border-coal bg-orange px-2 font-mono text-[0.875rem] font-bold leading-relaxed text-coal">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="display mt-1 text-[clamp(1.875rem,3.5vw,2.5rem)]">
+                <h2 className="display mt-3 text-[clamp(1.875rem,3.5vw,2.5rem)]">
                   {section.title[locale]}
                 </h2>
                 <div className="mt-5">
@@ -155,7 +156,7 @@ function Block({
       );
     case "quote":
       return (
-        <blockquote className="my-10 border-l-4 border-orange pl-6 text-[1.5rem] font-bold leading-snug sm:text-[1.75rem]">
+        <blockquote className="frame my-12 bg-[#ffe3bf] px-6 py-5 text-[1.375rem] font-bold leading-snug text-coal sm:px-8 sm:py-6 sm:text-[1.625rem]">
           <RichText text={block.text[locale]} />
         </blockquote>
       );

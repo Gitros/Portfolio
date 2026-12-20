@@ -22,7 +22,7 @@ export default function Gallery({
       {/* przy trzech zrzutach: duży po lewej, dwa mniejsze jeden pod drugim */}
       <div
         className={cn(
-          "grid gap-4",
+          "grid gap-6",
           images.length === 2 && "md:grid-cols-2",
           images.length === 3 && "grid-cols-2 md:grid-cols-[2fr_1fr]",
         )}
@@ -36,7 +36,7 @@ export default function Gallery({
               dialogRef.current?.showModal();
             }}
             className={cn(
-              "cursor-zoom-in overflow-hidden rounded-2xl border-2 border-line bg-panel transition-colors hover:border-orange",
+              "cursor-zoom-in overflow-hidden border-4 border-coal bg-panel shadow-[0_0_0_3px_var(--gutter),7px_7px_0_3px_var(--drop)]",
               images.length === 3 &&
                 (i === 0
                   ? "col-span-2 md:col-span-1 md:row-span-2"
@@ -61,7 +61,7 @@ export default function Gallery({
           </button>
         ))}
       </div>
-      <figcaption className="mt-4 text-soft">{caption[locale]}</figcaption>
+      <figcaption className="mt-7 text-soft">{caption[locale]}</figcaption>
 
       <dialog
         ref={dialogRef}

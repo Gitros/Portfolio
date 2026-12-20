@@ -3,6 +3,7 @@
 type Tower = [x: number, width: number, height: number, roof?: "pyramid" | "slant"];
 
 const GROUND = 300;
+const INK = "#1c1030";
 
 const far: Tower[] = [
   [0, 70, 120], [74, 46, 170], [130, 84, 96], [250, 52, 150, "slant"],
@@ -30,6 +31,10 @@ function towerPath([x, w, h, roof]: Tower) {
   return `M${x} ${GROUND}V${top}h${w}V${GROUND}z`;
 }
 
+/** zacieniona prawa ściana wieżowca */
+const shadePath = ([x, w, h]: Tower) =>
+  `M${x + w * 0.68} ${GROUND}V${GROUND - h}H${x + w}V${GROUND}z`;
+
 /** okna świecą się tylko w ciemnym motywie (--window); wzór jest stały, bez losowania */
 function windows([x, w, h]: Tower, seed: number) {
   let d = "";
@@ -53,17 +58,24 @@ export default function Skyline({ className }: Readonly<{ className?: string }>)
     >
       <path d={far.map(towerPath).join("")} fill="var(--far)" />
 
-      <path d={mid.map(towerPath).join("")} fill="var(--mid)" />
+      {/* bliższy plan ma tuszowy kontur i zacienioną prawą ścianę */}
+      <path
+        d={mid.map(towerPath).join("")}
+        fill="var(--mid)"
+        stroke={INK}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path d={mid.map(shadePath).join("")} fill={INK} fillOpacity="0.4" />
       <path d={mid.map(windows).join("")} fill="var(--window)" />
 
       {/* kopuła: odciągi, maszty, dach */}
       <path
         d={masts.map((x) => `M${x} 132L${x - 46} 262M${x} 132L${x + 46} 262`).join("")}
-        stroke="var(--dome)"
-        strokeOpacity="0.45"
-        strokeWidth="1.5"
+        stroke={INK}
+        strokeWidth="2.5"
       />
-      <path d="M520 300C560 214 660 196 760 196S960 214 1000 300z" fill="var(--dome)" />
+      <path d="M520 300C560 214 660 196 760 196S960 214 1000 300z" fill="var(--dome)" stroke={INK} strokeWidth="5" />
       <path
         d="M760 196C860 196 960 214 1000 300H800C810 250 795 214 760 196z"
         fill="var(--sky)"
@@ -72,11 +84,16 @@ export default function Skyline({ className }: Readonly<{ className?: string }>)
       <path
         d={masts.map((x) => `M${x - 4} 262L${x} 128L${x + 4} 262z`).join("")}
         fill="var(--orange)"
+        stroke={INK}
+        strokeWidth="3"
+        strokeLinejoin="round"
       />
 
       <path
         d="M0 300V276C180 262 330 282 520 290S1010 296 1180 278s290 -10 420 2V300z"
         fill="var(--near)"
+        stroke={INK}
+        strokeWidth="5"
       />
       <rect y="298" width="1600" height="62" fill="var(--river)" />
       <path

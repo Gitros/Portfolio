@@ -72,7 +72,8 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
   return (
     <article>
       {/* ---------- nagłówek ---------- */}
-      <header className="bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
+      <header className="relative isolate border-b-4 border-coal bg-sky pb-14 pt-8 text-white lg:pb-20 lg:pt-12">
+        <div aria-hidden="true" className="halftone absolute inset-0 -z-10" />
         <Container>
           <Link
             href={`/${locale}#projects`}
@@ -82,10 +83,10 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
             {t("Wszystkie projekty", "All projects")}
           </Link>
 
-          <p className="mt-8 font-mono text-[0.9375rem] font-bold uppercase tracking-wider text-orange">
+          <p className="caption mt-8">
             {t("Stacja końcowa", "Final stop")}
           </p>
-          <h1 className="display mt-3 text-[clamp(2.75rem,7vw,5.75rem)]">
+          <h1 className="display mt-5 text-[clamp(2.75rem,7vw,5.75rem)]">
             {t("Podsumowanie trasy", "Route summary")}
           </h1>
           <p className="mt-6 max-w-3xl text-xl text-white/90">
@@ -134,7 +135,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                     <RouteLink
                       href={href}
                       direction="prev"
-                      className="group block overflow-hidden rounded-[1.75rem] border-2 border-line bg-panel transition-colors hover:border-orange"
+                      className="frame group block overflow-hidden bg-panel"
                     >
                       <span
                         aria-hidden="true"
@@ -206,7 +207,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                         {project.stack.slice(0, 6).map((s) => (
                           <li
                             key={s}
-                            className="rounded-lg border border-line px-2.5 py-1 text-[0.875rem] leading-tight"
+                            className="border-2 border-ink px-2.5 py-1 text-[0.875rem] font-bold leading-tight"
                           >
                             {s}
                           </li>
@@ -216,15 +217,15 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                         <RouteLink
                           href={href}
                           direction="prev"
-                          className="group inline-flex items-center gap-3 rounded-2xl border-2 border-line p-4 pr-5 transition-colors hover:border-orange"
+                          className="btn group !justify-between gap-4 bg-white !px-5 py-3 text-coal hover:bg-[#ffe3bf]"
                         >
                           <span>
-                            <span className="block text-sm text-soft">
+                            <span className="block text-sm font-normal">
                               {t("Czytaj wpis", "Read the post")}
                             </span>
                             <span className="block font-bold">{story.headline[locale]}</span>
                           </span>
-                          <ArrowRight className="h-5 w-5 shrink-0 text-orange transition-transform group-hover:translate-x-1" />
+                          <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
                         </RouteLink>
                       )}
                     </div>
@@ -234,12 +235,12 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
 
               {/* odcinek w budowie */}
               <li id="stop-upcoming">
-                <div className="rounded-[1.75rem] border-2 border-dashed border-soft/50 p-7 sm:p-10">
+                <div className="border-4 border-dashed border-soft/60 p-7 sm:p-10">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-[0.875rem] font-bold text-soft">
                       {t("Stacja", "Stop")} {String(projects.length + 1).padStart(2, "0")}
                     </span>
-                    <span className="rounded-full border-2 border-dashed border-orange px-3 py-0.5 text-sm font-bold">
+                    <span className="caption !py-0.5 text-sm">
                       {t("W budowie", "In progress")}
                     </span>
                   </div>
@@ -305,12 +306,13 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
       </Container>
 
       {/* ---------- koniec trasy: kontakt od razu tutaj, bez przeskoku na stronę główną ---------- */}
-      <section id="summary-contact" aria-labelledby="end" className="bg-sky py-20 text-white lg:py-28">
+      <section id="summary-contact" aria-labelledby="end" className="relative isolate border-t-4 border-coal bg-sky py-20 text-white lg:py-28">
+        <div aria-hidden="true" className="halftone absolute inset-0 -z-10" />
         <Container>
-          <p className="font-mono text-[0.9375rem] font-bold uppercase tracking-wider text-orange">
+          <p className="caption">
             {t("Koniec trasy", "End of the line")}
           </p>
-          <h2 id="end" className="display mt-3 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">
+          <h2 id="end" className="display mt-5 max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">
             {t("Dziękuję za przejażdżkę.", "Thanks for the ride.")}
           </h2>
           <p className="mt-5 max-w-2xl text-xl text-white/90">

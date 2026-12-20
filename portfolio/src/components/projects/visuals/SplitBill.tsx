@@ -44,12 +44,12 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
             type="button"
             onClick={() => setPicked(null)}
             aria-pressed={picked === null}
-            className="absolute inset-[19%] cursor-pointer rounded-full bg-white text-center font-bold leading-tight shadow-[0_10px_0_#d96f12]"
+            className="absolute inset-[19%] cursor-pointer rounded-full border-4 border-coal bg-white text-center font-bold leading-tight shadow-[0_10px_0_#d96f12]"
           >
             <span className="display block text-3xl">
               {t("Stolik 4", "Table 4")}
             </span>
-            <span className="text-[0.9375rem]">
+            <span className="text-[0.875rem]">
               {t("cały rachunek", "whole bill")}
             </span>
           </button>
@@ -62,7 +62,7 @@ export default function SplitBill({ locale }: Readonly<{ locale: Locale }>) {
               aria-label={t(`Gość ${i + 1}`, `Guest ${i + 1}`)}
               style={{ background: g.color }}
               className={cn(
-                "absolute grid h-12 w-12 cursor-pointer place-items-center rounded-2xl text-xl font-bold text-white",
+                "absolute grid h-12 w-12 cursor-pointer place-items-center rounded-2xl border-[3px] border-coal text-xl font-bold text-white",
                 picked === i && "ring-4 ring-white",
                 g.seat,
               )}

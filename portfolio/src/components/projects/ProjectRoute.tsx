@@ -27,20 +27,21 @@ export default function ProjectRoute({
   return (
     <nav
       aria-label={t("Trasa projektów", "Project route")}
-      className="mt-20 bg-sky py-14 text-white lg:mt-28 lg:py-20"
+      className="relative isolate mt-20 border-t-4 border-coal bg-sky py-14 text-white lg:mt-28 lg:py-20"
     >
+      <div aria-hidden="true" className="halftone absolute inset-0 -z-10" />
       <Container>
-        <p className="font-mono text-[0.875rem] font-bold uppercase tracking-wider text-orange">
+        <p className="caption">
           {t("Trasa projektów", "Project route")}
         </p>
-        <p className="display mt-2 text-3xl sm:text-4xl">
+        <p className="display mt-4 text-3xl sm:text-4xl">
           {t(`Stacja ${index + 1} z ${stopCount}`, `Stop ${index + 1} of ${stopCount}`)}
         </p>
 
         <RouteLine currentKey={currentId} locale={locale} className="mt-10" />
 
         {/* poprzednia / następna stacja; za ostatnim projektem czeka podsumowanie */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {prev ? (
             <StopCard
               href={href(prev.id)}
@@ -49,7 +50,7 @@ export default function ProjectRoute({
               direction="prev"
             />
           ) : (
-            <p className="flex items-center rounded-2xl border-2 border-dashed border-white/20 p-5 text-white/70">
+            <p className="flex items-center border-4 border-dashed border-white/40 p-5 text-white/80">
               {t("Początek trasy", "Start of the route")}
             </p>
           )}
@@ -89,15 +90,15 @@ function StopCard({
       href={href}
       direction={direction}
       className={cn(
-        "group flex items-center gap-4 rounded-2xl border-2 border-white/25 p-5 transition-colors hover:border-white hover:bg-white hover:text-coal",
-        next && "justify-end text-right",
+        "btn group gap-4 bg-white !p-5 text-coal hover:bg-[#ffe3bf]",
+        next ? "!justify-end text-right" : "!justify-start",
       )}
     >
       {!next && (
         <ArrowLeft className="h-6 w-6 shrink-0 text-orange transition-transform group-hover:-translate-x-1" />
       )}
       <span>
-        <span className="block text-sm opacity-75">{label}</span>
+        <span className="block text-sm font-normal">{label}</span>
         <span className="display block text-2xl">{title}</span>
       </span>
       {next && (

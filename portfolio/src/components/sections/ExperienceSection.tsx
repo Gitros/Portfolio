@@ -116,8 +116,8 @@ function Station({
       />
       <span
         className={cn(
-          "relative mx-auto block w-fit rounded-full px-4 py-1.5 text-lg font-bold leading-tight",
-          current ? "bg-orange text-coal" : "bg-link text-paper",
+          "relative mx-auto block w-fit border-[3px] border-coal px-3 py-1.5 text-lg font-bold leading-tight text-coal",
+          current ? "bg-orange" : "bg-[#ffe3bf]",
         )}
       >
         {label}
@@ -134,7 +134,8 @@ function Entry({
   return (
     <article className={cn("pb-12 lg:pb-20", className)}>
       {/* studia trwają obok dwóch prac, więc na desktopie wpis jedzie razem ze scrollem */}
-      <div className="lg:sticky lg:top-28">
+      {/* to, co trwa teraz, dostaje własny kadr */}
+      <div className={cn("lg:sticky lg:top-28", e.current && "frame bg-paper p-5 sm:p-7")}>
         <p className="flex items-center gap-2.5 font-bold text-link">
           {e.current && (
             <span
@@ -178,12 +179,13 @@ function Entry({
 
 function Certificates({ locale }: Readonly<{ locale: Locale }>) {
   return (
-    <div className="mt-10 bg-sky py-16 text-white lg:mt-12 lg:py-24">
+    <div className="relative isolate mt-10 border-y-4 border-coal bg-sky py-16 text-white lg:mt-12 lg:py-24">
+      <div aria-hidden="true" className="halftone absolute inset-0 -z-10" />
       <Container>
         <h3 className="display text-5xl sm:text-6xl">
           {t.certificates[locale]}
         </h3>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-5">
+        <ul className="mt-10 grid gap-7 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-8">
           {certificates.map((c) => (
             <CertificateCard key={c.id} certificate={c} locale={locale} />
           ))}
@@ -200,10 +202,10 @@ function CertificateCard({
   return (
     <li
       className={cn(
-        "flex flex-col justify-between gap-8 rounded-[1.75rem] p-6 sm:p-7",
-        c.main && "bg-orange text-coal sm:col-span-2 lg:col-span-12 lg:flex-row lg:items-end lg:p-10",
+        "flex flex-col justify-between gap-8 p-6 sm:p-7",
+        c.main && "frame dots-corner bg-orange text-coal sm:col-span-2 lg:col-span-12 lg:flex-row lg:items-end lg:p-10",
         !c.main && "lg:col-span-4",
-        !c.main && (c.inProgress ? "border-2 border-dashed border-white/60" : "bg-white text-coal"),
+        !c.main && (c.inProgress ? "border-4 border-dashed border-white/70" : "frame bg-white text-coal"),
       )}
     >
       <p
