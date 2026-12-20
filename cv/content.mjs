@@ -28,6 +28,7 @@ export const content = {
       skills: "Umiejętności",
       languages: "Języki",
       certificates: "Certyfikaty",
+      qualifications: "Kwalifikacje",
       interests: "Zainteresowania",
     },
     about:
@@ -152,6 +153,8 @@ export const content = {
     ],
     certificates: [
       { name: "Microsoft Certified: Azure Administrator Associate (AZ-104)", date: "08.2026" },
+    ],
+    qualifications: [
       {
         name: "INF.03: Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych",
         date: "2023 · OKE w Krakowie",
@@ -181,6 +184,7 @@ export const content = {
       skills: "Skills",
       languages: "Languages",
       certificates: "Certificates",
+      qualifications: "Qualifications",
       interests: "Interests",
     },
     about:
@@ -305,6 +309,8 @@ export const content = {
     ],
     certificates: [
       { name: "Microsoft Certified: Azure Administrator Associate (AZ-104)", date: "Aug 2026" },
+    ],
+    qualifications: [
       {
         name: "INF.03: Creating and administering websites, web applications and databases",
         date: "2023 · Polish vocational qualification",

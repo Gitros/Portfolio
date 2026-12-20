@@ -30,7 +30,7 @@ const phone = existsSync(privatePath) ? JSON.parse(readFileSync(privatePath, "ut
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// słowa z łącznikiem (AZ-305, e-sport) nie mogą się łamać w połowie
+// słowa z łącznikiem (AZ-104, e-sport) nie mogą się łamać w połowie
 const nb = (s) => esc(s).replace(/(\S*-\S*)/g, '<span class="nb">$1</span>');
 
 const icon = (paths) =>
@@ -65,11 +65,12 @@ a { color: inherit; text-decoration: none; }
 .side { background: #f4f4f5; padding: 15mm 7mm 12mm 7mm; border-left: 1px solid #e4e4e7; }
 
 .name { font-weight: 300; font-size: 30pt; line-height: 1.08; letter-spacing: 0.1em; text-transform: uppercase; color: #27272a; }
-.role { margin-top: 3.5mm; font-weight: 600; font-size: 9.5pt; letter-spacing: 0.22em; text-transform: uppercase; color: #7e22ce; }
+.role { margin-top: 3.5mm; font-weight: 600; font-size: 10.5pt; letter-spacing: 0.1em; text-transform: uppercase; color: #7e22ce; }
 .accent-bar { width: 14mm; height: 1.2mm; background: #9333ea; margin-top: 4mm; }
 
-h2 { font-size: 10pt; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: #27272a; padding-bottom: 1.6mm; border-bottom: 1px solid #d4d4d8; margin: 8mm 0 3.5mm; }
-.side h2 { font-size: 9pt; letter-spacing: 0.25em; margin-top: 7mm; }
+/* odstępy liter najwyżej ok. 0.1em: przy większych systemy rekrutacyjne czytają nagłówki jako "K O N T A K T" */
+h2 { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #27272a; padding-bottom: 1.6mm; border-bottom: 1px solid #d4d4d8; margin: 8mm 0 3.5mm; }
+.side h2 { font-size: 9.5pt; margin-top: 6mm; }
 .side h2:first-child, .main > h2:first-child { margin-top: 0; }
 
 .about { text-align: justify; color: #52525b; }
@@ -93,12 +94,12 @@ li::marker { color: #a855f7; }
 .contact li { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.8mm; font-size: 7.6pt; white-space: nowrap; }
 .contact svg { width: 3.4mm; height: 3.4mm; flex: none; color: #7e22ce; }
 
-.edu { margin-bottom: 4mm; }
+.edu { margin-bottom: 3mm; }
 .edu:last-child { margin-bottom: 0; }
 .edu .org { color: #18181b; font-weight: 700; font-size: 8.2pt; line-height: 1.35; margin: 0.5mm 0 0.6mm; }
 .edu p, .small { font-size: 7.8pt; color: #52525b; }
 
-.skill { margin-bottom: 2mm; font-size: 7.8pt; }
+.skill { margin-bottom: 1.4mm; font-size: 7.8pt; }
 .skill b { display: block; font-weight: 700; color: #18181b; font-size: 7.4pt; letter-spacing: 0.08em; text-transform: uppercase; }
 .skill span { color: #52525b; }
 
@@ -106,6 +107,7 @@ li::marker { color: #a855f7; }
 .lang span:last-child { color: #71717a; }
 
 .cert { margin-bottom: 3mm; font-size: 7.8pt; }
+.cert:last-child, .cert:has(+ h2) { margin-bottom: 0; }
 .cert b { display: block; color: #18181b; font-weight: 600; line-height: 1.35; }
 .cert .when { color: #7e22ce; font-size: 7.4pt; font-weight: 600; }
 
@@ -115,6 +117,12 @@ li::marker { color: #a855f7; }
 
 function list(items) {
   return `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+}
+
+function certList(items) {
+  return items
+    .map((x) => `<div class="cert"><b>${nb(x.name)}</b><span class="when">${esc(x.date)}</span></div>`)
+    .join("");
 }
 
 function render(c, { withPhone }) {
@@ -179,6 +187,8 @@ function render(c, { withPhone }) {
     <aside class="side">
       <h2>${esc(h.contact)}</h2>
       ${contactHtml}
+      <h2>${esc(h.certificates)}</h2>
+      ${certList(c.certificates)}
       <h2>${esc(h.education)}</h2>
       ${c.education
         .map(
@@ -190,8 +200,6 @@ function render(c, { withPhone }) {
         .join("")}
       <h2>${esc(h.skills)}</h2>
       ${c.skills.map(([k, v]) => `<div class="skill"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}
-      <h2>${esc(h.languages)}</h2>
-      ${c.languages.map(([k, v]) => `<div class="lang"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
     </aside>
   </section>
   <section class="page">
@@ -202,8 +210,10 @@ function render(c, { withPhone }) {
       <p class="clause">${esc(c.clause)}</p>
     </div>
     <aside class="side">
-      <h2>${esc(h.certificates)}</h2>
-      ${c.certificates.map((x) => `<div class="cert"><b>${nb(x.name)}</b><span class="when">${esc(x.date)}</span></div>`).join("")}
+      <h2>${esc(h.languages)}</h2>
+      ${c.languages.map(([k, v]) => `<div class="lang"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
+      <h2>${esc(h.qualifications)}</h2>
+      ${certList(c.qualifications)}
       <h2>${esc(h.interests)}</h2>
       <p class="small">${nb(c.interests)}</p>
     </aside>
