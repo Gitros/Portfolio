@@ -54,6 +54,7 @@ export default function ExperienceSection({
               entry={e}
               locale={locale}
               className={cn("lg:col-start-1", workRow[e.id])}
+              framed={e.current}
             />
           ))}
 
@@ -130,12 +131,18 @@ function Entry({
   entry: e,
   locale,
   className,
-}: Readonly<{ entry: TimelineEntry; locale: Locale; className: string }>) {
+  framed,
+}: Readonly<{
+  entry: TimelineEntry;
+  locale: Locale;
+  className: string;
+  framed?: boolean;
+}>) {
   return (
     <article className={cn("pb-12 lg:pb-20", className)}>
       {/* studia trwają obok dwóch prac, więc na desktopie wpis jedzie razem ze scrollem */}
-      {/* to, co trwa teraz, dostaje własny kadr */}
-      <div className={cn("lg:sticky lg:top-28", e.current && "frame bg-paper p-5 sm:p-7")}>
+      {/* kadr ma tylko obecna praca */}
+      <div className={cn("lg:sticky lg:top-28", framed && "frame bg-paper p-5 sm:p-7")}>
         <p className="flex items-center gap-2.5 font-bold text-link">
           {e.current && (
             <span
@@ -205,7 +212,7 @@ function CertificateCard({
         "flex flex-col justify-between gap-8 p-6 sm:p-7",
         c.main && "frame dots-corner bg-orange text-coal sm:col-span-2 lg:col-span-12 lg:flex-row lg:items-end lg:p-10",
         !c.main && "lg:col-span-4",
-        !c.main && (c.inProgress ? "border-4 border-dashed border-white/70" : "frame bg-white text-coal"),
+        !c.main && (c.inProgress ? "border-2 border-dashed border-white/60" : "bg-white text-coal"),
       )}
     >
       <p

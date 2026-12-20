@@ -50,7 +50,7 @@
   --dome: #7a5bb3;
   --window: #ffc27d;
 
-  --gutter: #f5f0fd;
+  --gutter: #9a86bd;
   --drop: #55309b;
 }
 
@@ -182,9 +182,8 @@ body {
   left: 50%;
   top: 0;
   width: 360vw;
-  height: 9px;
+  height: 3px;
   margin-left: -180vw;
-  border-block: 3px solid #1c1030;
   background: #f5f0fd;
   transform: rotate(-4deg);
 }
@@ -192,7 +191,7 @@ body {
 .rope::after {
   content: "";
   position: absolute;
-  inset: -20px 0 auto;
+  inset: -16px 0 auto;
   height: 2px;
   background: rgb(255 255 255 / 0.35);
 }
@@ -211,21 +210,6 @@ body {
 .halftone {
   background: radial-gradient(circle, var(--cloud) 34%, transparent 37%) 0 0 / 1.125rem 1.125rem;
   mask: linear-gradient(transparent 15%, #000);
-}
-
-/* słońce / księżyc z rastrem gęstniejącym w prawy dolny róg */
-.disc {
-  border-radius: 50%;
-  background: #ffe3bf;
-}
-
-.disc::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(circle, #ffb56b 42%, transparent 45%) 0 0 / 1rem 1rem;
-  mask: linear-gradient(135deg, transparent 45%, #000);
 }
 
 /* kropki w prawym dolnym rogu pomarańczowego kadru */

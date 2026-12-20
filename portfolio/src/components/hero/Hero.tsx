@@ -10,26 +10,25 @@ import Skyline from "./Skyline";
 export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
   const m = getMessages(locale).hero;
   const cvHref = getCvHref(locale);
-  const [greeting, ...rest] = m.title.split(/(?<=\.) /);
 
   return (
     <section
       id="start"
       className="relative isolate overflow-hidden bg-sky text-white lg:min-h-[min(calc(100svh-5rem),60rem)]"
     >
-      <div aria-hidden="true" className="halftone absolute inset-0 -z-30" />
       <Clouds />
       <Skyline className="absolute inset-x-0 bottom-0 -z-10 h-[14.375rem] w-full lg:h-[18.75rem]" />
 
       <Container className="grid gap-x-12 lg:min-h-[inherit] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,27.5rem)]">
-        <div className="relative z-10 pt-10 sm:pt-16 lg:pb-40 lg:pt-16">
-          {/* powitanie w dymku skierowanym do zdjęcia, reszta nagłówka pod nim */}
-          <h1 className="display max-w-[15ch] text-[clamp(2.5rem,5.6vw,5rem)]">
-            <span className="relative inline-block whitespace-nowrap rounded-[2rem] border-4 border-coal bg-white px-5 pb-3 pt-2 text-coal sm:rounded-[2.5rem] sm:px-8 sm:pb-5 sm:pt-4">
-              {greeting}
-              <BalloonTail className="absolute -bottom-[2.1rem] right-8 h-10 w-16 sm:right-12" />
-            </span>
-            <span className="mt-9 block sm:mt-11"> {rest.join(" ")}</span>
+        <div className="relative z-10 pt-10 sm:pt-16 lg:pb-40 lg:pt-36">
+          {/* pierwsze zdanie (powitanie) w osobnej linii, reszta pod nim */}
+          <h1 className="display max-w-[15ch] text-[clamp(2.6rem,6vw,5.25rem)]">
+            {m.title.split(/(?<=\.) /).map((part, i) => (
+              <span key={part} className={i > 0 ? "block" : undefined}>
+                {i > 0 && " "}
+                {part}
+              </span>
+            ))}
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-lg text-white/90 sm:text-xl">
             {m.subtitle}
@@ -69,10 +68,6 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
         </div>
 
         <div className="relative mx-auto mt-16 w-full max-w-[20.625rem] pb-28 sm:max-w-[23.75rem] lg:mt-14 lg:max-w-none lg:pb-0">
-          <div
-            aria-hidden="true"
-            className="disc absolute left-1/2 top-2 -z-20 aspect-square w-[118%] -translate-x-1/2 lg:-top-2 lg:w-[132%]"
-          />
           <div className="rope">
             <SmallCabin className="left-[calc(50%-20rem)] hidden lg:block" />
             <SmallCabin className="left-[calc(50%+18.75rem)]" />
@@ -111,16 +106,6 @@ export default function Hero({ locale }: Readonly<{ locale: Locale }>) {
   );
 }
 
-/** ogonek dymka: górna krawędź jest bez kreski i zakrywa ramkę dymka */
-function BalloonTail({ className }: Readonly<{ className: string }>) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 64 40" className={className}>
-      <path d="M8 8.5L60 36L38 8.5" fill="#fff" stroke="#1c1030" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M10 4H36.500V11H13z" fill="#fff" />
-    </svg>
-  );
-}
-
 function SmallCabin({ className }: Readonly<{ className: string }>) {
   return (
     <svg
@@ -142,7 +127,7 @@ function Clouds() {
       aria-hidden="true"
       viewBox="0 0 1600 620"
       preserveAspectRatio="xMaxYMin slice"
-      className="clouds absolute inset-y-0 -left-16 -right-16 -z-20 h-[38.75rem] w-[calc(100%+8rem)]"
+      className="clouds absolute inset-y-0 -left-16 -right-16 -z-10 h-[38.75rem] w-[calc(100%+8rem)]"
       fill="var(--cloud)"
     >
       <path d="M980 250a52 52 0 0 1 24-98a92 92 0 0 1 170-34a74 74 0 0 1 128 22a56 56 0 0 1 20 110z" />

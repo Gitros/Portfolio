@@ -19,12 +19,11 @@ export default function SectionHead({
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <span className="absolute left-0 top-0 h-4 w-4 -translate-y-[0.125rem] rounded-full border-[3px] border-coal bg-orange ring-4 ring-paper" />
+        <span className="absolute left-0 top-0 h-4 w-4 -translate-y-[0.125rem] rounded-full bg-orange ring-4 ring-paper" />
       </div>
       <div className="max-w-2xl">
         <h2 className="display text-[3.25rem] sm:text-6xl lg:text-7xl">{title}</h2>
-        {/* podtytuł jako podpis narratora */}
-        <p className="caption mt-5 text-pretty">{subtitle}</p>
+        <p className="mt-4 text-lg text-soft">{subtitle}</p>
       </div>
     </div>
   );

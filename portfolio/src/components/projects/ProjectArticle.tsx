@@ -36,7 +36,7 @@ export default function ProjectArticle({
           {project.stack.map((s) => (
             <li
               key={s}
-              className="border-2 border-ink px-2.5 py-1 text-[0.875rem] font-bold leading-tight"
+              className="rounded-lg border border-line px-2.5 py-1 text-[0.875rem] leading-tight"
             >
               {s}
             </li>
@@ -101,10 +101,10 @@ export default function ProjectArticle({
           <div id="story" className="min-w-0 max-w-[43rem] text-[1.1875rem] leading-[1.75]">
             {story.sections.map((section, i) => (
               <section key={section.id} id={section.id} className="mt-16 first:mt-0">
-                <p className="w-fit border-[3px] border-coal bg-orange px-2 font-mono text-[0.875rem] font-bold leading-relaxed text-coal">
+                <p className="font-mono text-[0.875rem] font-bold text-orange">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="display mt-3 text-[clamp(1.875rem,3.5vw,2.5rem)]">
+                <h2 className="display mt-1 text-[clamp(1.875rem,3.5vw,2.5rem)]">
                   {section.title[locale]}
                 </h2>
                 <div className="mt-5">
@@ -156,7 +156,7 @@ function Block({
       );
     case "quote":
       return (
-        <blockquote className="frame my-12 bg-[#ffe3bf] px-6 py-5 text-[1.375rem] font-bold leading-snug text-coal sm:px-8 sm:py-6 sm:text-[1.625rem]">
+        <blockquote className="my-10 border-l-4 border-orange pl-6 text-[1.5rem] font-bold leading-snug sm:text-[1.75rem]">
           <RichText text={block.text[locale]} />
         </blockquote>
       );

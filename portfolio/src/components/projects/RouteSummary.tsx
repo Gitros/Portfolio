@@ -207,7 +207,7 @@ export default function RouteSummary({ locale }: Readonly<{ locale: Locale }>) {
                         {project.stack.slice(0, 6).map((s) => (
                           <li
                             key={s}
-                            className="border-2 border-ink px-2.5 py-1 text-[0.875rem] font-bold leading-tight"
+                            className="rounded-lg border border-line px-2.5 py-1 text-[0.875rem] leading-tight"
                           >
                             {s}
                           </li>
