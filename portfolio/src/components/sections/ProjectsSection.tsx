@@ -83,7 +83,7 @@ function ProjectRow({
 
       <div
         className={cn(
-          "frame overflow-hidden lg:h-[28.75rem]",
+          "frame grid grid-cols-[minmax(0,1fr)] overflow-hidden lg:min-h-[28.75rem]",
           flip && "lg:order-2",
         )}
       >

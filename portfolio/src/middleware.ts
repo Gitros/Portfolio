@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { defaultLocale, isLocale } from "./src/i18n/locales";
+import { defaultLocale, isLocale } from "./i18n/locales";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;

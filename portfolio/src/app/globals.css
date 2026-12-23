@@ -287,21 +287,24 @@ body {
 
 /* ---------- wyścig o ostatnią sztukę (Supplement Store) ---------- */
 
-.racer {
-  animation: race 0.9s cubic-bezier(0.5, 0, 0.3, 1) both;
+/* oś czasu odsłania się od lewej; czas musi zgadzać się z RACE_MS w StockRace */
+.race-track {
+  animation: race 2400ms linear both;
 }
 
+/* zapas po bokach, żeby nie ucinać kółek przy krawędziach */
 @keyframes race {
   from {
-    left: 0;
+    clip-path: inset(0 100% 0 -1rem);
   }
   to {
-    left: calc(100% - 14px);
+    clip-path: inset(0 -1rem 0 -1rem);
   }
 }
 
+/* opóźnienie = moment zapisu danego klienta */
 .verdict {
-  animation: verdict 0.25s 0.85s ease-out both;
+  animation: verdict 0.25s ease-out both;
 }
 
 @keyframes verdict {
