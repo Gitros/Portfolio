@@ -92,6 +92,34 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    id: "ai",
+    label: { pl: "AI", en: "AI" },
+    items: [
+      {
+        id: "agents",
+        name: "Praca z agentami",
+        localName: { pl: "Praca z agentami", en: "Working with agents" },
+        note: {
+          pl: "Ustalam z agentem plan, a on wprowadza zmiany małymi krokami. Czytam diff, uruchamiam testy i to ja odpowiadam za kod.",
+          en: "I agree on a plan with the agent and it makes changes in small steps. I read the diff, run the tests and I'm responsible for the code.",
+        },
+      },
+      {
+        id: "claude",
+        name: "Claude Code",
+        note: {
+          pl: "Agent, z którym rozwijam m.in. tę stronę.",
+          en: "The agent I use for work such as developing this website.",
+        },
+      },
+      {
+        id: "codex",
+        name: "Codex",
+        note: { pl: "Używam go w pracy w Ideo.", en: "I use it at work at Ideo." },
+      },
+    ],
+  },
+  {
     id: "basics",
     label: { pl: "Podstawy", en: "Basics" },
     items: [

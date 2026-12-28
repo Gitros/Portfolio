@@ -48,6 +48,7 @@ export const content = {
           "Testowanie i dokumentowanie API w Postmanie",
           "Szukanie przyczyn błędów na podstawie logów i metryk w Grafanie",
           "Code review i praca w sprintach w zespole",
+          "Praca z agentem AI (Codex): plan zadania, zmiany małymi krokami, przegląd kodu i testy",
           "Bezpośredni kontakt z klientem, udział w analizie zadań i wycenach",
           "Proponuję klientom własne rozwiązania i usprawnienia",
         ],
@@ -146,6 +147,7 @@ export const content = {
       ["Frontend", "TypeScript, Vue/Nuxt, React, Next.js, React Native, Tailwind"],
       ["DevOps i chmura", "Docker, Kubernetes, GitLab CI, GitHub Actions, Azure"],
       ["Narzędzia", "Git, Postman, Grafana"],
+      ["AI", "Claude Code, Codex, praca z agentami"],
     ],
     languages: [
       ["Polski", "ojczysty"],
@@ -204,6 +206,7 @@ export const content = {
           "Testing and documenting APIs in Postman",
           "Tracking down the causes of bugs using logs and metrics in Grafana",
           "Code review and working in sprints as part of a team",
+          "Working with an AI agent (Codex): task plan, changes in small steps, code review and tests",
           "Direct client contact, taking part in task analysis and estimates",
           "Proposing my own solutions and improvements to clients",
         ],
@@ -302,6 +305,7 @@ export const content = {
       ["Frontend", "TypeScript, Vue/Nuxt, React, Next.js, React Native, Tailwind"],
       ["DevOps & cloud", "Docker, Kubernetes, GitLab CI, GitHub Actions, Azure"],
       ["Tools", "Git, Postman, Grafana"],
+      ["AI", "Claude Code, Codex, working with agents"],
     ],
     languages: [
       ["Polish", "native"],
